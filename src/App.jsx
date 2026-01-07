@@ -2,7 +2,7 @@ import "leaflet/dist/leaflet.css";
 import { Routes, Route, Navigate, Outlet } from "react-router-dom";
 import { AuthProvider, useAuth } from "./components/Authcontext";
 import { ConfigProvider, theme } from "antd";
-import Navbar from "./components/Navbar";
+import Navbar from "./components/navbar";
 import Footer from "./components/Footer";
 import Menu from "./pages/Menu";
 import Register from "./components/Register";
