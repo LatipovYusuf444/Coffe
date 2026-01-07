@@ -42,6 +42,7 @@ function App() {
         algorithm: isDark ? theme.darkAlgorithm : theme.defaultAlgorithm,
       }}
     >
+      {/* dkfdjahfaj */}
       <AuthProvider>
         <Routes>
           <Route path="/register" element={<Register />} />
