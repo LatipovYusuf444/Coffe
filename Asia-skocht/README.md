@@ -1,13 +1,59 @@
-# Asia-skocht
+# ASIA SKOCH — premium 3D landing sahifa
 
-## VS Code'da ochish
-1. VS Code → File → Open Folder → `Asia-skocht` papkasini tanlang
-   (yoki `Asia-skocht.code-workspace` faylini ikki marta bosing).
-2. Tavsiya etilgan **Live Server** kengaytmasini o'rnating.
-3. `index.html` ustida o'ng tugma → **Open with Live Server**.
+Qadoqlash lentalari brendi uchun Next.js + React + TypeScript asosidagi bir sahifali sayt. Saytda interaktiv 3D lenta modeli bor va u 3 tilda ishlaydi (UZ / RU / EN).
+
+## Ishga tushirish
+
+```bash
+npm install
+npm run dev          # http://localhost:3000  → /uz/ ga yo‘naltiradi
+```
+
+Production (statik eksport, `out/` papkasi):
+
+```bash
+npm run build
+npx serve@14 out -l 4173
+```
+
+## Tekshiruvlar
+
+| Buyruq | Nima qiladi |
+|---|---|
+| `npm run typecheck` | TypeScript (strict) |
+| `npm run lint` | ESLint (Next core-web-vitals + TS) |
+| `npm test` | Vitest: filtr, forma validatsiyasi, tarjimalar mosligi, FAQ va forma komponentlari |
+| `npm run test:e2e` | Playwright smoke test (avval build qilib, `serve` bilan `:4173` da ishga tushiring) |
 
 ## Tuzilma
-- `index.html` — asosiy sahifa
-- `css/style.css` — stillar
-- `js/main.js` — skriptlar
-- `images/` — rasmlar
+
+```
+src/
+  app/                 [locale]/ (uz, ru, en sahifalari), (root)/ — "/" yo‘naltirish, robots, sitemap, OG rasm
+  components/
+    layout/            Header, mobil menyu, til/mavzu almashtirgich, Footer, BackToTop
+    hero/              Hero + karusel (Embla), GSAP scroll bog‘lanishi
+    three/             Protsedural 3D lenta (TapeRoll), sahnalar, 360° viewer, SVG fallback
+    products/          Katalog, filtr, qidiruv, kartalar, mahsulot modali
+    manufacturing/     Ishlab chiqarish bosqichlari (GSAP progress chizig‘i)
+    sections/          Afzalliklar, Biz haqimizda, Hamkorlar, So‘rov, Aloqa
+    forms/ faq/ ui/    So‘rov formasi, FAQ akkordeon, umumiy UI
+  data/                products.ts, slides.ts, partners.ts, navigation.ts  ← kontent
+  locales/             uz.ts (asosiy), ru.ts, en.ts                         ← barcha matnlar
+  lib/                 site.ts (aloqa sozlamalari), inquiry.ts, i18n.ts, tape.ts, device.ts
+  hooks/
+tests/unit, tests/e2e
+docs/3D-MODELS.md      Haqiqiy GLB modelni ulash bo‘yicha qo‘llanma
+```
+
+## Haqiqiy ma’lumotlarni qo‘shish
+
+Saytdagi kontentning hech biri o‘ylab topilmagan. Bo‘sh joylarda ochiq yozilgan “tez orada” holati ko‘rsatiladi.
+
+- **Aloqa** → `src/lib/site.ts` dagi `contacts`: telefon, email, manzil, Telegram, WhatsApp, Instagram, xarita. To‘ldirilgan maydonlar Aloqa bo‘limida, footerda va forma fallbackida avtomatik chiqadi.
+- **Sayt manzili** → `NEXT_PUBLIC_SITE_URL=https://...` (canonical, sitemap va OG uchun).
+- **So‘rov formasi** → `NEXT_PUBLIC_INQUIRY_ENDPOINT=https://...` (JSON `POST`; formati `src/lib/inquiry.ts` da). Bu sozlanmaguncha forma “yuborildi” deb aldamaydi. Buning o‘rniga matnni nusxalashni taklif qiladi.
+- **Mahsulotlar** → `src/data/products.ts`: texnik ko‘rsatkichlar (`specs`), `images` (rasmlar `public/images/products/` ga qo‘yiladi), `model` (GLB).
+- **Hamkorlar** → `src/data/partners.ts` (faqat ruxsat olingan logotiplar).
+- **Logotip** → `src/components/layout/Wordmark.tsx` hozircha shunchaki matnli belgi. Uni rasmiy logotip bilan almashtiring.
+- **Matnlar** → `src/locales/*.ts`. FAQ va ishlab chiqarish matnlari hozircha qoralama.

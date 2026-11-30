@@ -1,0 +1,42 @@
+/**
+ * Global site configuration.
+ *
+ * IMPORTANT: every business contact field below is intentionally `null`.
+ * Fill them ONLY with verified ASIA SKOCH details. Components hide or show an
+ * honest "to be added" state while a value is missing — nothing is invented.
+ */
+export interface SiteConfig {
+  name: string;
+  /** Public production URL (no trailing slash). Used for canonical, sitemap and OG. */
+  url: string;
+  contacts: {
+    phone: string | null; // e.g. "+998 90 000 00 00"
+    email: string | null;
+    address: Partial<Record<"uz" | "ru" | "en", string>> | null;
+    /** Google Maps embed URL — only when the address above is real. */
+    mapEmbedUrl: string | null;
+    telegram: string | null; // username without @
+    whatsapp: string | null; // digits only, international format
+    instagram: string | null; // full URL
+  };
+  /** Optional HTTPS endpoint that accepts inquiry JSON (see src/lib/inquiry.ts). */
+  inquiryEndpoint: string | null;
+}
+
+export const site: SiteConfig = {
+  name: "ASIA SKOCH",
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com").replace(/\/$/, ""),
+  contacts: {
+    phone: null,
+    email: null,
+    address: null,
+    mapEmbedUrl: null,
+    telegram: null,
+    whatsapp: null,
+    instagram: null,
+  },
+  inquiryEndpoint: process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT || null,
+};
+
+export const hasAnyContact = (c = site.contacts) =>
+  Boolean(c.phone || c.email || c.address || c.telegram || c.whatsapp || c.instagram);
