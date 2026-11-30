@@ -124,7 +124,7 @@ export function Hero() {
 
       <div className="container-x grid flex-1 grid-cols-1 items-center gap-6 py-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-4 lg:py-10">
         {/* Visual — first on mobile so the product is the hero */}
-        <div className="relative order-1 aspect-square w-full max-sm:mx-auto max-sm:max-w-[420px] lg:order-2 lg:aspect-auto lg:h-[min(76vh,760px)]">
+        <div className="relative order-1 mx-auto aspect-square w-full max-w-[420px] md:max-w-[min(480px,46svh)] lg:order-2 lg:aspect-auto lg:h-[min(76vh,760px)] lg:max-w-none">
           {use3d ? (
             <CanvasErrorBoundary fallback={fallbackVisual}>
               {!sceneReady && <CanvasLoader label={t.three.loading} />}

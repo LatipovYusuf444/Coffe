@@ -70,6 +70,17 @@
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: calc(var(--header-h) + 8px);
   }
+  /* Large displays: scale the whole rem-based layout up so it doesn't look tiny. */
+  @media (min-width: 1800px) {
+    html {
+      font-size: 106.25%;
+    }
+  }
+  @media (min-width: 2300px) {
+    html {
+      font-size: 125%;
+    }
+  }
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
@@ -112,7 +123,7 @@
 /* ---------- Utilities ---------- */
 @utility container-x {
   width: 100%;
-  max-width: 1320px;
+  max-width: 82.5rem; /* 1320px at default size; grows with the large-screen scale */
   margin-inline: auto;
   padding-inline: max(16px, env(safe-area-inset-left));
   padding-inline-end: max(16px, env(safe-area-inset-right));

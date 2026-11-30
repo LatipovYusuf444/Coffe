@@ -93,7 +93,7 @@ export function ProductsSection() {
               </button>
             ))}
           </div>
-          <p className="text-sm text-muted" role="status" aria-live="polite">
+          <p className="shrink-0 text-sm whitespace-nowrap text-muted" role="status" aria-live="polite">
             {format(t.products.results, { n: list.length })}
           </p>
         </div>
