@@ -19,6 +19,7 @@ import { InquirySection } from "@/components/sections/InquirySection";
 import { Faq } from "@/components/faq/Faq";
 import { Contact } from "@/components/sections/Contact";
 import { LocaleMemory } from "@/components/providers/LocaleMemory";
+import { Marquee } from "@/components/sections/Marquee";
 
 export function LandingPage({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
@@ -35,6 +36,7 @@ export function LandingPage({ locale, dict }: { locale: Locale; dict: Dictionary
           <Header />
           <main id="main" tabIndex={-1} className="outline-none">
             <Hero />
+            <Marquee />
             <ProductsSection />
             <ViewerSection />
             <BrandStory />

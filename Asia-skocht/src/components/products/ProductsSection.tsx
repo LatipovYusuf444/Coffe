@@ -2,12 +2,12 @@
 
 import { useCallback, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { PackageSearch, Search, X } from "lucide-react";
+import { ArrowUpRight, PackageSearch, Search, X } from "lucide-react";
 import clsx from "clsx";
 import { useI18n } from "@/components/providers/I18nProvider";
+import { useInquiry } from "@/components/providers/InquiryProvider";
 import { getProduct, productCategories, products } from "@/data/products";
 import { filterProducts, type CategoryFilter } from "@/lib/products";
-import type { TapeVariant } from "@/lib/tape";
 import { format } from "@/locales";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
@@ -17,10 +17,10 @@ import { ProductModal } from "./ProductModal";
 
 export function ProductsSection() {
   const { t, locale } = useI18n();
+  const { requestQuote } = useInquiry();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<CategoryFilter>("all");
   const [openId, setOpenId] = useState<string | null>(null);
-  const [openVariant, setOpenVariant] = useState<TapeVariant | undefined>();
 
   const list = useMemo(
     () => filterProducts(products, { query, category, locale, categoryLabels: t.products.categories }),
@@ -32,10 +32,7 @@ export function ProductsSection() {
     setCategory("all");
   };
 
-  const open = useCallback((id: string, v?: TapeVariant) => {
-    setOpenVariant(v);
-    setOpenId(id);
-  }, []);
+  const open = useCallback((id: string) => setOpenId(id), []);
   const close = useCallback(() => setOpenId(null), []);
 
   const filters: CategoryFilter[] = ["all", ...productCategories];
@@ -107,6 +104,23 @@ export function ProductsSection() {
               <ProductCard key={p.id} product={p} index={i} onOpen={open} />
             ))}
           </AnimatePresence>
+          {list.length > 0 && (
+            <motion.div
+              layout
+              className="relative flex flex-col justify-between gap-8 overflow-hidden rounded-[26px] border border-line bg-[radial-gradient(80%_90%_at_100%_0%,var(--spot),transparent_70%)] p-8 sm:col-span-2 lg:p-10"
+            >
+              <div aria-hidden className="hairline-grid absolute inset-0 opacity-40 [mask-image:linear-gradient(to_left,black,transparent)]" />
+              <div className="relative">
+                <p className="eyebrow">{t.inquiry.eyebrow}</p>
+                <p className="mt-4 max-w-md text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">{t.products.ctaTitle}</p>
+                <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">{t.products.ctaText}</p>
+              </div>
+              <Button size="lg" className="relative self-start" onClick={() => requestQuote()}>
+                {t.common.requestQuote}
+                <ArrowUpRight aria-hidden className="size-4" />
+              </Button>
+            </motion.div>
+          )}
         </motion.div>
 
         {list.length === 0 && (
@@ -129,7 +143,7 @@ export function ProductsSection() {
         <DemoNote className="mt-8">{t.products.demoNote}</DemoNote>
       </div>
 
-      <ProductModal product={openId ? (getProduct(openId) ?? null) : null} initialVariant={openVariant} onClose={close} onSelect={(id) => open(id)} />
+      <ProductModal product={openId ? (getProduct(openId) ?? null) : null} onClose={close} onSelect={open} />
     </section>
   );
 }

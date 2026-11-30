@@ -7,8 +7,9 @@ import type { TapeVariant } from "@/lib/tape";
 import { TapeIllustration, type IllustrationView } from "@/components/three/TapeIllustration";
 
 /**
- * Shows a real product photo when one is configured (with a loading skeleton),
- * otherwise the matching vector illustration. Never renders a broken image.
+ * Shows the product photo with a loading skeleton and a soft fade-in. If the
+ * file is missing or fails, it falls back to the vector illustration — never a
+ * broken image.
  */
 export function ProductVisual({
   src,
@@ -16,6 +17,7 @@ export function ProductVisual({
   view = "angle",
   alt,
   className,
+  cover = false,
   sizes = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw",
   priority = false,
 }: {
@@ -24,6 +26,7 @@ export function ProductVisual({
   view?: IllustrationView;
   alt: string;
   className?: string;
+  cover?: boolean;
   sizes?: string;
   priority?: boolean;
 }) {
@@ -31,18 +34,26 @@ export function ProductVisual({
   const [failed, setFailed] = useState(false);
 
   if (!src || failed) {
-    return <TapeIllustration variant={variant} view={view} title={alt} className={clsx("h-full w-full", className)} />;
+    return (
+      <div className={clsx("grid h-full w-full place-items-center p-[12%]", className)}>
+        <TapeIllustration variant={variant} view={view} title={alt} className="h-full w-full" />
+      </div>
+    );
   }
   return (
     <div className={clsx("relative h-full w-full", className)}>
-      {!loaded && <div className="skeleton absolute inset-0 rounded-2xl" aria-hidden />}
+      {!loaded && <div className="skeleton absolute inset-0" aria-hidden />}
       <Image
         src={src}
         alt={alt}
         fill
         sizes={sizes}
         priority={priority}
-        className={clsx("object-contain transition-opacity duration-500", loaded ? "opacity-100" : "opacity-0")}
+        className={clsx(
+          "transition-[opacity,filter] duration-700",
+          cover ? "object-cover" : "object-contain",
+          loaded ? "opacity-100 blur-0" : "opacity-0 blur-sm",
+        )}
         onLoad={() => setLoaded(true)}
         onError={() => setFailed(true)}
       />

@@ -2,6 +2,7 @@
 
 import { useI18n } from "@/components/providers/I18nProvider";
 import { Reveal, RevealItem } from "@/components/ui/Reveal";
+import { ParallaxImage } from "@/components/ui/ParallaxImage";
 
 /**
  * Editorial brand story. No statistics are shown until verified numbers are
@@ -11,32 +12,41 @@ export function BrandStory() {
   const { t } = useI18n();
   return (
     <section id="about" aria-labelledby="about-title" className="section-y relative overflow-hidden">
-      <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-10">
-        <Reveal className="lg:col-span-7">
-          <p className="eyebrow flex items-center gap-3">
-            <span aria-hidden className="h-px w-8 bg-accent" />
-            {t.story.eyebrow}
-          </p>
-          <h2 id="about-title" className="mt-5 text-[2.1rem] leading-[1.06] font-semibold sm:text-5xl lg:text-[3.6rem]">
-            {t.story.title}
-          </h2>
-          <p className="mt-8 font-serif text-2xl leading-snug text-text/90 italic sm:text-3xl">{t.story.lead}</p>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted">{t.story.body}</p>
-        </Reveal>
-
-        <div className="relative lg:col-span-5">
-          <Reveal stagger className="relative flex flex-col divide-y divide-line border-y border-line">
-            {t.story.principles.map((p, i) => (
-              <RevealItem key={p.title} className="grid grid-cols-[3rem_1fr] gap-4 py-7">
-                <span className="font-serif text-2xl text-accent-strong italic tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <h3 className="text-lg font-semibold">{p.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{p.text}</p>
-                </div>
-              </RevealItem>
-            ))}
+      <div className="container-x">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-10">
+          <Reveal className="lg:col-span-6">
+            <p className="eyebrow flex items-center gap-3">
+              <span aria-hidden className="h-px w-8 bg-accent" />
+              {t.story.eyebrow}
+            </p>
+            <h2 id="about-title" className="mt-5 text-[2.1rem] leading-[1.06] font-semibold sm:text-5xl lg:text-[3.6rem]">
+              {t.story.title}
+            </h2>
+          </Reveal>
+          <Reveal className="lg:col-span-6" delay={0.1}>
+            <p className="font-serif text-2xl leading-snug text-text/90 italic sm:text-[1.75rem]">{t.story.lead}</p>
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted">{t.story.body}</p>
           </Reveal>
         </div>
+
+        <ParallaxImage
+          src="/images/scenes/story.webp"
+          srcSm="/images/scenes/story-sm.webp"
+          alt={t.story.imageAlt}
+          className="mt-14 aspect-[4/3] sm:aspect-[21/9] lg:mt-20"
+          sizes="(min-width: 1320px) 1224px, 100vw"
+          strength={60}
+        />
+
+        <Reveal stagger className="mt-14 grid gap-px overflow-hidden rounded-[26px] border border-line bg-line md:grid-cols-3 lg:mt-20">
+          {t.story.principles.map((p, i) => (
+            <RevealItem key={p.title} className="bg-bg p-7 sm:p-9">
+              <span className="font-serif text-3xl text-accent-strong italic tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-6 text-xl font-semibold">{p.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
+            </RevealItem>
+          ))}
+        </Reveal>
       </div>
     </section>
   );

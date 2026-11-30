@@ -86,15 +86,15 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1440, 1920, 2560]) {
   check((await page.locator("#products article").count()) >= 1, "category filter shows results");
   await page.fill("#product-search", "zzzz");
   await page.waitForTimeout(500);
-  check((await page.getByText("Hech narsa topilmadi").count()) === 1, "search empty state");
+  check((await page.getByText("Bunday mahsulot topilmadi").count()) === 1, "search empty state");
   await page.getByRole("button", { name: "Filtrni tozalash" }).last().click();
   await page.waitForTimeout(500);
-  check((await page.locator("#products article").count()) === 6, "filter reset shows all 6");
+  check((await page.locator("#products article").count()) === 13, "filter reset shows all 13");
 
   await page.locator("#products article").first().getByRole("button", { name: "Batafsil", exact: true }).click();
   await page.waitForSelector("dialog[open]");
   check(true, "product modal opens");
-  await page.getByRole("button", { name: "3D ko‘rinish" }).click();
+  await page.getByRole("button", { name: "3D", exact: true }).click();
   await page.waitForSelector("dialog[open] canvas", { timeout: 15000 }).then(
     () => check(true, "modal 3D viewer renders"),
     () => check(false, "modal 3D viewer renders"),
@@ -142,8 +142,11 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1440, 1920, 2560]) {
   check(true, "mobile drawer opens");
   await page.screenshot({ path: `${SHOTS}mobile-menu.png` });
   await page.keyboard.press("Escape");
-  await page.waitForTimeout(1200); // exit animation
-  check((await page.locator("#mobile-drawer").count()) === 0, "drawer closes on Escape");
+  // Wait for the exit animation to finish rather than a fixed delay.
+  const closed = await page
+    .waitForSelector("#mobile-drawer", { state: "detached", timeout: 4000 })
+    .then(() => true, () => false);
+  check(closed, "drawer closes on Escape");
   await page.getByRole("button", { name: "Open menu" }).click();
   await page.locator("#mobile-drawer").getByRole("link", { name: /FAQ/ }).click();
   await page.waitForTimeout(1200);

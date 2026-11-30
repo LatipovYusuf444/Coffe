@@ -8,8 +8,7 @@ import { useI18n } from "@/components/providers/I18nProvider";
 import { usePrefersReducedMotion } from "@/hooks/useMediaQuery";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import { DemoNote } from "@/components/ui/DemoBadge";
-import { StepArt } from "./StepArt";
+import { ParallaxImage } from "@/components/ui/ParallaxImage";
 
 export function Manufacturing() {
   const { t } = useI18n();
@@ -72,20 +71,19 @@ export function Manufacturing() {
                   <h3 className="mt-3 text-2xl font-semibold sm:text-3xl">{step.title}</h3>
                   <p className={clsx("mt-3 max-w-md text-base leading-relaxed text-muted", !flip && "lg:ml-auto")}>{step.text}</p>
                 </Reveal>
-                <Reveal className={clsx(flip ? "lg:order-1" : "")} delay={0.1}>
-                  <div className="relative aspect-[16/11] overflow-hidden rounded-[24px] border border-line bg-surface">
-                    <div aria-hidden className="hairline-grid absolute inset-0 opacity-50 [background-size:32px_32px]" />
-                    <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_50%,var(--spot),transparent_75%)]" />
-                    <div className="absolute inset-[10%]">
-                      <StepArt step={i} />
-                    </div>
-                  </div>
-                </Reveal>
+                <div className={clsx(flip ? "lg:order-1" : "")}>
+                  <ParallaxImage
+                    src={`/images/scenes/mfg-${i + 1}.webp`}
+                    srcSm={`/images/scenes/mfg-${i + 1}-sm.webp`}
+                    alt={step.title}
+                    caption={t.manufacturing.imageNote}
+                    className="aspect-[3/2]"
+                  />
+                </div>
               </li>
             );
           })}
         </ol>
-        <DemoNote className="mt-12">{t.footer.demo}</DemoNote>
       </div>
     </section>
   );

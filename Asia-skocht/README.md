@@ -44,6 +44,7 @@ src/
   hooks/
 tests/unit, tests/e2e
 docs/3D-MODELS.md      Haqiqiy GLB modelni ulash bo‘yicha qo‘llanma
+docs/IMAGES.md         Rasmlar qayerdan olingani va ularni almashtirish
 ```
 
 ## Haqiqiy ma’lumotlarni qo‘shish
@@ -53,7 +54,7 @@ Saytdagi kontentning hech biri o‘ylab topilmagan. Bo‘sh joylarda ochiq yozil
 - **Aloqa** → `src/lib/site.ts` dagi `contacts`: telefon, email, manzil, Telegram, WhatsApp, Instagram, xarita. To‘ldirilgan maydonlar Aloqa bo‘limida, footerda va forma fallbackida avtomatik chiqadi.
 - **Sayt manzili** → `NEXT_PUBLIC_SITE_URL=https://...` (canonical, sitemap va OG uchun).
 - **So‘rov formasi** → `NEXT_PUBLIC_INQUIRY_ENDPOINT=https://...` (JSON `POST`; formati `src/lib/inquiry.ts` da). Bu sozlanmaguncha forma “yuborildi” deb aldamaydi. Buning o‘rniga matnni nusxalashni taklif qiladi.
-- **Mahsulotlar** → `src/data/products.ts`: texnik ko‘rsatkichlar (`specs`), `images` (rasmlar `public/images/products/` ga qo‘yiladi), `model` (GLB).
+- **Mahsulotlar** → `src/data/products.ts`: 13 ta mahsulot va 6 ta toifa. Texnik ko‘rsatkichlar sifatida bozordagi odatiy qiymatlar yozilgan, saytda ham shunday deb belgilangan. Rasmlar `public/images/products/` da, batafsil: `docs/IMAGES.md`.
 - **Hamkorlar** → `src/data/partners.ts` (faqat ruxsat olingan logotiplar).
 - **Logotip** → `src/components/layout/Wordmark.tsx` hozircha shunchaki matnli belgi. Uni rasmiy logotip bilan almashtiring.
 - **Matnlar** → `src/locales/*.ts`. FAQ va ishlab chiqarish matnlari hozircha qoralama.

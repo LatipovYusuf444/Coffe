@@ -59,7 +59,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <ThemeScript />
         {/* Without JS, scroll-reveal content would stay hidden — show it immediately. */}
         <noscript>
-          <style>{`[style*="opacity:0"],[style*="opacity: 0"]{opacity:1!important;transform:none!important;filter:none!important}`}</style>
+          <style>{`[style*="opacity:0"],[style*="opacity: 0"],[style*="105%"],[style*="clip-path"]{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}`}</style>
         </noscript>
       </head>
       <body>{children}</body>

@@ -26,7 +26,7 @@ export function filterProducts(
     if (category !== "all" && p.category !== category) return false;
     if (!q) return true;
     const haystack = normalize(
-      [p.name[locale], p.summary[locale], categoryLabels[p.category], ...p.usage[locale]].join(" "),
+      [p.name[locale], p.summary[locale], p.description[locale], categoryLabels[p.category], ...p.usage[locale]].join(" "),
     );
     return q.split(/\s+/).every((word) => haystack.includes(word));
   });
