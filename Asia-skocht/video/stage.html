@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8" />
+<title>Asia Scotch — reklama video sahnasi</title>
+<style>
+  @font-face { font-family: "Manrope"; src: url("/node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; }
+  @font-face { font-family: "Manrope"; src: url("/node_modules/@fontsource-variable/manrope/files/manrope-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 200 800; unicode-range: U+0100-024F, U+1E00-1EFF, U+2018-2019; }
+  @font-face { font-family: "Playfair"; font-style: italic; src: url("/node_modules/@fontsource/playfair-display/files/playfair-display-latin-400-italic.woff2") format("woff2"); }
+  @font-face { font-family: "Playfair"; font-style: italic; src: url("/node_modules/@fontsource/playfair-display/files/playfair-display-latin-ext-400-italic.woff2") format("woff2"); unicode-range: U+0100-024F, U+2018-2019; }
+  :root { --red: #e3262c; --red-deep: #b0141a; --ink: #0c0c0e; --muted: #a4a8ae; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+  body { font-family: "Manrope", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+  .layer { position: absolute; inset: 0; }
+  #bg { background: radial-gradient(70% 45% at 50% 42%, #2a0d10 0%, #121114 55%, #0b0b0d 100%); }
+  #glow { background: radial-gradient(closest-side, rgba(227,38,44,.55), rgba(227,38,44,0)); width: 1400px; height: 1400px; left: -160px; top: 120px; position: absolute; filter: blur(40px); }
+  #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  #vignette { background: radial-gradient(120% 80% at 50% 50%, transparent 55%, rgba(0,0,0,.75) 100%); pointer-events: none; }
+  #grain { opacity: .07; mix-blend-mode: overlay; pointer-events: none; }
+  #flash { background: radial-gradient(closest-side at 50% 45%, #fff, rgba(255,90,95,.6) 40%, transparent 75%); opacity: 0; mix-blend-mode: screen; }
+  .eyebrow { font-size: 30px; letter-spacing: .34em; text-transform: uppercase; font-weight: 700; color: var(--red); }
+  .serif { font-family: "Playfair", serif; font-style: italic; font-weight: 400; }
+  .center { position: absolute; left: 0; right: 0; text-align: center; }
+  .streak { position: absolute; height: 6px; width: 1400px; left: -200px; background: linear-gradient(90deg, transparent, rgba(255,80,85,.0) 20%, rgba(255,120,120,.95) 50%, rgba(255,80,85,0) 80%, transparent); filter: blur(2px); }
+  /* S2 */
+  #logo { position: absolute; left: 140px; width: 800px; top: 610px; }
+  #logo svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 30px 60px rgba(227,38,44,.35)); }
+  /* S4 */
+  .card { position: absolute; left: 60px; width: 960px; height: 720px; top: 600px; border-radius: 44px; overflow: hidden; background: #d9e2e5; box-shadow: 0 60px 120px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.08); }
+  .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .card .shine { position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%); mix-blend-mode: soft-light; }
+  .wipe { position: absolute; left: 0; right: 0; height: 900px; background: linear-gradient(180deg, transparent, rgba(227,38,44,.55) 35%, rgba(255,110,110,.75) 50%, rgba(227,38,44,.55) 65%, transparent); filter: blur(6px); mix-blend-mode: screen; }
+  .cap { position: absolute; left: 60px; right: 60px; }
+  .cap .name { font-size: 76px; font-weight: 800; letter-spacing: -.02em; line-height: 1.02; }
+  .cap .spec { font-size: 52px; color: #ff6b6b; margin-top: 18px; }
+  .idx { font-size: 28px; font-weight: 700; letter-spacing: .2em; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bar { height: 4px; background: rgba(255,255,255,.14); border-radius: 4px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--red); }
+  .grid4 { position: absolute; left: 60px; top: 560px; width: 960px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid4 div { position: relative; height: 320px; border-radius: 32px; overflow: hidden; background: #d9e2e5; }
+  .grid4 img { width: 100%; height: 100%; object-fit: cover; }
+  /* S5 */
+  .stat { position: absolute; left: 90px; right: 90px; display: flex; align-items: baseline; gap: 34px; border-bottom: 2px solid rgba(255,255,255,.1); padding-bottom: 34px; }
+  .stat b { font-size: 190px; font-weight: 800; letter-spacing: -.05em; line-height: .9; color: #fff; min-width: 300px; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 50px; font-weight: 600; color: #e9e9ec; line-height: 1.15; }
+  .stat em { color: var(--red); font-style: normal; }
+  /* S6 */
+  .pill { display: inline-flex; align-items: center; gap: 22px; padding: 18px 34px 18px 18px; border-radius: 999px; border: 2px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); font-size: 40px; font-weight: 700; }
+  .pill i { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; }
+  .pill svg { width: 40px; height: 40px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg" class="layer"></div>
+  <div id="glow"></div>
+  <canvas id="gl" width="1080" height="1920"></canvas>
+
+  <!-- S1 -->
+  <div id="s1" class="layer">
+    <div class="streak" id="streak1" style="top: 980px"></div>
+    <div class="center" id="s1a" style="top: 1450px"><p class="eyebrow">O‘zbekistonda ishlab chiqarilgan</p></div>
+    <div class="center" id="s1b" style="top: 1520px"><p class="serif" style="font-size: 78px">qadoqlash lentalari</p></div>
+  </div>
+
+  <!-- S2 -->
+  <div id="s2" class="layer">
+    <div id="logo"></div>
+    <div class="center" id="s2a" style="top: 1210px"><p class="serif" style="font-size: 72px; line-height: 1.2">Har bir qadoq —<br /><span style="color: #ff6b6b">mustahkam yopiladi</span></p></div>
+  </div>
+
+  <!-- S3 -->
+  <div id="s3" class="layer">
+    <div class="center" id="s3a" style="top: 230px"><p class="eyebrow">Asia Scotch katalogi</p></div>
+    <div class="center" id="s3b" style="top: 300px"><p style="font-size: 104px; font-weight: 800; letter-spacing: -.03em; line-height: 1">Har qanday ish</p><p class="serif" style="font-size: 104px; color: #ff6b6b; line-height: 1.15">uchun lenta</p></div>
+    <div class="center" id="s3c" style="top: 1420px; left: 80px; right: 80px; font-size: 48px; font-weight: 700; display: flex; flex-wrap: wrap; justify-content: center; row-gap: 18px"></div>
+  </div>
+
+  <!-- S4 -->
+  <div id="s4" class="layer"></div>
+
+  <!-- S5 -->
+  <div id="s5" class="layer">
+    <div class="center" id="s5h" style="top: 250px"><p class="eyebrow">Nega Asia Scotch</p></div>
+  </div>
+
+  <!-- S6 -->
+  <div id="s6" class="layer">
+    <div id="endlogo" style="position: absolute; left: 190px; width: 700px; top: 860px"></div>
+    <div class="center" id="s6a" style="top: 1040px"><p class="eyebrow" style="color: var(--muted)">Buyurtma uchun qo‘ng‘iroq qiling</p></div>
+    <div class="center" id="s6b" style="top: 1100px"><p style="font-size: 104px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums">+998 93 520 60 50</p></div>
+    <div class="center" id="s6c" style="top: 1290px; display: flex; justify-content: center; gap: 24px">
+      <span class="pill"><i style="background: #229ED9"><svg viewBox="0 0 24 24" fill="#fff"><path d="M21.2 3.3 2.9 10.4c-1.25.5-1.24 1.2-.23 1.51l4.7 1.47 1.8 5.53c.22.6.11.84.75.84.49 0 .71-.22.98-.49l2.36-2.3 4.9 3.62c.9.5 1.55.24 1.78-.84l3.22-15.17c.33-1.32-.5-1.92-1.36-1.53Zm-3.1 3.86-8.9 8.03-.35 3.73-1.66-5.1 10.07-6.36c.48-.3.92-.13.56.2Z"/></svg></i>Telegram</span>
+      <span class="pill"><i style="background: linear-gradient(45deg,#f9a03f,#e1306c 45%,#833ab4)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg></i>@scotch_asia</span>
+    </div>
+    <div class="center" id="s6d" style="top: 1470px"><p style="font-size: 38px; font-weight: 600; color: #e9e9ec">Buyurtma 5 qutidan · <span style="color: #ff6b6b">Yetkazib berish xizmati</span></p></div>
+    <div class="center" id="s6e" style="top: 1560px"><p style="font-size: 32px; letter-spacing: .08em; color: var(--muted)">asia-skoch123.vercel.app</p></div>
+  </div>
+
+  <div id="flash" class="layer"></div>
+  <canvas id="grain" class="layer" width="540" height="960" style="width: 1080px; height: 1920px"></canvas>
+  <div id="vignette" class="layer"></div>
+  <div id="fade" class="layer" style="background: #000; opacity: 0"></div>
+</div>
+
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js" } }</script>
+<script type="module">
+import * as THREE from "three";
+import { RoomEnvironment } from "/node_modules/three/examples/jsm/environments/RoomEnvironment.js";
+
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eOut = (x) => 1 - Math.pow(1 - x, 4);
+const eIO = (x) => (x < 0.5 ? 8 * x ** 4 : 1 - Math.pow(-2 * x + 2, 4) / 2);
+const eBack = (x) => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const lerp = (a, b, x) => a + (b - a) * x;
+const $ = (id) => document.getElementById(id);
+const show = (el, o) => { el.style.opacity = o; el.style.visibility = o <= 0.001 ? "hidden" : "visible"; };
+/** fade in over [a, a+d], out over [b-d2, b] */
+const window_ = (t, a, b, d = 0.45, d2 = 0.35) => Math.min(eOut(prog(t, a, a + d)), 1 - eIO(prog(t, b - d2, b)));
+const rise = (el, t, a, d = 0.7, dy = 60) => { const p = eOut(prog(t, a, a + d)); el.style.transform = `translateY(${(1 - p) * dy}px)`; return p; };
+
+// ---------- timeline ----------
+export const DURATION = 30;
+const T = { s1: [0, 3.5], s2: [3.4, 6.7], s3: [6.6, 10.05], s4: [10.0, 19.95], s4b: [19.9, 21.75], s5: [21.7, 25.3], s6: [25.2, 30] };
+const SHOT = 1.65;
+
+const shots = [
+  { img: "clear-36x75", eyebrow: "Qadoqlash", name: "Shaffof qadoqlash lentasi", spec: "36–60 mm · 35 dan 300 metrgacha" },
+  { img: "logo-60x35", eyebrow: "Logotipli", name: "Asia Scotch logotipli lenta", spec: "Butun uzunligi bo‘ylab brend" },
+  { img: "color-red", eyebrow: "Rangli", name: "Rangli qadoqlash lentasi", spec: "Sariq · Ko‘k · Qizil" },
+  { img: "office-amber-green-a", eyebrow: "Ofis", name: "Ofis lentasi", spec: "Ko‘plab rang juftliklari" },
+  { img: "insul-line-a", eyebrow: "Izolenta", name: "Izolyatsiya lentasi", spec: "5 rang to‘plami" },
+  { img: "jumbo-single", eyebrow: "Sanoat", name: "Sanoat rulonlari", spec: "Katta hajmdagi qadoqlash uchun" },
+];
+const specials = ["aluminum-a", "hazard-a", "foam", "crystal-60x200"];
+const stats = [
+  { n: 10, label: "mahsulot <em>turi</em>" },
+  { n: 46, label: "o‘lcham va <em>rang</em>" },
+  { n: 5, label: "qutidan <em>buyurtma</em>" },
+  { n: null, label: "Yetkazib berish <em>xizmati</em>" },
+];
+const cats = ["Qadoqlash", "Ofis", "Izolenta", "Sanoat", "Maxsus"];
+
+// ---------- DOM build ----------
+const s4 = $("s4");
+shots.forEach((s, i) => {
+  const wrap = document.createElement("div");
+  wrap.className = "layer";
+  wrap.id = `shot${i}`;
+  wrap.innerHTML = `
+    <div class="wipe"></div>
+    <div class="cap top" style="top: 380px"><p class="idx">0${i + 1} <span style="opacity:.45">/ 0${shots.length}</span></p><div class="bar" style="margin-top: 22px; width: 960px"><i></i></div><p class="eyebrow" style="margin-top: 56px">${s.eyebrow}</p></div>
+    <div class="card"><img src="/public/images/catalog/${s.img}.webp" /><div class="shine"></div></div>
+    <div class="cap bottom" style="top: 1380px"><p class="name">${s.name}</p><p class="spec serif">${s.spec}</p></div>`;
+  s4.appendChild(wrap);
+});
+const sp = document.createElement("div");
+sp.className = "layer";
+sp.id = "special";
+sp.innerHTML = `<div class="cap" style="top: 330px"><p class="eyebrow">Maxsus</p><p class="name" style="font-size: 88px; font-weight: 800; letter-spacing: -.02em; margin-top: 24px">Maxsus lentalar</p></div>
+  <div class="grid4">${specials.map((n) => `<div><img src="/public/images/catalog/${n}-sm.webp" /></div>`).join("")}</div>
+  <div class="cap" style="top: 1300px"><p class="serif" style="font-size: 58px; color: #ff6b6b">Folga · Signal · Ko‘pikli · Kristall</p></div>`;
+s4.appendChild(sp);
+const s5 = $("s5");
+stats.forEach((s, i) => {
+  const el = document.createElement("div");
+  el.className = "stat";
+  el.id = `stat${i}`;
+  el.style.top = `${430 + i * 300}px`;
+  el.innerHTML = s.n === null
+    ? `<b style="font-size:150px"><svg viewBox="0 0 24 24" width="170" height="170" fill="none" stroke="#e3262c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62L18.3 8.38A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></b><span>${s.label}</span>`
+    : `<b>0</b><span>${s.label}</span>`;
+  s5.appendChild(el);
+});
+const catEl = $("s3c");
+catEl.innerHTML = cats.map((c, i) => `<span data-i="${i}" style="display:inline-block;margin:0 14px">${c}${i < cats.length - 1 ? '<span style="color:#e3262c;margin-left:28px">·</span>' : ""}</span>`).join("");
+
+const logoSvg = await (await fetch("/public/brand/asia-scotch-logo.svg")).text();
+$("logo").innerHTML = logoSvg;
+$("endlogo").innerHTML = logoSvg;
+
+// grain: a few pre-baked noise frames
+const grain = $("grain");
+const gctx = grain.getContext("2d");
+const grainFrames = [];
+let seed = 3;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+for (let f = 0; f < 6; f++) {
+  const id = gctx.createImageData(540, 960);
+  for (let i = 0; i < id.data.length; i += 4) { const v = rnd() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; }
+  grainFrames.push(id);
+}
+
+// ---------- three.js ----------
+const renderer = new THREE.WebGLRenderer({ canvas: $("gl"), antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(1080, 1920, false);
+renderer.setClearColor(0x000000, 0);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.82;
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(renderer);
+scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.3;
+scene.add(new THREE.AmbientLight(0xffffff, 0.25));
+const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(3, 4, 5); scene.add(key);
+const rim = new THREE.DirectionalLight(0xff4a50, 2.2); rim.position.set(-4, 1, -3); scene.add(rim);
+const fill = new THREE.DirectionalLight(0xffe2dc, 0.6); fill.position.set(-3, -2, 4); scene.add(fill);
+const camera = new THREE.PerspectiveCamera(30, 1080 / 1920, 0.1, 100);
+
+const RED = "#c3141b";
+function printedTexture(bg = RED, fg = "#ffffff", g2 = "#b8121a") {
+  const w = 2048, h = 200, c = document.createElement("canvas"); c.width = w; c.height = h;
+  const x = c.getContext("2d");
+  const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, g2); g.addColorStop(0.5, bg); g.addColorStop(1, g2);
+  x.fillStyle = g; x.fillRect(0, 0, w, h);
+  x.fillStyle = fg; x.font = "italic 700 104px Arial"; x.textBaseline = "middle";
+  for (let i = 0; i < 4; i++) { const X = (w / 4) * i + 70; x.beginPath(); x.arc(X + 34, h / 2, 34, 0, 7); x.fill(); x.fillStyle = bg; x.beginPath(); x.arc(X + 36, h / 2 + 2, 15, 0, 7); x.fill(); x.fillStyle = fg; x.fillText("Asia Scotch", X + 88, h / 2 + 4); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.anisotropy = 8; return t;
+}
+function sideTexture(color) {
+  const s = 512, c = document.createElement("canvas"); c.width = c.height = s; const x = c.getContext("2d");
+  x.fillStyle = color; x.fillRect(0, 0, s, s); let sd = 11; const r = () => ((sd = (sd * 16807) % 2147483647) - 1) / 2147483646;
+  for (let q = 0.3 * s; q < s / 2; q += 1.3) { x.strokeStyle = `rgba(${r() > 0.5 ? "255,255,255" : "0,0,0"},${0.03 + r() * 0.07})`; x.lineWidth = 1.2; x.beginPath(); x.arc(s / 2, s / 2, q, 0, 7); x.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function stripeTexture() {
+  const c = document.createElement("canvas"); c.width = 1024; c.height = 128; const x = c.getContext("2d");
+  x.fillStyle = "#f2c21b"; x.fillRect(0, 0, 1024, 128); x.fillStyle = "#111";
+  for (let i = -2; i < 24; i++) { x.beginPath(); x.moveTo(i * 64, 128); x.lineTo(i * 64 + 32, 128); x.lineTo(i * 64 + 96, 0); x.lineTo(i * 64 + 64, 0); x.fill(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.repeat.x = 2; return t;
+}
+function labelTexture() {
+  const c = document.createElement("canvas"); c.width = 1024; c.height = 96; const x = c.getContext("2d");
+  x.fillStyle = "#f7f5f1"; x.fillRect(0, 0, 1024, 96); x.fillStyle = "#d41920"; x.font = "italic 700 54px Arial"; x.textBaseline = "middle";
+  for (let i = 0; i < 4; i++) x.fillText("Asia Scotch", i * 256 + 6, 50);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.repeat.x = -1; return t; // seen from inside: mirror
+}
+function ringGeo(a, b) { const g = new THREE.RingGeometry(a, b, 128, 1); const p = g.attributes.position, u = g.attributes.uv; for (let i = 0; i < p.count; i++) u.setXY(i, p.getX(i) / (2 * b) + 0.5, p.getY(i) / (2 * b) + 0.5); return g; }
+
+/** A tape roll: axis along Z. opts: outerMat, sideMat, width, outer, core, hole, label */
+function makeRoll({ outerMat, sideMat, width = 0.62, outer = 1, core = 0.62, hole = 0.5, coreColor = "#f6f3ee", label = false, darkHole = false }) {
+  const g = new THREE.Group();
+  const half = width / 2;
+  const cyl = new THREE.Mesh(new THREE.CylinderGeometry(outer, outer, width, 160, 1, true), outerMat); cyl.rotation.x = Math.PI / 2; g.add(cyl);
+  const ring = ringGeo(core, outer);
+  const a = new THREE.Mesh(ring, sideMat); a.position.z = half; g.add(a);
+  const b = new THREE.Mesh(ring, sideMat); b.position.z = -half; b.rotation.y = Math.PI; g.add(b);
+  const coreMat = new THREE.MeshStandardMaterial({ color: coreColor, roughness: 0.85 });
+  const cr = ringGeo(hole, core);
+  const c1 = new THREE.Mesh(cr, coreMat); c1.position.z = half + 0.01; g.add(c1);
+  const c2 = new THREE.Mesh(cr, coreMat); c2.position.z = -half - 0.01; c2.rotation.y = Math.PI; g.add(c2);
+  const inner = new THREE.Mesh(new THREE.CylinderGeometry(hole, hole, width + 0.02, 96, 1, true),
+    label ? new THREE.MeshStandardMaterial({ map: labelTexture(), roughness: 0.7, side: THREE.BackSide }) : new THREE.MeshStandardMaterial({ color: darkHole ? "#2a2a2d" : "#e9e4dc", roughness: 0.85, side: THREE.BackSide }));
+  inner.rotation.x = Math.PI / 2; g.add(inner);
+  // core outer surface (visible through transparent tape)
+  const coreOut = new THREE.Mesh(new THREE.CylinderGeometry(core, core, width + 0.02, 96, 1, true), coreMat); coreOut.rotation.x = Math.PI / 2; g.add(coreOut);
+  if (darkHole) { const d = new THREE.Mesh(new THREE.CircleGeometry(hole, 64), new THREE.MeshStandardMaterial({ color: "#0b0b0c" })); d.position.z = -half + 0.02; g.add(d); }
+  return g;
+}
+const tape = { roughness: 0.38, clearcoat: 0.45, clearcoatRoughness: 0.35 };
+
+// Hero: branded red roll + tail
+const printed = printedTexture();
+const hero = new THREE.Group();
+const heroSpin = makeRoll({ outerMat: new THREE.MeshPhysicalMaterial({ map: printed, ...tape }), sideMat: new THREE.MeshPhysicalMaterial({ map: sideTexture(RED), ...tape }), darkHole: true, hole: 0.49 });
+hero.add(heroSpin);
+const tailTex = printed.clone(); tailTex.needsUpdate = true; tailTex.wrapS = THREE.RepeatWrapping;
+const tm = new THREE.MeshPhysicalMaterial({ color: RED, ...tape });
+const tailTop = new THREE.MeshPhysicalMaterial({ map: tailTex, ...tape });
+const tail = new THREE.Mesh(new THREE.BoxGeometry(1, 0.012, 0.62), [tm, tm, tailTop, new THREE.MeshPhysicalMaterial({ color: "#9e0f15", ...tape }), tm, tm]);
+hero.add(tail);
+scene.add(hero);
+
+// Carousel of product rolls
+const amber = new THREE.MeshPhysicalMaterial({ color: "#f3b13c", roughness: 0.18, clearcoat: 1, transparent: true, opacity: 0.82, transmission: 0 });
+const amberSide = new THREE.MeshPhysicalMaterial({ map: sideTexture("#e8a12f"), roughness: 0.2, clearcoat: 1, transparent: true, opacity: 0.9 });
+const solid = (c) => [new THREE.MeshPhysicalMaterial({ color: c, ...tape }), new THREE.MeshPhysicalMaterial({ map: sideTexture(c), ...tape })];
+const [redA, redS] = solid("#b3121a");
+const [yelA, yelS] = solid("#f2c21b");
+const [bluA, bluS] = solid("#1f5fd1");
+const silver = new THREE.MeshPhysicalMaterial({ color: "#d9dde2", metalness: 1, roughness: 0.22 });
+const silverS = new THREE.MeshPhysicalMaterial({ map: sideTexture("#b9bec5"), metalness: 0.9, roughness: 0.3 });
+const hazard = new THREE.MeshPhysicalMaterial({ map: stripeTexture(), ...tape });
+const carousel = new THREE.Group();
+const rolls = [
+  makeRoll({ outerMat: amber, sideMat: amberSide, label: true, coreColor: "#f7f5f1", width: 0.7 }),
+  makeRoll({ outerMat: redA, sideMat: redS, label: true, width: 0.7 }),
+  makeRoll({ outerMat: silver, sideMat: silverS, label: true, width: 0.7 }),
+  makeRoll({ outerMat: yelA, sideMat: yelS, label: true, width: 0.7 }),
+  makeRoll({ outerMat: hazard, sideMat: new THREE.MeshPhysicalMaterial({ map: sideTexture("#e0b21a"), ...tape }), label: true, width: 0.7 }),
+  makeRoll({ outerMat: bluA, sideMat: bluS, width: 0.26, outer: 0.72, core: 0.55, hole: 0.47, coreColor: "#ece6dc" }),
+];
+rolls.forEach((r, i) => { const holder = new THREE.Group(); holder.add(r); carousel.add(holder); });
+scene.add(carousel);
+// Soft floor shadow
+const shTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d"); const g = x.createRadialGradient(128, 128, 0, 128, 128, 128); g.addColorStop(0, "rgba(0,0,0,.65)"); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); })();
+const floorShadow = new THREE.Mesh(new THREE.PlaneGeometry(7, 7), new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false }));
+floorShadow.rotation.x = -Math.PI / 2; scene.add(floorShadow);
+
+// ---------- preload ----------
+await document.fonts.ready;
+await Promise.all([...document.images].map((im) => (im.complete ? im.decode().catch(() => {}) : new Promise((r) => { im.onload = im.onerror = r; }).then(() => im.decode().catch(() => {})))));
+
+// ---------- frame ----------
+function heroPose(t, { x = 0, y = 0, s = 1, spin = 0, tailLen = 1.55, ry = -0.3, rx = 0.34 }) {
+  hero.visible = true;
+  hero.position.set(x, y, 0);
+  hero.scale.setScalar(s);
+  hero.rotation.set(rx, ry, 0);
+  heroSpin.rotation.z = -spin;
+  const L = Math.max(0.001, tailLen);
+  tail.scale.x = L;
+  tail.position.set(-L / 2, -1 + 0.006, 0);
+  tailTex.repeat.set(L / (2 * Math.PI), 1);
+  tailTex.offset.x = spin / (2 * Math.PI) - L / (2 * Math.PI);
+}
+
+function renderFrame(t) {
+  // global ambience
+  const breathe = 0.5 + 0.5 * Math.sin(t * 0.9);
+  $("glow").style.transform = `translate(${Math.sin(t * 0.35) * 120}px, ${Math.cos(t * 0.27) * 160 + (t > 25 ? -300 : 0)}px) scale(${0.85 + breathe * 0.2})`;
+  $("glow").style.opacity = 0.55 + breathe * 0.25;
+  gctx.putImageData(grainFrames[Math.floor(t * 24) % grainFrames.length], 0, 0);
+
+  // flashes at hits
+  const hits = [3.4, 10.0, 25.2];
+  let fl = 0; for (const h of hits) { const d = t - h; if (d >= -0.05 && d < 0.6) fl = Math.max(fl, d < 0 ? 0 : Math.pow(1 - d / 0.6, 2) * 0.85); }
+  $("flash").style.opacity = fl;
+
+  hero.visible = false; carousel.visible = false; floorShadow.visible = false;
+
+  // ---- S1: hero roll arrives, unrolls ----
+  const o1 = window_(t, 0, T.s1[1], 0.6, 0.4);
+  show($("s1"), o1 > 0 ? 1 : 0);
+  if (t < T.s1[1] + 0.05) {
+    const p = eOut(prog(t, 0, 2.2));
+    camera.position.set(lerp(1.2, 0, p), lerp(-0.6, 0.15, p), lerp(13, 9.2, eOut(prog(t, 0, 3.5))));
+    camera.lookAt(0, 0.15, 0);
+    heroPose(t, { x: 0.38, y: 0.3, s: lerp(0.45, 0.86, eBack(prog(t, 0, 1.4))), spin: 9 * (1 - Math.pow(1 - prog(t, 0, 3.6), 3)) + t * 0.6, tailLen: 1.9 * eOut(prog(t, 0.5, 2.4)), ry: lerp(-1.4, -0.35, eOut(prog(t, 0, 2.4))), rx: lerp(0.9, 0.3, eOut(prog(t, 0, 2.4))) });
+    const k = 1 - prog(t, T.s1[1] - 0.4, T.s1[1]);
+    hero.scale.multiplyScalar(lerp(1.15, 1, k));
+    $("gl").style.opacity = k;
+    const st = prog(t, 0.15, 1.25);
+    $("streak1").style.transform = `translateX(${lerp(-1400, 1400, eIO(st))}px)`;
+    $("streak1").style.opacity = Math.sin(st * Math.PI);
+    show($("s1a"), Math.min(eOut(prog(t, 1.0, 1.6)), k)); rise($("s1a"), t, 1.0);
+    show($("s1b"), Math.min(eOut(prog(t, 1.3, 1.9)), k)); rise($("s1b"), t, 1.3);
+  }
+
+  // ---- S2: logo reveal ----
+  const o2 = window_(t, T.s2[0], T.s2[1], 0.3, 0.4);
+  show($("s2"), o2);
+  if (o2 > 0) {
+    const p = eOut(prog(t, 3.45, 4.4));
+    const lg = $("logo");
+    lg.style.clipPath = `inset(0 ${100 - p * 100}% 0 0)`;
+    lg.style.transform = `scale(${lerp(1.12, 1, eOut(prog(t, 3.4, 5.5))) + prog(t, 5.5, 6.7) * 0.04})`;
+    lg.style.filter = `blur(${(1 - eOut(prog(t, 3.4, 4.0))) * 10}px)`;
+    show($("s2a"), eOut(prog(t, 4.5, 5.1))); rise($("s2a"), t, 4.5, 0.8, 50);
+  }
+
+  // ---- S3: carousel of rolls ----
+  const o3 = window_(t, T.s3[0], T.s3[1], 0.5, 0.35);
+  show($("s3"), o3);
+  if (o3 > 0) {
+    carousel.visible = true; floorShadow.visible = true;
+    const lt = t - T.s3[0];
+    $("gl").style.opacity = o3;
+    camera.position.set(Math.sin(lt * 0.25) * 1.0, 2.4 - lt * 0.12, 14.5 - lt * 0.4);
+    camera.lookAt(0, 0.2, 0);
+    const n = rolls.length;
+    carousel.children.forEach((h, i) => {
+      const a = (i / n) * Math.PI * 2 + lt * 0.55 + 0.4;
+      const R = 1.5;
+      h.position.set(Math.sin(a) * R, 0.1 + Math.sin(lt * 1.4 + i) * 0.12, Math.cos(a) * R);
+      h.rotation.set(0, a + Math.PI / 2 * 0.0, 0);
+      const r = h.children[0];
+      r.rotation.set(0.12 * Math.sin(i * 2.1), -a + 0.4 + Math.sin(a * 1.3 + i) * 0.45, 0);
+      r.rotation.z = -lt * (1.2 + i * 0.15);
+      const sc = eBack(prog(t, T.s3[0] + 0.08 * i, T.s3[0] + 0.08 * i + 0.7));
+      h.scale.setScalar(Math.max(0.001, sc * (i === 5 ? 0.86 : 0.62)));
+    });
+    floorShadow.position.set(0, -0.75, 0); floorShadow.scale.setScalar(0.75);
+    show($("s3a"), eOut(prog(t, 6.8, 7.3))); rise($("s3a"), t, 6.8);
+    show($("s3b"), eOut(prog(t, 7.0, 7.6))); rise($("s3b"), t, 7.0, 0.8, 80);
+    show($("s3c"), 1);
+    [...$("s3c").children].forEach((c, i) => { const q = eOut(prog(t, 7.6 + i * 0.28, 8.1 + i * 0.28)); c.style.opacity = q; c.style.transform = `translateY(${(1 - q) * 30}px)`; });
+    
+  }
+  if (!(o3 > 0) && !(t < T.s1[1] + 0.05) && t < T.s6[0]) $("gl").style.opacity = 0;
+
+  // ---- S4: photo montage ----
+  const in4 = t >= T.s4[0] - 0.05 && t < T.s4b[1];
+  show($("s4"), in4 ? 1 : 0);
+  if (in4) {
+    shots.forEach((s, i) => {
+      const a = T.s4[0] + i * SHOT, b = a + SHOT;
+      const el = $(`shot${i}`);
+      const vis = t >= a - 0.02 && t < b + 0.45;
+      show(el, vis ? 1 : 0);
+      if (!vis) return;
+      const lt = t - a;
+      const pin = eOut(prog(lt, 0.05, 0.6));
+      const out = eIO(prog(t, b - 0.05, b + 0.4));
+      // red wipe that sweeps up and reveals the card
+      const w = el.querySelector(".wipe");
+      const wp = prog(lt, 0, 0.5);
+      w.style.transform = `translateY(${lerp(1920, -900, eIO(wp))}px)`;
+      w.style.opacity = wp < 1 ? 1 : 0;
+      const card = el.querySelector(".card");
+      card.style.clipPath = `inset(${(1 - pin) * 100}% 0 0 0 round 44px)`;
+      card.style.transform = `translateY(${-out * 140}px) scale(${1 - out * 0.06})`;
+      card.style.opacity = 1 - out;
+      const img = card.querySelector("img");
+      const kb = prog(lt, 0, SHOT + 0.4);
+      img.style.transform = `scale(${lerp(1.18, 1.04, kb)}) translate(${(i % 2 ? -1 : 1) * lerp(-18, 18, kb)}px, ${lerp(10, -10, kb)}px)`;
+      card.querySelector(".shine").style.transform = `translateX(${lerp(-120, 120, eIO(prog(lt, 0.4, 1.4)))}%)`;
+      const top = el.querySelector(".cap.top"), bot = el.querySelector(".cap.bottom");
+      const tq = eOut(prog(lt, 0.25, 0.75));
+      top.style.opacity = tq * (1 - out); top.style.transform = `translateY(${(1 - tq) * -40}px)`;
+      top.querySelector(".bar i").style.width = `${((i + prog(lt, 0, SHOT)) / shots.length) * 100}%`;
+      const bq = eOut(prog(lt, 0.3, 0.85));
+      bot.style.opacity = bq * (1 - out); bot.style.transform = `translateY(${(1 - bq) * 70}px)`;
+      bot.querySelector(".spec").style.opacity = eOut(prog(lt, 0.5, 1.0));
+    });
+    // specials grid
+    const el = $("special");
+    const o = window_(t, T.s4b[0], T.s4b[1], 0.3, 0.3);
+    show(el, o);
+    if (o > 0) {
+      [...el.querySelectorAll(".grid4 div")].forEach((d, i) => {
+        const q = eBack(prog(t, T.s4b[0] + i * 0.1, T.s4b[0] + i * 0.1 + 0.55));
+        d.style.transform = `scale(${Math.max(0, q)})`;
+        d.querySelector("img").style.transform = `scale(${lerp(1.15, 1.0, prog(t, T.s4b[0], T.s4b[1]))})`;
+      });
+      rise(el.querySelector(".cap"), t, T.s4b[0], 0.6, 50);
+    }
+  }
+
+  // ---- S5: stats ----
+  const o5 = window_(t, T.s5[0], T.s5[1], 0.3, 0.35);
+  show($("s5"), o5);
+  if (o5 > 0) {
+    show($("s5h"), eOut(prog(t, T.s5[0], T.s5[0] + 0.5)));
+    stats.forEach((s, i) => {
+      const a = T.s5[0] + 0.2 + i * 0.42;
+      const el = $(`stat${i}`);
+      const q = eOut(prog(t, a, a + 0.6));
+      el.style.opacity = q;
+      el.style.transform = `translateX(${(1 - q) * 120}px)`;
+      if (s.n !== null) el.querySelector("b").textContent = Math.round(s.n * eOut(prog(t, a, a + 1.1)));
+      el.style.borderBottomColor = `rgba(227,38,44,${0.15 + 0.6 * q})`;
+    });
+  }
+
+  // ---- S6: end card ----
+  const o6 = eOut(prog(t, T.s6[0], T.s6[0] + 0.5));
+  show($("s6"), o6);
+  if (t >= T.s6[0]) {
+    const lt = t - T.s6[0];
+    $("gl").style.opacity = o6;
+    camera.position.set(0, 0, 9.2); camera.lookAt(0, 0, 0);
+    heroPose(t, { x: 0.42, y: 1.45, s: lerp(0.4, 0.62, eBack(prog(lt, 0, 1.0))), spin: lt * 1.1 + 2, tailLen: 1.55, ry: -0.3 + Math.sin(lt * 0.8) * 0.12, rx: 0.32 });
+    const lg = $("endlogo");
+    lg.style.clipPath = "inset(70% 0 0 0)"; // wordmark only (the roll is the live 3D one)
+    lg.style.transform = `translateY(${(1 - eOut(prog(lt, 0.2, 0.9))) * 60 - 420}px)`;
+    lg.style.opacity = eOut(prog(lt, 0.2, 0.9));
+    [["s6a", 0.6], ["s6b", 0.75], ["s6c", 1.0], ["s6d", 1.25], ["s6e", 1.45]].forEach(([id, a]) => { show($(id), eOut(prog(lt, a, a + 0.5))); rise($(id), t, T.s6[0] + a, 0.6, 50); });
+    const pulse = 1 + Math.max(0, Math.sin((lt - 1.5) * 3)) * 0.02 * (lt > 1.5 ? 1 : 0);
+    $("s6b").style.transform += ` scale(${pulse})`;
+  }
+  $("fade").style.opacity = eIO(prog(t, 29.4, 30));
+
+  renderer.render(scene, camera);
+}
+
+window.renderFrame = (t) => { renderFrame(t); return true; };
+window.__ready = true;
+renderFrame(0);
+</script>
+</body>
+</html>
