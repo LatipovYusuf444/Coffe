@@ -13,9 +13,13 @@ export function Footer() {
   const c = site.contacts;
 
   const toTop = () => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-    document.querySelector<HTMLAnchorElement>("header a")?.focus({ preventScroll: true });
+    document
+      .querySelector<HTMLAnchorElement>("header a")
+      ?.focus({ preventScroll: true });
   };
 
   return (
@@ -24,14 +28,19 @@ export function Footer() {
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Logo variant="stacked" className="h-20 w-auto" />
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">{t.footer.description}</p>
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">
+              {t.footer.description}
+            </p>
           </div>
           <nav aria-label={t.footer.navTitle}>
             <h2 className="eyebrow">{t.footer.navTitle}</h2>
             <ul className="mt-5 space-y-1">
               {sectionIds.map((id) => (
                 <li key={id}>
-                  <a href={`#${id}`} className="inline-flex min-h-9 items-center text-sm text-muted transition-colors hover:text-text">
+                  <a
+                    href={`#${id}`}
+                    className="inline-flex min-h-9 items-center text-sm text-muted transition-colors hover:text-text"
+                  >
                     {t.nav[id]}
                   </a>
                 </li>
@@ -43,7 +52,10 @@ export function Footer() {
             <ul className="mt-5 space-y-1">
               {productCategories.map((cat) => (
                 <li key={cat}>
-                  <a href="#products" className="inline-flex min-h-9 items-center text-sm text-muted transition-colors hover:text-text">
+                  <a
+                    href="#products"
+                    className="inline-flex min-h-9 items-center text-sm text-muted transition-colors hover:text-text"
+                  >
                     {t.products.categories[cat]}
                   </a>
                 </li>
@@ -55,7 +67,10 @@ export function Footer() {
             <ul className="mt-5 space-y-2 text-sm text-muted">
               {c.phone && (
                 <li>
-                  <a href={`tel:${c.phone.replace(/[^\d+]/g, "")}`} className="hover:text-text">
+                  <a
+                    href={`tel:${c.phone.replace(/[^\d+]/g, "")}`}
+                    className="hover:text-text"
+                  >
                     {c.phone}
                   </a>
                 </li>
@@ -70,21 +85,34 @@ export function Footer() {
               {c.address && <li>{c.address[locale] ?? c.address.uz}</li>}
               {c.telegram && (
                 <li>
-                  <a href={`https://t.me/${c.telegram}`} target="_blank" rel="noopener noreferrer" className="hover:text-text">
+                  <a
+                    href={`https://t.me/${c.telegram}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-text"
+                  >
                     Telegram
                   </a>
                 </li>
               )}
               {c.instagram && (
                 <li>
-                  <a href={c.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-text">
+                  <a
+                    href={c.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-text"
+                  >
                     Instagram
                   </a>
                 </li>
               )}
               {!hasAnyContact() && <li>{t.footer.contactPending}</li>}
               <li>
-                <a href="#inquiry" className="font-semibold text-accent-strong hover:underline">
+                <a
+                  href="#inquiry"
+                  className="font-semibold text-accent-strong hover:underline"
+                >
                   {t.common.requestQuote}
                 </a>
               </li>
@@ -92,7 +120,10 @@ export function Footer() {
           </div>
         </div>
 
-        <p aria-hidden className="pointer-events-none mt-20 text-center text-[17vw] leading-[0.8] font-extrabold tracking-[-0.06em] text-text/[0.04] select-none lg:text-[13.5vw]">
+        <p
+          aria-hidden
+          className="pointer-events-none mt-20 text-center text-[17vw] leading-[0.8] font-extrabold tracking-[-0.06em] text-text/[0.04] select-none lg:text-[13.5vw]"
+        >
           Asia Scotch
         </p>
 

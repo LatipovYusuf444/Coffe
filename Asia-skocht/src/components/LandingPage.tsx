@@ -23,38 +23,51 @@ import { Contact } from "@/components/sections/Contact";
 import { Marquee } from "@/components/sections/Marquee";
 import { Gallery } from "@/components/sections/Gallery";
 import { FloatingCall } from "@/components/ui/CallButton";
+import { CompareProvider } from "@/components/compare/CompareProvider";
+import { CompareBar } from "@/components/compare/CompareBar";
+import { CompareDialog } from "@/components/compare/CompareDialog";
 
-export function LandingPage({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+export function LandingPage({
+  locale,
+  dict,
+}: {
+  locale: Locale;
+  dict: Dictionary;
+}) {
   return (
     <I18nProvider locale={locale} dict={dict}>
       <MotionConfig reducedMotion="user">
         <InquiryProvider>
-          <a
-            href="#main"
-            className="fixed top-3 left-3 z-[100] -translate-y-24 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-accent-contrast transition-transform focus:translate-y-0"
-          >
-            {dict.nav.skip}
-          </a>
-          <Header />
-          <main id="main" tabIndex={-1} className="outline-none">
-            <Hero />
-            <Marquee />
-            <ProductsSection />
-            <Gallery />
-            <ViewerSection />
-            <BrandStory />
-            <Manufacturing />
-            <Advantages />
-            <Pricing />
-            <Delivery />
-            <Partners />
-            <InquirySection />
-            <Faq />
-            <Contact />
-          </main>
-          <Footer />
-          <BackToTop />
-          <FloatingCall />
+          <CompareProvider>
+            <a
+              href="#main"
+              className="fixed top-3 left-3 z-[100] -translate-y-24 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-accent-contrast transition-transform focus:translate-y-0"
+            >
+              {dict.nav.skip}
+            </a>
+            <Header />
+            <main id="main" tabIndex={-1} className="outline-none">
+              <Hero />
+              <Marquee />
+              <ProductsSection />
+              <Gallery />
+              <ViewerSection />
+              <BrandStory />
+              <Manufacturing />
+              <Advantages />
+              <Pricing />
+              <Delivery />
+              <Partners />
+              <InquirySection />
+              <Faq />
+              <Contact />
+            </main>
+            <Footer />
+            <BackToTop />
+            <FloatingCall />
+            <CompareBar />
+            <CompareDialog />
+          </CompareProvider>
         </InquiryProvider>
       </MotionConfig>
     </I18nProvider>

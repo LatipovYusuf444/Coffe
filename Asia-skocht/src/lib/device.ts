@@ -11,7 +11,9 @@ export function hasWebGL(): boolean {
     const canvas = document.createElement("canvas");
     const gl = canvas.getContext("webgl2") ?? canvas.getContext("webgl");
     if (!gl) return false;
-    (gl as WebGLRenderingContext).getExtension("WEBGL_lose_context")?.loseContext();
+    (gl as WebGLRenderingContext)
+      .getExtension("WEBGL_lose_context")
+      ?.loseContext();
     return true;
   } catch {
     return false;
@@ -20,7 +22,10 @@ export function hasWebGL(): boolean {
 
 export function detectRenderTier(): RenderTier {
   if (typeof window === "undefined") return "none";
-  const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
+  const nav = navigator as Navigator & {
+    connection?: { saveData?: boolean };
+    deviceMemory?: number;
+  };
   if (nav.connection?.saveData) return "none";
   if (!hasWebGL()) return "none";
   const cores = nav.hardwareConcurrency ?? 4;

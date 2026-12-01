@@ -26,7 +26,9 @@ export function BackToTop() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 12 }}
           onClick={() => {
-            const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const reduce = window.matchMedia(
+              "(prefers-reduced-motion: reduce)",
+            ).matches;
             window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
           }}
           aria-label={t.footer.backToTop}

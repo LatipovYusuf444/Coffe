@@ -31,7 +31,9 @@ export function VariantPicker({
             key={v}
             className={clsx(
               "relative inline-flex cursor-pointer items-center gap-2 rounded-full border transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent",
-              checked ? "border-accent" : "border-line hover:border-line-strong",
+              checked
+                ? "border-accent"
+                : "border-line hover:border-line-strong",
               showLabels ? "py-1.5 pr-3.5 pl-1.5" : "p-1",
             )}
           >
@@ -45,10 +47,17 @@ export function VariantPicker({
             />
             <span
               aria-hidden
-              className={clsx("block rounded-full ring-1 ring-black/10", size === "sm" ? "size-6" : "size-7")}
+              className={clsx(
+                "block rounded-full ring-1 ring-black/10",
+                size === "sm" ? "size-6" : "size-7",
+              )}
               style={{ background: tapeLooks[v].swatch }}
             />
-            <span className={clsx(showLabels ? "text-sm font-medium" : "sr-only")}>{t.viewer.variants[v]}</span>
+            <span
+              className={clsx(showLabels ? "text-sm font-medium" : "sr-only")}
+            >
+              {t.viewer.variants[v]}
+            </span>
           </label>
         );
       })}

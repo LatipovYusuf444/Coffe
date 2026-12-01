@@ -79,7 +79,7 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1440, 1920, 2560]) {
   check((await page.getByText("02 / 05").count()) === 1, "carousel next works");
 
   await page.locator("#products").scrollIntoViewIfNeeded();
-  await page.getByRole("button", { name: "Ofis", pressed: false }).first().click();
+  await page.getByRole("button", { name: "Ofis", exact: true, pressed: false }).first().click();
   check((await page.locator("#products article").count()) >= 1, "category filter shows results");
   await page.fill("#product-search", "zzzz");
   await page.waitForTimeout(500);

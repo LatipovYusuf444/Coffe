@@ -2,7 +2,12 @@
  * Visual definition of each tape variant. Shared by the 3D materials and the
  * 2D SVG illustrations so both always match.
  */
-export const tapeVariants = ["transparent", "brown", "white", "printed"] as const;
+export const tapeVariants = [
+  "transparent",
+  "brown",
+  "white",
+  "printed",
+] as const;
 export type TapeVariant = (typeof tapeVariants)[number];
 
 export interface TapeLook {

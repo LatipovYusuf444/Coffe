@@ -11,6 +11,7 @@ import { useActiveSection } from "@/hooks/useActiveSection";
 import { Button } from "@/components/ui/Button";
 import { EASE } from "@/components/ui/Reveal";
 import { LogoDepth } from "@/components/brand/LogoDepth";
+import { AnnouncementBar } from "./AnnouncementBar";
 import { ThemeToggle } from "./ThemeToggle";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { CallCard, HeaderPhone } from "@/components/ui/CallButton";
@@ -41,7 +42,11 @@ export function Header() {
     const prevOverflow = document.documentElement.style.overflow;
     document.documentElement.style.overflow = "hidden";
     const focusables = () =>
-      Array.from(panelRef.current?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") ?? []);
+      Array.from(
+        panelRef.current?.querySelectorAll<HTMLElement>(
+          "a[href], button:not([disabled])",
+        ) ?? [],
+      );
     window.requestAnimationFrame(() => focusables()[0]?.focus());
 
     const onKey = (e: KeyboardEvent) => {
@@ -79,11 +84,18 @@ export function Header() {
     <header
       className={clsx(
         "fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[background-color,border-color,backdrop-filter] duration-500",
-        solid ? "border-b border-line bg-[var(--glass)] backdrop-blur-xl backdrop-saturate-150" : "border-b border-transparent",
+        solid
+          ? "border-b border-line bg-[var(--glass)] backdrop-blur-xl backdrop-saturate-150"
+          : "border-b border-transparent",
       )}
     >
+      <AnnouncementBar collapsed={solid} />
       <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-4">
-        <a href="#home" className="shrink-0 rounded-md text-[0.95rem]" aria-label="Asia Scotch">
+        <a
+          href="#home"
+          className="shrink-0 rounded-md text-[0.95rem]"
+          aria-label="Asia Scotch"
+        >
           <LogoDepth className="h-8 sm:h-9" />
         </a>
 
@@ -132,7 +144,11 @@ export function Header() {
             aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
+            {open ? (
+              <X className="size-5" aria-hidden />
+            ) : (
+              <Menu className="size-5" aria-hidden />
+            )}
           </button>
         </div>
       </div>
@@ -169,7 +185,11 @@ export function Header() {
                       key={id}
                       initial={{ opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.04 * i + 0.08, duration: 0.5, ease: EASE }}
+                      transition={{
+                        delay: 0.04 * i + 0.08,
+                        duration: 0.5,
+                        ease: EASE,
+                      }}
                     >
                       <a
                         href={`#${id}`}
@@ -181,7 +201,10 @@ export function Header() {
                         )}
                       >
                         {t.nav[labelKey(id)]}
-                        <span aria-hidden className="text-xs font-medium text-muted tabular-nums">
+                        <span
+                          aria-hidden
+                          className="text-xs font-medium text-muted tabular-nums"
+                        >
                           0{i + 1}
                         </span>
                       </a>

@@ -23,7 +23,13 @@ export interface InquiryValues {
   website: string;
 }
 
-export type InquiryField = "name" | "phone" | "product" | "quantity" | "message" | "consent";
+export type InquiryField =
+  | "name"
+  | "phone"
+  | "product"
+  | "quantity"
+  | "message"
+  | "consent";
 export type InquiryErrors = Partial<Record<InquiryField, true>>;
 
 export const emptyInquiry: InquiryValues = {
@@ -61,7 +67,11 @@ export function validateField(field: InquiryField, v: InquiryValues): boolean {
     case "product":
       return v.product.trim().length > 0;
     case "quantity":
-      return /^\d+$/.test(v.quantity.trim()) && Number(v.quantity) >= MIN_BOXES && Number(v.quantity) <= MAX_BOXES;
+      return (
+        /^\d+$/.test(v.quantity.trim()) &&
+        Number(v.quantity) >= MIN_BOXES &&
+        Number(v.quantity) <= MAX_BOXES
+      );
     case "message":
       return v.message.length <= MESSAGE_MAX;
     case "consent":
@@ -69,7 +79,14 @@ export function validateField(field: InquiryField, v: InquiryValues): boolean {
   }
 }
 
-export const inquiryFields: InquiryField[] = ["name", "phone", "product", "quantity", "message", "consent"];
+export const inquiryFields: InquiryField[] = [
+  "name",
+  "phone",
+  "product",
+  "quantity",
+  "message",
+  "consent",
+];
 
 export function validateInquiry(v: InquiryValues): InquiryErrors {
   const errors: InquiryErrors = {};
@@ -103,7 +120,8 @@ export async function submitInquiry(
   fetchImpl: typeof fetch = fetch,
 ): Promise<SubmitResult> {
   // Bots usually fill hidden fields or submit instantly.
-  if (values.website.trim() !== "" || Date.now() - meta.startedAt < MIN_FILL_MS) return { status: "spam" };
+  if (values.website.trim() !== "" || Date.now() - meta.startedAt < MIN_FILL_MS)
+    return { status: "spam" };
   if (!endpoint) return { status: "not_configured" };
 
   const payload: InquiryPayload = {
@@ -124,9 +142,14 @@ export async function submitInquiry(
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
-    return res.ok ? { status: "sent" } : { status: "error", message: `HTTP ${res.status}` };
+    return res.ok
+      ? { status: "sent" }
+      : { status: "error", message: `HTTP ${res.status}` };
   } catch (e) {
-    return { status: "error", message: e instanceof Error ? e.message : undefined };
+    return {
+      status: "error",
+      message: e instanceof Error ? e.message : undefined,
+    };
   }
 }
 

@@ -81,7 +81,7 @@ export function Hero() {
       ref={sectionRef}
       aria-roledescription="carousel"
       aria-label={t.hero.carouselLabel}
-      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-[calc(var(--header-h)+env(safe-area-inset-top))]"
+      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-[calc(var(--header-h)+var(--announce-h)+env(safe-area-inset-top))]"
       onMouseEnter={() => setHoverPause(true)}
       onMouseLeave={() => setHoverPause(false)}
       onFocusCapture={() => setHoverPause(true)}

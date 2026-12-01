@@ -5,5 +5,9 @@ export interface OpenProductDetail {
 }
 /** Opens the product detail dialog from anywhere on the page. */
 export function openProduct(id: string, variantId?: string) {
-  window.dispatchEvent(new CustomEvent<OpenProductDetail>(OPEN_PRODUCT_EVENT, { detail: { id, variantId } }));
+  window.dispatchEvent(
+    new CustomEvent<OpenProductDetail>(OPEN_PRODUCT_EVENT, {
+      detail: { id, variantId },
+    }),
+  );
 }

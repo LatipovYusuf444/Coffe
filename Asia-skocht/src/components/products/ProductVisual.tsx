@@ -4,7 +4,10 @@ import Image from "next/image";
 import { useState } from "react";
 import clsx from "clsx";
 import type { TapeVariant } from "@/lib/tape";
-import { TapeIllustration, type IllustrationView } from "@/components/three/TapeIllustration";
+import {
+  TapeIllustration,
+  type IllustrationView,
+} from "@/components/three/TapeIllustration";
 
 /**
  * Shows the product photo with a loading skeleton and a soft fade-in. If the
@@ -35,8 +38,18 @@ export function ProductVisual({
 
   if (!src || failed) {
     return (
-      <div className={clsx("grid h-full w-full place-items-center p-[12%]", className)}>
-        <TapeIllustration variant={variant} view={view} title={alt} className="h-full w-full" />
+      <div
+        className={clsx(
+          "grid h-full w-full place-items-center p-[12%]",
+          className,
+        )}
+      >
+        <TapeIllustration
+          variant={variant}
+          view={view}
+          title={alt}
+          className="h-full w-full"
+        />
       </div>
     );
   }
