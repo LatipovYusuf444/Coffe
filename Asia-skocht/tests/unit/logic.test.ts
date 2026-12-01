@@ -45,6 +45,10 @@ describe("inquiry validation", () => {
     expect(Object.keys(e).sort()).toEqual(["consent", "name", "phone", "product", "quantity"]);
   });
   const valid = { ...emptyInquiry, name: "Ali", phone: "+998901234567", product: "clear-packing", quantity: "100", consent: true };
+  it("requires at least 5 boxes", () => {
+    for (const q of ["1", "2", "4", "abc", ""]) expect(validateInquiry({ ...valid, quantity: q }).quantity).toBe(true);
+    expect(validateInquiry({ ...valid, quantity: "5" }).quantity).toBeUndefined();
+  });
   it("passes a complete form", () => {
     expect(validateInquiry(valid)).toEqual({});
   });

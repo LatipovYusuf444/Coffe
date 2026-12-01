@@ -36,6 +36,8 @@ const uz = {
     ctaPrimary: "Katalogni ko‘rish",
     ctaSecondary: "Narx so‘rash",
     orCall: "Yoki hoziroq qo‘ng‘iroq qiling:",
+    chipDelivery: "Yetkazib berish xizmati",
+    chipMin: "Buyurtma 5 qutidan",
     scroll: "Pastga aylantiring",
     carouselLabel: "Mahsulot taqdimoti",
     slideLabel: "{n}-slayd, jami {total}",
@@ -146,6 +148,7 @@ const uz = {
     specsNote: "O‘lchamlar rulon yorlig‘idan olingan (masalan, 3,6×75 = 36 mm × 75 m). Qalinlik va narx so‘rov bo‘yicha.",
     usageTitle: "Qayerda ishlatiladi",
     related: "O‘xshash mahsulotlar",
+    terms: "Buyurtma 5 qutidan · Yetkazib berish xizmati bor",
     specs: {
       width: "Kengligi",
       length: "Uzunligi",
@@ -248,6 +251,27 @@ const uz = {
     emptyText:
       "Hamkor kompaniyalar logotiplari ularning roziligi bilan shu yerda ko‘rsatiladi.",
   },
+  delivery: {
+    eyebrow: "Buyurtma va yetkazib berish",
+    title: "5 qutidan buyurtma — eshigingizgacha yetkazamiz",
+    description:
+      "Asia Scotch lentalari ulgurji, qutilab sotiladi. Minimal buyurtma — 5 quti. Buyurtmangizni yetkazib berish xizmatimiz manzilingizga olib boradi.",
+    badgeTitle: "qutidan boshlab",
+    badgeText: "Buyurtmalar 5 va undan ko‘p qutidan qabul qilinadi.",
+    notSold: "1 yoki 2 quti alohida sotilmaydi.",
+    cards: [
+      { title: "Minimal buyurtma — 5 quti", text: "Lentalar qutilab yetkaziladi. Bitta buyurtmada turli mahsulot va o‘lchamlarni jamlab, jami 5 qutidan boshlab buyurtma berishingiz mumkin." },
+      { title: "Yetkazib berish xizmati", text: "Buyurtmangizni ko‘rsatilgan manzilga yetkazib beramiz. Yetkazish narxi va muddati manzil va hajmga qarab kelishiladi." },
+      { title: "Telefon orqali buyurtma", text: "{phone} raqamiga qo‘ng‘iroq qiling yoki saytda so‘rov qoldiring — buyurtmani tez rasmiylashtiramiz." },
+    ],
+    stepsTitle: "Buyurtma qanday beriladi",
+    steps: [
+      { title: "Tanlang", text: "Katalogdan lenta turi va o‘lchamini tanlang." },
+      { title: "Bog‘laning", text: "Qo‘ng‘iroq qiling yoki so‘rov qoldiring — kamida 5 quti." },
+      { title: "Tasdiqlang", text: "Narx, miqdor va yetkazish manzilini kelishib olamiz." },
+      { title: "Qabul qiling", text: "Buyurtma manzilingizga yetkaziladi." },
+    ],
+  },
   inquiry: {
     eyebrow: "Ulgurji so‘rov",
     orCall: "Tezroq bo‘lsa — qo‘ng‘iroq qiling, buyurtmani telefonda qabul qilamiz.",
@@ -262,8 +286,16 @@ const uz = {
     product: "Mahsulot",
     productPlaceholder: "Mahsulotni tanlang",
     productOther: "Boshqa / hali aniq emas",
-    quantity: "Miqdori",
-    quantityHint: "Masalan: 200 rulon yoki 10 quti",
+    quantity: "Miqdori (quti)",
+    boxes: "quti",
+    less: "Kamaytirish",
+    more: "Ko‘paytirish",
+    deliveryLabel: "Yetkazib berish",
+    deliveryYes: "Kerak",
+    deliveryNo: "O‘zim olaman",
+    deliveryHint: "Manzilni xabar qismida yozing.",
+    pickupHint: "Olib ketish joyi va vaqtini telefonda kelishamiz.",
+    quantityHint: "Minimal buyurtma — 5 quti.",
     message: "Xabar",
     messageHint: "Kenglik, rang, bosma dizayn yoki yetkazish manzili",
     consent: "Ma’lumotlarim so‘rovga javob berish uchun ishlatilishiga roziman.",
@@ -274,7 +306,7 @@ const uz = {
       name: "Ismingizni kiriting (kamida 2 ta belgi).",
       phone: "To‘g‘ri telefon raqam kiriting.",
       product: "Mahsulotni tanlang.",
-      quantity: "Miqdorni kiriting.",
+      quantity: "Minimal buyurtma — 5 quti. 1–2 quti alohida sotilmaydi.",
       message: "Xabar 1000 belgidan oshmasin.",
       consent: "Davom etish uchun roziligingiz kerak.",
       summary: "Iltimos, belgilangan maydonlarni to‘g‘rilang.",
@@ -305,7 +337,7 @@ const uz = {
       {
         name: "Start",
         for: "Kichik biznes, onlayn do‘konlar va ofislar uchun.",
-        min: "Kichik hajmdagi buyurtmalar",
+        min: "5 qutidan boshlab",
         features: [
           "Katalogdagi barcha standart o‘lchamlar",
           "Mos lentani tanlashda bepul maslahat",
@@ -341,6 +373,8 @@ const uz = {
     title: "Kompaniya haqida qisqacha",
     text: "ASIA SCOTCH — qadoqlash lentalari va qadoqlash aksessuarlariga ixtisoslashgan kompaniya. Asosiy ma’lumotlar quyida.",
     facts: [
+      { label: "Minimal buyurtma", value: "5 quti" },
+      { label: "Yetkazib berish", value: "Yetkazib berish xizmati mavjud" },
       { label: "Faoliyat yo‘nalishi", value: "Qadoqlash lentalari va aksessuarlar savdosi" },
       { label: "Assortiment", value: "Qadoqlash va logotipli lentalar, sanoat rulonlari, izolenta, ofis, alyumin, signal va ko‘pikli lentalar" },
       { label: "Ishlab chiqarilgan joy", value: "O‘zbekiston (mahsulot yorlig‘ida ko‘rsatilgan)" },
@@ -364,7 +398,11 @@ const uz = {
       },
       {
         q: "Ulgurji hajmda buyurtma berish mumkinmi?",
-        a: "Ha. Ulgurji so‘rovda kerakli mahsulot va taxminiy hajmni ko‘rsating — minimal partiya, narx va yetkazish muddati shu asosda kelishiladi.",
+        a: "Ha, biz qutilab sotamiz. Minimal buyurtma — 5 quti, 1–2 quti alohida sotilmaydi. Bitta buyurtmada turli mahsulotlarni jamlash mumkin.",
+      },
+      {
+        q: "Yetkazib berish bormi?",
+        a: "Ha, yetkazib berish xizmatimiz bor. Buyurtmani ko‘rsatilgan manzilga olib boramiz; narx va muddat manzil va hajmga qarab kelishiladi. Xohlasangiz, o‘zingiz olib ketishingiz ham mumkin.",
       },
       {
         q: "Narxni qanday bilaman?",

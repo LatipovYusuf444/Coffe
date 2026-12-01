@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import Fade from "embla-carousel-fade";
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
-import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Package, Pause, Play, Truck } from "lucide-react";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { useInquiry } from "@/components/providers/InquiryProvider";
 import { heroSlides } from "@/data/slides";
@@ -243,6 +243,28 @@ export function Hero() {
               </span>
             </motion.a>
           )}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1, duration: 0.8, ease: EASE }}
+            className="mt-5 flex flex-wrap gap-2"
+          >
+            {(
+              [
+                [Truck, t.hero.chipDelivery],
+                [Package, t.hero.chipMin],
+              ] as const
+            ).map(([Icon, label]) => (
+              <a
+                key={label}
+                href="#delivery"
+                className="inline-flex min-h-9 items-center gap-2 rounded-full border border-line bg-surface/60 px-3.5 text-xs font-semibold backdrop-blur transition-colors hover:border-accent"
+              >
+                <Icon aria-hidden className="size-3.5 text-accent-strong" />
+                {label}
+              </a>
+            ))}
+          </motion.div>
 
           <div className="mt-10 flex items-center gap-4 lg:mt-14">
             <div className="flex items-center gap-1">

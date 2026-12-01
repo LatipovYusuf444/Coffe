@@ -2,13 +2,15 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { CircleAlert, CircleCheck, ClipboardCopy, Loader2, Send } from "lucide-react";
+import { CircleAlert, CircleCheck, ClipboardCopy, Loader2, Minus, Package, Plus, Send, Store, Truck } from "lucide-react";
 import clsx from "clsx";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { useInquiry } from "@/components/providers/InquiryProvider";
 import { products } from "@/data/products";
 import {
+  MAX_BOXES,
   MESSAGE_MAX,
+  MIN_BOXES,
   emptyInquiry,
   inquiryFields,
   inquiryToText,
@@ -91,6 +93,9 @@ export function InquiryForm() {
       company: t.inquiry.company,
       product: t.inquiry.product,
       quantity: t.inquiry.quantity,
+      boxes: t.inquiry.boxes,
+      delivery: t.inquiry.deliveryLabel,
+      deliveryValue: values.delivery ? t.inquiry.deliveryYes : t.inquiry.deliveryNo,
       message: t.inquiry.message,
     },
     productName(values.product),
@@ -247,24 +252,79 @@ export function InquiryForm() {
         <FieldError f="product" show={err("product")} text={t.inquiry.errors.product} />
       </div>
 
-      <div className="sm:col-span-2">
+      <div>
         <FieldLabel optionalText={t.inquiry.optional} f="quantity">{t.inquiry.quantity}</FieldLabel>
-        <input
-          id="inq-quantity"
-          name="quantity"
-          required
-          maxLength={80}
-          value={values.quantity}
-          onChange={(e) => set("quantity", e.target.value)}
-          onBlur={() => blur("quantity")}
-          aria-invalid={err("quantity")}
-          aria-describedby={describedBy("quantity", true)}
-          className={clsx(inputCls("quantity"), "h-13")}
-        />
-        <p id="inq-quantity-hint" className="mt-1.5 text-xs text-muted">
+        {/* Box stepper: minimum order is MIN_BOXES boxes */}
+        <div className={clsx("flex h-13 items-center overflow-hidden rounded-2xl border bg-surface transition-colors focus-within:border-accent", err("quantity") ? "border-danger" : "border-line hover:border-line-strong")}>
+          <button
+            type="button"
+            aria-label={t.inquiry.less}
+            onClick={() => {
+              set("quantity", String(Math.max(MIN_BOXES, (parseInt(values.quantity, 10) || MIN_BOXES) - 1)));
+              setTouched((tch) => ({ ...tch, quantity: true }));
+            }}
+            className="grid h-full w-12 shrink-0 place-items-center text-muted transition-colors hover:bg-surface-2 hover:text-text"
+          >
+            <Minus aria-hidden className="size-4" />
+          </button>
+          <input
+            id="inq-quantity"
+            name="quantity"
+            type="number"
+            inputMode="numeric"
+            min={MIN_BOXES}
+            max={MAX_BOXES}
+            step={1}
+            required
+            placeholder={String(MIN_BOXES)}
+            value={values.quantity}
+            onChange={(e) => set("quantity", e.target.value.replace(/\D/g, ""))}
+            onBlur={() => blur("quantity")}
+            aria-invalid={err("quantity")}
+            aria-describedby={describedBy("quantity", true)}
+            className="h-full w-full min-w-0 [appearance:textfield] bg-transparent text-center text-[16px] font-semibold tabular-nums outline-none [&::-webkit-inner-spin-button]:appearance-none"
+          />
+          <span className="pr-2 text-sm text-muted">{t.inquiry.boxes}</span>
+          <button
+            type="button"
+            aria-label={t.inquiry.more}
+            onClick={() => {
+              set("quantity", String(Math.min(MAX_BOXES, Math.max(MIN_BOXES, (parseInt(values.quantity, 10) || MIN_BOXES - 1) + 1))));
+              setTouched((tch) => ({ ...tch, quantity: true }));
+            }}
+            className="grid h-full w-12 shrink-0 place-items-center text-muted transition-colors hover:bg-surface-2 hover:text-text"
+          >
+            <Plus aria-hidden className="size-4" />
+          </button>
+        </div>
+        <p id="inq-quantity-hint" className={clsx("mt-1.5 flex items-center gap-1.5 text-xs text-muted", err("quantity") && "sr-only")}>
+          <Package aria-hidden className="size-3.5 text-accent-strong" />
           {t.inquiry.quantityHint}
         </p>
         <FieldError f="quantity" show={err("quantity")} text={t.inquiry.errors.quantity} />
+      </div>
+
+      <div>
+        <span className="mb-2 flex text-sm font-medium">{t.inquiry.deliveryLabel}</span>
+        <div role="radiogroup" aria-label={t.inquiry.deliveryLabel} className="grid h-13 grid-cols-2 gap-1 rounded-2xl border border-line bg-surface p-1">
+          {([true, false] as const).map((d) => (
+            <button
+              key={String(d)}
+              type="button"
+              role="radio"
+              aria-checked={values.delivery === d}
+              onClick={() => set("delivery", d)}
+              className={clsx(
+                "flex items-center justify-center gap-1.5 rounded-xl text-sm font-medium transition-colors",
+                values.delivery === d ? "bg-accent text-accent-contrast" : "text-muted hover:text-text",
+              )}
+            >
+              {d ? <Truck aria-hidden className="size-4" /> : <Store aria-hidden className="size-4" />}
+              {d ? t.inquiry.deliveryYes : t.inquiry.deliveryNo}
+            </button>
+          ))}
+        </div>
+        <p className="mt-1.5 text-xs text-muted">{values.delivery ? t.inquiry.deliveryHint : t.inquiry.pickupHint}</p>
       </div>
 
       <div className="sm:col-span-2">

@@ -13,7 +13,10 @@ export interface InquiryValues {
   phone: string;
   company: string;
   product: string;
+  /** Number of boxes (string from the input). Minimum order is MIN_BOXES. */
   quantity: string;
+  /** true = delivery service, false = pickup. */
+  delivery: boolean;
   message: string;
   consent: boolean;
   /** Honeypot — must stay empty (hidden from humans). */
@@ -29,12 +32,16 @@ export const emptyInquiry: InquiryValues = {
   company: "",
   product: "",
   quantity: "",
+  delivery: true,
   message: "",
   consent: false,
   website: "",
 };
 
 export const MESSAGE_MAX = 1000;
+/** Orders start at 5 boxes — 1–2 boxes are not sold. */
+export const MIN_BOXES = 5;
+export const MAX_BOXES = 100000;
 /** Submissions faster than this after the form appears are treated as bots. */
 export const MIN_FILL_MS = 2500;
 
@@ -54,7 +61,7 @@ export function validateField(field: InquiryField, v: InquiryValues): boolean {
     case "product":
       return v.product.trim().length > 0;
     case "quantity":
-      return v.quantity.trim().length > 0 && v.quantity.trim().length <= 80;
+      return /^\d+$/.test(v.quantity.trim()) && Number(v.quantity) >= MIN_BOXES && Number(v.quantity) <= MAX_BOXES;
     case "message":
       return v.message.length <= MESSAGE_MAX;
     case "consent":
@@ -75,7 +82,9 @@ export interface InquiryPayload {
   phone: string;
   company?: string;
   product: string;
-  quantity: string;
+  /** Boxes, at least MIN_BOXES. */
+  quantity: number;
+  delivery: boolean;
   message?: string;
   locale: string;
   submittedAt: string;
@@ -102,7 +111,8 @@ export async function submitInquiry(
     phone: values.phone.trim(),
     company: values.company.trim() || undefined,
     product: values.product,
-    quantity: values.quantity.trim(),
+    quantity: Number(values.quantity),
+    delivery: values.delivery,
     message: values.message.trim() || undefined,
     locale: meta.locale,
     submittedAt: new Date().toISOString(),
@@ -123,7 +133,18 @@ export async function submitInquiry(
 /** Plain-text summary the user can copy or send via a verified messenger. */
 export function inquiryToText(
   v: InquiryValues,
-  labels: { title: string; name: string; phone: string; company: string; product: string; quantity: string; message: string },
+  labels: {
+    title: string;
+    name: string;
+    phone: string;
+    company: string;
+    product: string;
+    quantity: string;
+    boxes: string;
+    delivery: string;
+    deliveryValue: string;
+    message: string;
+  },
   productName: string,
 ): string {
   const lines = [
@@ -132,7 +153,8 @@ export function inquiryToText(
     `${labels.phone}: ${v.phone.trim()}`,
     v.company.trim() && `${labels.company}: ${v.company.trim()}`,
     `${labels.product}: ${productName}`,
-    `${labels.quantity}: ${v.quantity.trim()}`,
+    `${labels.quantity}: ${v.quantity.trim()} ${labels.boxes}`,
+    `${labels.delivery}: ${labels.deliveryValue}`,
     v.message.trim() && `${labels.message}: ${v.message.trim()}`,
   ];
   return lines.filter(Boolean).join("\n");

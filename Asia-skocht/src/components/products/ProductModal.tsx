@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Box, Check, ChevronLeft, ChevronRight, ImageIcon, Info, X } from "lucide-react";
+import { ArrowUpRight, Box, Check, ChevronLeft, ChevronRight, ImageIcon, Info, Truck, X } from "lucide-react";
 import clsx from "clsx";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { useInquiry } from "@/components/providers/InquiryProvider";
@@ -348,6 +348,10 @@ function ModalBody({
             {many && <span className="font-normal opacity-80">· {v.label[locale]}</span>}
             <ArrowUpRight aria-hidden className="size-4" />
           </Button>
+          <p className="-mt-4 flex items-center gap-2 text-xs text-muted">
+            <Truck aria-hidden className="size-4 text-accent-strong" />
+            {t.products.terms}
+          </p>
           <CallCard compact className="-mt-4" />
 
           {related.length > 0 && (

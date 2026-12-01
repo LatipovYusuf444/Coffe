@@ -15,6 +15,7 @@ import { BrandStory } from "@/components/sections/BrandStory";
 import { Manufacturing } from "@/components/manufacturing/Manufacturing";
 import { Advantages } from "@/components/sections/Advantages";
 import { Pricing } from "@/components/sections/Pricing";
+import { Delivery } from "@/components/sections/Delivery";
 import { Partners } from "@/components/sections/Partners";
 import { InquirySection } from "@/components/sections/InquirySection";
 import { Faq } from "@/components/faq/Faq";
@@ -45,6 +46,7 @@ export function LandingPage({ locale, dict }: { locale: Locale; dict: Dictionary
             <Manufacturing />
             <Advantages />
             <Pricing />
+            <Delivery />
             <Partners />
             <InquirySection />
             <Faq />

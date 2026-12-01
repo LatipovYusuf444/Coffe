@@ -51,6 +51,7 @@ docs/IMAGES.md         Rasmlar qayerdan olingani va ularni almashtirish
 
 Saytdagi kontentning hech biri o‘ylab topilmagan. Bo‘sh joylarda ochiq yozilgan “tez orada” holati ko‘rsatiladi.
 
+- **Buyurtma shartlari** → minimal buyurtma 5 quti (`MIN_BOXES`, `src/lib/inquiry.ts`), yetkazib berish xizmati bor. Matnlari `src/locales/*.ts` → `delivery` da.
 - **Aloqa** → `src/lib/site.ts` dagi `contacts`. Buyurtma telefoni: **+998 93 520 60 50**. U headerda, bannerda, katalog oynasida, so‘rov va aloqa bo‘limlarida hamda telefonda pastda suzib turadigan tugmada chiqadi. Raqamni shu yerda o‘zgartirsangiz, hamma joyda yangilanadi.
 - **Sayt manzili** → `NEXT_PUBLIC_SITE_URL=https://...` (canonical, sitemap va OG uchun).
 - **So‘rov formasi** → `NEXT_PUBLIC_INQUIRY_ENDPOINT=https://...` (JSON `POST`; formati `src/lib/inquiry.ts` da). Bu sozlanmaguncha forma “yuborildi” deb aldamaydi. Buning o‘rniga matnni nusxalashni taklif qiladi.

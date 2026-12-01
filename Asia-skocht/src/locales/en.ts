@@ -34,6 +34,8 @@ const en: Dictionary = {
     ctaPrimary: "Explore Catalog",
     ctaSecondary: "Request a Quote",
     orCall: "Or call us right now:",
+    chipDelivery: "Delivery service",
+    chipMin: "Orders from 5 boxes",
     scroll: "Scroll down",
     carouselLabel: "Product presentation",
     slideLabel: "Slide {n} of {total}",
@@ -144,6 +146,7 @@ const en: Dictionary = {
     specsNote: "Sizes come from the roll label (e.g. 3,6×75 = 36 mm × 75 m). Thickness and price on request.",
     usageTitle: "Where it’s used",
     related: "Related products",
+    terms: "Orders from 5 boxes · Delivery available",
     specs: {
       width: "Width",
       length: "Length",
@@ -246,6 +249,27 @@ const en: Dictionary = {
     emptyText:
       "Partner logos will appear here with their permission.",
   },
+  delivery: {
+    eyebrow: "Ordering & delivery",
+    title: "Order from 5 boxes — delivered to your door",
+    description:
+      "Asia Scotch tapes are sold wholesale, by the box. The minimum order is 5 boxes. Our delivery service brings the order to your address.",
+    badgeTitle: "boxes minimum",
+    badgeText: "Orders are accepted from 5 boxes and up.",
+    notSold: "1 or 2 boxes are not sold separately.",
+    cards: [
+      { title: "Minimum order — 5 boxes", text: "Tapes are supplied by the box. Mix different products and sizes in one order — 5 boxes in total or more." },
+      { title: "Delivery service", text: "We deliver your order to the address you give. Delivery cost and timing depend on the address and volume." },
+      { title: "Order by phone", text: "Call {phone} or send an inquiry on the site — we’ll process your order quickly." },
+    ],
+    stepsTitle: "How ordering works",
+    steps: [
+      { title: "Choose", text: "Pick the tape type and size in the catalog." },
+      { title: "Contact us", text: "Call or send an inquiry — from 5 boxes." },
+      { title: "Confirm", text: "We agree on price, quantity and delivery address." },
+      { title: "Receive", text: "Your order is delivered to your address." },
+    ],
+  },
   inquiry: {
     eyebrow: "Wholesale inquiry",
     orCall: "In a hurry? Call us — we take orders by phone.",
@@ -260,8 +284,16 @@ const en: Dictionary = {
     product: "Product",
     productPlaceholder: "Select a product",
     productOther: "Other / not sure yet",
-    quantity: "Quantity",
-    quantityHint: "For example: 200 rolls or 10 boxes",
+    quantity: "Quantity (boxes)",
+    boxes: "boxes",
+    less: "Decrease",
+    more: "Increase",
+    deliveryLabel: "Delivery",
+    deliveryYes: "Deliver",
+    deliveryNo: "Pick up",
+    deliveryHint: "Add the address in the message.",
+    pickupHint: "We’ll agree pickup place and time by phone.",
+    quantityHint: "Minimum order — 5 boxes.",
     message: "Message",
     messageHint: "Width, colour, print design or delivery address",
     consent: "I agree that my details may be used to respond to this inquiry.",
@@ -272,7 +304,7 @@ const en: Dictionary = {
       name: "Enter your name (at least 2 characters).",
       phone: "Enter a valid phone number.",
       product: "Select a product.",
-      quantity: "Enter a quantity.",
+      quantity: "Minimum order is 5 boxes. 1–2 boxes are not sold separately.",
       message: "Message must be 1000 characters or fewer.",
       consent: "Your consent is required to continue.",
       summary: "Please correct the highlighted fields.",
@@ -303,7 +335,7 @@ const en: Dictionary = {
       {
         name: "Start",
         for: "For small businesses, online stores and offices.",
-        min: "Small orders",
+        min: "From 5 boxes",
         features: [
           "All standard catalog sizes",
           "Free advice on choosing the right tape",
@@ -339,6 +371,8 @@ const en: Dictionary = {
     title: "The company at a glance",
     text: "ASIA SCOTCH specialises in packaging tape and packaging accessories. Key facts are below.",
     facts: [
+      { label: "Minimum order", value: "5 boxes" },
+      { label: "Delivery", value: "Delivery service available" },
       { label: "Business", value: "Sale of packaging tape and accessories" },
       { label: "Range", value: "Packing and branded tapes, industrial rolls, insulation, office, foil, hazard and foam tapes" },
       { label: "Made in", value: "Uzbekistan (as printed on the product label)" },
@@ -362,7 +396,11 @@ const en: Dictionary = {
       },
       {
         q: "Can I order wholesale quantities?",
-        a: "Yes. Mention the product and an approximate volume in your inquiry — minimum batch, price and delivery time are agreed on that basis.",
+        a: "Yes — we sell by the box. The minimum order is 5 boxes; 1–2 boxes are not sold separately. You can mix different products in one order.",
+      },
+      {
+        q: "Do you deliver?",
+        a: "Yes, we have a delivery service. We bring the order to the address you give; cost and timing depend on the address and volume. You can also pick it up yourself.",
       },
       {
         q: "How do I get a price?",
