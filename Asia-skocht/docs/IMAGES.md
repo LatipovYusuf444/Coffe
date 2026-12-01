@@ -45,7 +45,8 @@ Asia Scotch logosi asl rasm asosida aniq vektor shaklda qayta chizilgan. Ranglar
 | `public/brand/asia-scotch-logo.svg` | To‘liq logo (belgi + yozuv), istalgan o‘lchamda tiniq |
 | `public/brand/asia-scotch-mark.svg` | Faqat rulon belgisi |
 | `public/models/asia-scotch-logo.glb` | **3D model** (glTF binary). Blender, Windows 3D Viewer, sayt va AR uchun |
-| `src/app/[locale]/icon.svg` | Brauzer ikonkasi (favicon) |
+| `src/app/[locale]/icon.png`, `apple-icon.png`, `public/favicon.ico` | Brauzer va telefon ikonkasi: 3D rulon rasmi, oq fonda |
+| `public/brand/asia-scotch-roll-3d.png` | 3D rulonning shaffof fonli katta rasmi (1024 px) — reklama va ijtimoiy tarmoqlar uchun |
 | `src/components/brand/Logo.tsx` | Saytdagi logo komponenti: `horizontal`, `stacked`, `mark` |
 | `src/components/brand/Logo3D.tsx` | “Biz haqimizda” bo‘limidagi katta 3D logo: to‘xtovsiz aylanadi, sichqoncha ustida tezlashadi |
 | `src/components/brand/LogoDepth.tsx` | Navbardagi logo: yozuvi qatlamli, rulon belgisi jonli 3D modelga almashadi |
