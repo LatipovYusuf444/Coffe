@@ -14,6 +14,7 @@ import { IconButton } from "@/components/ui/IconButton";
 import { EASE } from "@/components/ui/Reveal";
 import { ProductViewer } from "@/components/three/ProductViewer";
 import { ProductVisual } from "./ProductVisual";
+import { CallCard } from "@/components/ui/CallButton";
 
 /**
  * Product detail built on native <dialog>: focus trapping, Escape and the top
@@ -347,6 +348,7 @@ function ModalBody({
             {many && <span className="font-normal opacity-80">· {v.label[locale]}</span>}
             <ArrowUpRight aria-hidden className="size-4" />
           </Button>
+          <CallCard compact className="-mt-4" />
 
           {related.length > 0 && (
             <div>

@@ -51,7 +51,7 @@ docs/IMAGES.md         Rasmlar qayerdan olingani va ularni almashtirish
 
 Saytdagi kontentning hech biri o‘ylab topilmagan. Bo‘sh joylarda ochiq yozilgan “tez orada” holati ko‘rsatiladi.
 
-- **Aloqa** → `src/lib/site.ts` dagi `contacts`: telefon, email, manzil, Telegram, WhatsApp, Instagram, xarita. To‘ldirilgan maydonlar Aloqa bo‘limida, footerda va forma fallbackida avtomatik chiqadi.
+- **Aloqa** → `src/lib/site.ts` dagi `contacts`. Buyurtma telefoni: **+998 93 520 60 50**. U headerda, bannerda, katalog oynasida, so‘rov va aloqa bo‘limlarida hamda telefonda pastda suzib turadigan tugmada chiqadi. Raqamni shu yerda o‘zgartirsangiz, hamma joyda yangilanadi.
 - **Sayt manzili** → `NEXT_PUBLIC_SITE_URL=https://...` (canonical, sitemap va OG uchun).
 - **So‘rov formasi** → `NEXT_PUBLIC_INQUIRY_ENDPOINT=https://...` (JSON `POST`; formati `src/lib/inquiry.ts` da). Bu sozlanmaguncha forma “yuborildi” deb aldamaydi. Buning o‘rniga matnni nusxalashni taklif qiladi.
 - **Mahsulotlar** → `src/data/products.ts`: 10 ta mahsulot va 46 ta o‘lcham yoki rang varianti, hammasi haqiqiy fotosuratlar bilan. O‘lchamlar rulon yorlig‘idan olingan. Batafsil: `docs/IMAGES.md`.

@@ -7,6 +7,7 @@ import { hasAnyContact, site } from "@/lib/site";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
+import { CallCard } from "@/components/ui/CallButton";
 
 /** Only verified details from `src/lib/site.ts` are shown — nothing is invented. */
 export function Contact() {
@@ -33,6 +34,9 @@ export function Contact() {
               {t.contact.toForm}
               <ArrowRight aria-hidden className="size-4" />
             </Button>
+          </Reveal>
+          <Reveal className="mt-6 max-w-md">
+            <CallCard />
           </Reveal>
         </div>
 

@@ -13,6 +13,7 @@ import { EASE } from "@/components/ui/Reveal";
 import { Wordmark } from "./Wordmark";
 import { ThemeToggle } from "./ThemeToggle";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { CallCard, HeaderPhone } from "@/components/ui/CallButton";
 
 // Section ids double as nav label keys.
 const labelKey = (id: SectionId) => id;
@@ -113,6 +114,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-2">
+          <HeaderPhone className="hidden md:flex min-[1440px]:hidden min-[1680px]:flex" />
           <LanguageSwitcher className="hidden sm:flex" />
           <ThemeToggle />
           <div className="hidden lg:block">
@@ -188,6 +190,7 @@ export function Header() {
                 </ul>
               </nav>
               <div className="mt-auto flex flex-col gap-4 pt-10">
+                <CallCard compact />
                 <LanguageSwitcher className="flex self-start" />
                 <Button
                   size="lg"

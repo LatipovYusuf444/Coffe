@@ -12,6 +12,8 @@ import { heroSlides } from "@/data/slides";
 import { getProduct, imageUrl } from "@/data/products";
 import { format } from "@/locales";
 import { openProduct } from "@/lib/openProduct";
+import { phoneHref, site } from "@/lib/site";
+import { PhoneIcon } from "@/components/ui/CallButton";
 import { useInView } from "@/hooks/useInView";
 import { usePageVisible } from "@/hooks/usePageVisible";
 import { usePrefersReducedMotion } from "@/hooks/useMediaQuery";
@@ -227,6 +229,20 @@ export function Hero() {
               {t.hero.ctaSecondary}
             </Button>
           </motion.div>
+          {phoneHref && (
+            <motion.a
+              href={phoneHref}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.8, duration: 0.8 }}
+              className="group mt-5 inline-flex items-center gap-3 text-sm text-muted transition-colors hover:text-text"
+            >
+              <PhoneIcon className="size-9 bg-accent/15 text-accent-strong" />
+              <span>
+                {t.hero.orCall} <span className="font-semibold text-text tabular-nums underline-offset-4 group-hover:underline">{site.contacts.phone}</span>
+              </span>
+            </motion.a>
+          )}
 
           <div className="mt-10 flex items-center gap-4 lg:mt-14">
             <div className="flex items-center gap-1">

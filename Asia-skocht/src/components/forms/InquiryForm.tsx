@@ -19,7 +19,7 @@ import {
   type InquiryField,
   type InquiryValues,
 } from "@/lib/inquiry";
-import { site } from "@/lib/site";
+import { phoneHref, site } from "@/lib/site";
 import { Button } from "@/components/ui/Button";
 
 type Status = "idle" | "sending" | "sent" | "not_configured" | "error" | "spam";
@@ -141,6 +141,7 @@ export function InquiryForm() {
     );
 
   const contactLinks = [
+    phoneHref && { label: site.contacts.phone ?? "", href: phoneHref },
     site.contacts.telegram && { label: "Telegram", href: `https://t.me/${site.contacts.telegram}` },
     site.contacts.whatsapp && {
       label: "WhatsApp",
@@ -365,7 +366,7 @@ export function InquiryForm() {
                 </Button>
                 {contactLinks.length > 0 && <span className="text-sm text-muted">{t.inquiry.via}</span>}
                 {contactLinks.map((l) => (
-                  <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-accent-strong underline-offset-4 hover:underline">
+                  <a key={l.label} href={l.href} {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="text-sm font-semibold text-accent-strong underline-offset-4 hover:underline">
                     {l.label}
                   </a>
                 ))}

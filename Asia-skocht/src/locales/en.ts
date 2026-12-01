@@ -33,6 +33,7 @@ const en: Dictionary = {
   hero: {
     ctaPrimary: "Explore Catalog",
     ctaSecondary: "Request a Quote",
+    orCall: "Or call us right now:",
     scroll: "Scroll down",
     carouselLabel: "Product presentation",
     slideLabel: "Slide {n} of {total}",
@@ -247,6 +248,7 @@ const en: Dictionary = {
   },
   inquiry: {
     eyebrow: "Wholesale inquiry",
+    orCall: "In a hurry? Call us — we take orders by phone.",
     title: "Get your price within a day",
     description:
       "Tell us the tape type and an approximate quantity — we’ll come back with the right option and price. Not sure of the size? We’ll choose together.",
@@ -388,6 +390,8 @@ const en: Dictionary = {
     pendingText:
       "Phone, email and address will be added here. In the meantime, the inquiry form is the fastest way to reach us.",
     toForm: "Go to the form",
+    callToOrder: "Order by phone",
+    call: "Call us",
     mapTitle: "Location on the map",
   },
   footer: {

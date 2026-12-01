@@ -35,6 +35,7 @@ const uz = {
   hero: {
     ctaPrimary: "Katalogni ko‘rish",
     ctaSecondary: "Narx so‘rash",
+    orCall: "Yoki hoziroq qo‘ng‘iroq qiling:",
     scroll: "Pastga aylantiring",
     carouselLabel: "Mahsulot taqdimoti",
     slideLabel: "{n}-slayd, jami {total}",
@@ -249,6 +250,7 @@ const uz = {
   },
   inquiry: {
     eyebrow: "Ulgurji so‘rov",
+    orCall: "Tezroq bo‘lsa — qo‘ng‘iroq qiling, buyurtmani telefonda qabul qilamiz.",
     title: "Narxni bir kunda biling",
     description:
       "Lenta turi va taxminiy hajmni yozing — mos variant va narx bilan qaytamiz. Aniq o‘lchamni bilmasangiz ham bo‘ladi: birgalikda tanlaymiz.",
@@ -390,6 +392,8 @@ const uz = {
     pendingText:
       "Telefon, pochta va manzil shu yerga qo‘shiladi. Hozircha so‘rov shaklidan foydalaning — u eng tez yo‘l.",
     toForm: "So‘rov shakliga o‘tish",
+    callToOrder: "Buyurtma uchun qo‘ng‘iroq",
+    call: "Qo‘ng‘iroq qilish",
     mapTitle: "Xaritada joylashuv",
   },
   footer: {

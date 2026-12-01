@@ -37,7 +37,7 @@ export const site: SiteConfig = {
   name: "Asia Scotch",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com").replace(/\/$/, ""),
   contacts: {
-    phone: null,
+    phone: "+998 93 520 60 50",
     email: null,
     address: null,
     mapEmbedUrl: null,
@@ -56,3 +56,6 @@ export const site: SiteConfig = {
 
 export const hasAnyContact = (c = site.contacts) =>
   Boolean(c.phone || c.email || c.address || c.telegram || c.whatsapp || c.instagram);
+
+/** `tel:` link for the order phone, e.g. "tel:+998935206050". */
+export const phoneHref = site.contacts.phone ? `tel:${site.contacts.phone.replace(/[^\d+]/g, "")}` : null;

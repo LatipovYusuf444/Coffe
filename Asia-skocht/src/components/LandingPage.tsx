@@ -21,6 +21,7 @@ import { Faq } from "@/components/faq/Faq";
 import { Contact } from "@/components/sections/Contact";
 import { Marquee } from "@/components/sections/Marquee";
 import { Gallery } from "@/components/sections/Gallery";
+import { FloatingCall } from "@/components/ui/CallButton";
 
 export function LandingPage({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
@@ -51,6 +52,7 @@ export function LandingPage({ locale, dict }: { locale: Locale; dict: Dictionary
           </main>
           <Footer />
           <BackToTop />
+          <FloatingCall />
         </InquiryProvider>
       </MotionConfig>
     </I18nProvider>
