@@ -2,10 +2,10 @@ import type { Dictionary } from "./uz";
 
 const en: Dictionary = {
   meta: {
-    title: "ASIA SKOCH — Packaging Tape: Clear, Brown, Printed",
+    title: "Asia Scotch — Packing Tape, Insulation Tape and Office Tape",
     description:
-      "A complete packaging tape catalog: clear, brown, custom-printed, industrial and specialty tapes plus dispensers. Request a wholesale quote.",
-    ogAlt: "ASIA SKOCH — packaging tape",
+      "Asia Scotch tapes made in Uzbekistan: clear packing tape 36–60 mm × up to 300 m, branded tape, insulation, office, foil and hazard tapes. Request a wholesale quote.",
+    ogAlt: "ASIA SCOTCH — packaging tape",
   },
   common: {
     requestQuote: "Request a Quote",
@@ -42,40 +42,48 @@ const en: Dictionary = {
     play: "Start autoplay",
     slides: [
       {
-        eyebrow: "Clear tape",
-        title: "Sealed tight.",
-        accent: "Looking clean.",
+        eyebrow: "Clear packing tape",
+        title: "36 to 60 mm wide.",
+        accent: "Up to 300 metres.",
         tail: "",
         description:
-          "Clear tape that never hides labels or print — for everyday shipping from online stores, warehouses and offices.",
+          "Asia Scotch’s core tape: tight even winding, a branded core and 20+ sizes across four widths.",
       },
       {
-        eyebrow: "Brown tape",
-        title: "The colour of",
-        accent: "cardboard,",
-        tail: "one seamless box",
+        eyebrow: "Branded tape",
+        title: "On every box —",
+        accent: "Asia Scotch",
+        tail: "",
         description:
-          "Tape that matches corrugated board keeps boxes tidy and shows any re-opening instantly. A warehouse and logistics classic.",
+          "Branded along its full length: parcels are recognisable and tamper-evident.",
       },
       {
-        eyebrow: "Custom printed tape",
-        title: "Every box,",
-        accent: "an ambassador",
-        tail: "for your brand",
+        eyebrow: "Insulation tape",
+        title: "Five colours.",
+        accent: "One standard.",
+        tail: "",
         description:
-          "Tape carrying your logo and colours makes every shipment recognisable — and tamper-evident.",
+          "Red, yellow, green, blue and black insulation tape — for insulating wires and colour-coding phases.",
       },
       {
-        eyebrow: "Industrial solutions",
+        eyebrow: "Office tape",
+        title: "On your desk —",
+        accent: "colour and order.",
+        tail: "",
+        description:
+          "Compact rolls on colourful cores — for office, school and home, in seven combinations.",
+      },
+      {
+        eyebrow: "Industrial rolls",
         title: "High volume.",
         accent: "Fewer stops.",
         tail: "",
         description:
-          "Heavy-duty tapes and machine-length rolls that keep your production line running without pauses.",
+          "Wide, long rolls for automated lines — so production keeps running.",
       },
     ],
   },
-  marquee: ["Clear", "Brown", "Custom printed", "Industrial", "Masking", "Double-sided", "Colour-coding", "Dispensers"],
+  marquee: ["Clear tape", "Branded tape", "Insulation tape", "Office tape", "Industrial rolls", "Foil tape", "Hazard tape", "Foam tape"],
   three: {
     loading: "Loading 3D model…",
     fallbackAlt: "Illustration of a packaging tape roll",
@@ -108,50 +116,52 @@ const en: Dictionary = {
   },
   products: {
     eyebrow: "Catalog",
-    title: "The right tape for every job",
+    title: "Asia Scotch products",
     description:
-      "From everyday parcels to automated lines — 13 products across 6 categories. Open any product to see its description, applications and specifications.",
+      "{products} products and {variants} size and colour options — all in real photographs. Open a product to choose a size and see its description and details.",
     searchLabel: "Search the catalog",
-    searchPlaceholder: "For example: clear, warehouse, masking",
+    searchPlaceholder: "For example: 45 100, insulation, office",
     filterLabel: "Filter by category",
     all: "All",
     results: "{n} products",
     emptyTitle: "No matching product",
-    emptyText: "Try another search or clear the filter. Can’t find the tape you need? Send us an inquiry.",
+    emptyText: "Try another word or size, or clear the filter. Can’t find the tape you need? Send us an inquiry.",
     reset: "Clear filter",
     details: "Details",
     quote: "Request a Quote",
     popular: "Popular",
-    ctaTitle: "Can’t find the tape you need?",
-    ctaText: "Tell us the size, colour or special requirement — we’ll find the right option and come back with a price.",
-    variant: "Color variant",
-    gallery: "Product images",
-    showImage: "Show image {n}",
+    ctaTitle: "Can’t find the size you need?",
+    ctaText: "Tell us the width, length or colour — we’ll find the right option and come back with a price.",
+    variant: "Option",
+    variantsCount: { size: "{n} sizes", color: "{n} colours", type: "{n} options" },
+    variantKinds: { size: "Size", color: "Colour", type: "Option" },
+    gallery: "Product photos",
+    showImage: "Show photo {n}",
     view3d: "3D",
     viewImages: "Photo",
-    specsTitle: "Specifications",
-    specsNote: "Typical market values. Confirm exact sizes and availability with an inquiry.",
+    specsTitle: "Details",
+    specsNote: "Sizes come from the roll label (e.g. 3,6×75 = 36 mm × 75 m). Thickness and price on request.",
     usageTitle: "Where it’s used",
-    optionsTitle: "Options",
     related: "Related products",
     specs: {
-      material: "Backing",
       width: "Width",
       length: "Length",
-      thickness: "Thickness",
-      adhesive: "Adhesive",
-      color: "Color",
+      code: "Label code",
+      label: "Label",
     },
     categories: {
-      transparent: "Clear",
-      brown: "Brown",
-      printed: "Printed",
+      packing: "Packing",
+      printed: "Branded",
       industrial: "Industrial",
+      office: "Office",
+      electrical: "Insulation",
       specialty: "Specialty",
-      accessories: "Accessories",
     },
-    demoNote:
-      "Images are studio visualisations. Prices, sizes and availability are confirmed on request.",
+  },
+  gallery: {
+    eyebrow: "Gallery",
+    title: "Every roll, up close",
+    description: "Real photographs of our entire range. Tap a photo to open the product and its sizes.",
   },
   manufacturing: {
     eyebrow: "Manufacturing",
@@ -188,7 +198,7 @@ const en: Dictionary = {
     ],
   },
   advantages: {
-    eyebrow: "Why Asia Skoch",
+    eyebrow: "Why Asia Scotch",
     title: "In packaging, details matter",
     description: "Good tape goes unnoticed — it simply works. We help you choose exactly that.",
     items: [
@@ -202,11 +212,11 @@ const en: Dictionary = {
       },
       {
         title: "Faster packing",
-        text: "With the right tape and dispenser a box is sealed in seconds — and less tape is used.",
+        text: "Tape in the right width and length speeds up packing and cuts waste.",
       },
       {
         title: "Everything in one place",
-        text: "From clear to branded, from masking tape to dispensers — in a single order.",
+        text: "From packing tape to insulation tape, from office rolls to industrial rolls — in a single order.",
       },
       {
         title: "Wholesale partnership",
@@ -220,7 +230,7 @@ const en: Dictionary = {
     lead:
       "Your customer forms an opinion of your brand the moment they pick up the box. A neatly sealed parcel is a sign of care.",
     body:
-      "ASIA SKOCH works with packaging tape. Our goal is simple: find the right tape for your business fast, quote a clear price and deliver on time.",
+      "ASIA SCOTCH works with packaging tape. Our goal is simple: find the right tape for your business fast, quote a clear price and deliver on time.",
     imageAlt: "A cardboard box being sealed with clear tape",
     principles: [
       { title: "Accuracy", text: "We share only verified product information and never overstate promises." },
@@ -275,6 +285,7 @@ const en: Dictionary = {
     copied: "Copied",
     via: "Send via:",
     summaryTitle: "Quote request",
+    variantLine: "Selected option",
   },
   pricing: {
     eyebrow: "Pricing",
@@ -292,7 +303,7 @@ const en: Dictionary = {
         for: "For small businesses, online stores and offices.",
         min: "Small orders",
         features: [
-          "Standard tapes and dispensers from the catalog",
+          "All standard catalog sizes",
           "Free advice on choosing the right tape",
           "Quick replies and a simple ordering process",
           "Easy repeat orders",
@@ -324,10 +335,11 @@ const en: Dictionary = {
   },
   company: {
     title: "The company at a glance",
-    text: "ASIA SKOCH specialises in packaging tape and packaging accessories. Key facts are below.",
+    text: "ASIA SCOTCH specialises in packaging tape and packaging accessories. Key facts are below.",
     facts: [
       { label: "Business", value: "Sale of packaging tape and accessories" },
-      { label: "Range", value: "13 products in 6 categories: clear, brown, printed, industrial, specialty tapes and dispensers" },
+      { label: "Range", value: "Packing and branded tapes, industrial rolls, insulation, office, foil, hazard and foam tapes" },
+      { label: "Made in", value: "Uzbekistan (as printed on the product label)" },
       { label: "Customers", value: "Small businesses, wholesalers, warehouses and manufacturers" },
       { label: "Service languages", value: "Uzbek, Russian, English" },
       { label: "How to order", value: "An inquiry through the website — price and terms are agreed individually" },
@@ -359,8 +371,8 @@ const en: Dictionary = {
         a: "Yes, printed tape is produced to your own design. Include your logo file, colours and an approximate run size in the inquiry.",
       },
       {
-        q: "Are the catalog specifications exact?",
-        a: "The catalog lists typical market values for each tape type. We confirm availability of exact widths, lengths and thicknesses on request.",
+        q: "How are sizes written?",
+        a: "The label shows width in centimetres and length in metres: e.g. 3,6×75 is 36 mm × 75 m, 6,0×300 is 60 mm × 300 m. Thickness and price are confirmed on request.",
       },
     ],
   },
@@ -386,7 +398,7 @@ const en: Dictionary = {
     contactPending: "Contact details are being added",
     rights: "All rights reserved.",
     backToTop: "Back to top",
-    demo: "Images on this site are studio visualisations.",
+    demo: "Catalog images are real product photographs. Manufacturing images are illustrative.",
   },
 };
 

@@ -12,14 +12,18 @@ describe("filterProducts", () => {
     expect(filterProducts(products, { query: "", category: "all", locale: "uz", categoryLabels: labels })).toHaveLength(products.length);
   });
   it("filters by category", () => {
-    const r = filterProducts(products, { query: "", category: "brown", locale: "uz", categoryLabels: labels });
-    expect(r.every((p) => p.category === "brown")).toBe(true);
+    const r = filterProducts(products, { query: "", category: "office", locale: "uz", categoryLabels: labels });
+    expect(r.every((p) => p.category === "office")).toBe(true);
   });
   it("searches localized text, ignoring apostrophes and case", () => {
     const r = filterProducts(products, { query: "SHAFFOF", category: "all", locale: "uz", categoryLabels: labels });
-    expect(r.map((p) => p.id)).toContain("transparent-packing");
+    expect(r.map((p) => p.id)).toContain("clear-packing");
     const r2 = filterProducts(products, { query: "do'kon", category: "all", locale: "uz", categoryLabels: labels });
     expect(r2.length).toBeGreaterThan(0);
+  });
+  it("finds products by size", () => {
+    const r = filterProducts(products, { query: "45 100", category: "all", locale: "uz", categoryLabels: labels });
+    expect(r.map((p) => p.id)).toEqual(["clear-packing"]);
   });
   it("returns empty list for unknown words", () => {
     expect(filterProducts(products, { query: "zzzz", category: "all", locale: "en", categoryLabels: labels })).toHaveLength(0);
@@ -40,7 +44,7 @@ describe("inquiry validation", () => {
     const e = validateInquiry(emptyInquiry);
     expect(Object.keys(e).sort()).toEqual(["consent", "name", "phone", "product", "quantity"]);
   });
-  const valid = { ...emptyInquiry, name: "Ali", phone: "+998901234567", product: "brown-packing", quantity: "100", consent: true };
+  const valid = { ...emptyInquiry, name: "Ali", phone: "+998901234567", product: "clear-packing", quantity: "100", consent: true };
   it("passes a complete form", () => {
     expect(validateInquiry(valid)).toEqual({});
   });

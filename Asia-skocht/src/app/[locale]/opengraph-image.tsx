@@ -5,7 +5,7 @@ import { getDictionary } from "@/locales";
 export const dynamic = "force-static";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "ASIA SKOCH";
+export const alt = "ASIA SCOTCH";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -29,7 +29,7 @@ export default async function OgImage({ params }: { params: Promise<{ locale: st
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", maxWidth: 640 }}>
-          <div style={{ fontSize: 28, letterSpacing: 10, color: "#c9a76b" }}>ASIA SKOCH</div>
+          <div style={{ fontSize: 28, letterSpacing: 10, color: "#c9a76b" }}>ASIA SCOTCH</div>
           <div style={{ fontSize: 60, fontWeight: 700, lineHeight: 1.08, marginTop: 28 }}>{t.meta.title.split("—")[1]?.trim() ?? t.meta.title}</div>
         </div>
         <div

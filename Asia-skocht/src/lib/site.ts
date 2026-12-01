@@ -2,7 +2,7 @@
  * Global site configuration.
  *
  * IMPORTANT: every business contact field below is intentionally `null`.
- * Fill them ONLY with verified ASIA SKOCH details. Components hide or show an
+ * Fill them ONLY with verified ASIA SCOTCH details. Components hide or show an
  * honest "to be added" state while a value is missing — nothing is invented.
  */
 export interface SiteConfig {
@@ -21,7 +21,7 @@ export interface SiteConfig {
   };
   /**
    * Company details (rekvizitlar). Shown in “Biz haqimizda” only when filled.
-   * Fill with official data, e.g. legalName: "“ASIA SKOCH” MChJ", founded: "2018".
+   * Fill with official data, e.g. legalName: "“ASIA SCOTCH” MChJ", founded: "2018".
    */
   company: {
     legalName: string | null;
@@ -34,7 +34,7 @@ export interface SiteConfig {
 }
 
 export const site: SiteConfig = {
-  name: "ASIA SKOCH",
+  name: "Asia Scotch",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com").replace(/\/$/, ""),
   contacts: {
     phone: null,

@@ -4,10 +4,10 @@
  */
 const uz = {
   meta: {
-    title: "ASIA SKOCH — qadoqlash lentalari: shaffof, jigarrang, bosma",
+    title: "Asia Scotch — qadoqlash lentalari, izolenta va ofis lentalari",
     description:
-      "Qadoqlash lentalarining to‘liq katalogi: shaffof, jigarrang, logotipli, sanoat va maxsus lentalar hamda dispenserlar. Ulgurji narx uchun so‘rov qoldiring.",
-    ogAlt: "ASIA SKOCH — qadoqlash lentalari",
+      "O‘zbekistonda ishlab chiqarilgan Asia Scotch lentalari: shaffof qadoqlash lentasi 36–60 mm × 300 m gacha, logotipli lenta, izolenta, ofis, alyumin va signal lentalari. Ulgurji narx uchun so‘rov qoldiring.",
+    ogAlt: "ASIA SCOTCH — qadoqlash lentalari",
   },
   common: {
     requestQuote: "Narx so‘rash",
@@ -44,40 +44,48 @@ const uz = {
     play: "Avtomatik almashishni yoqish",
     slides: [
       {
-        eyebrow: "Shaffof lenta",
-        title: "Qadoq yopiq.",
-        accent: "Ko‘rinishi toza.",
+        eyebrow: "Shaffof qadoqlash lentasi",
+        title: "36 dan 60 mm gacha.",
+        accent: "300 metrgacha.",
         tail: "",
         description:
-          "Yorliq va yozuvlarni yashirmaydigan shaffof lenta — onlayn do‘kon, ombor va ofisdagi kundalik jo‘natmalar uchun.",
-      },
-      {
-        eyebrow: "Jigarrang lenta",
-        title: "Karton bilan",
-        accent: "bir rangda,",
-        tail: "bir butun",
-        description:
-          "Gofrokarton rangidagi lenta qutini ozoda qiladi va qayta ochilganini darhol ko‘rsatadi. Ombor va logistika uchun klassika.",
+          "Asia Scotch’ning asosiy lentasi: tekis o‘ralgan rulon, brendli vtulka va 4 xil kenglikda 20 dan ortiq o‘lcham.",
       },
       {
         eyebrow: "Logotipli lenta",
-        title: "Har bir quti —",
-        accent: "brendingiz",
-        tail: "elchisi",
+        title: "Har bir qutida —",
+        accent: "Asia Scotch",
+        tail: "",
         description:
-          "Logotip va ranglaringiz tushirilgan lenta jo‘natmani tanib bo‘ladigan qiladi va ochilishdan himoya qiladi.",
+          "Butun uzunligi bo‘ylab brend tushirilgan lenta: jo‘natma tanib olinadi va ochilishdan himoyalanadi.",
       },
       {
-        eyebrow: "Sanoat yechimlari",
+        eyebrow: "Izolenta",
+        title: "Besh rang.",
+        accent: "Bitta ishonch.",
+        tail: "",
+        description:
+          "Qizil, sariq, yashil, ko‘k va qora izolenta — simlarni izolyatsiyalash va fazalarni belgilash uchun.",
+      },
+      {
+        eyebrow: "Ofis lentalari",
+        title: "Stol ustida",
+        accent: "rang va tartib.",
+        tail: "",
+        description:
+          "Rangli vtulkali ixcham rulonlar — ofis, maktab va uy uchun yetti xil uyg‘unlikda.",
+      },
+      {
+        eyebrow: "Sanoat rulonlari",
         title: "Katta hajm.",
         accent: "Kam to‘xtash.",
         tail: "",
         description:
-          "Qalin lentalar va avtomatik mashinalar uchun uzun rulonlar — ishlab chiqarish liniyangiz to‘xtovsiz ishlashi uchun.",
+          "Avtomatik liniyalar uchun keng va uzun rulonlar — ishlab chiqarish to‘xtovsiz ishlasin.",
       },
     ],
   },
-  marquee: ["Shaffof", "Jigarrang", "Logotipli", "Sanoat", "Bo‘yoq lentasi", "Ikki tomonlama", "Rangli", "Dispenserlar"],
+  marquee: ["Shaffof lenta", "Logotipli lenta", "Izolenta", "Ofis lentasi", "Sanoat rulonlari", "Alyumin lenta", "Signal lenta", "Ko‘pikli lenta"],
   three: {
     loading: "3D model yuklanmoqda…",
     fallbackAlt: "Qadoqlash lentasi rulonining tasviri",
@@ -110,50 +118,52 @@ const uz = {
   },
   products: {
     eyebrow: "Katalog",
-    title: "Har bir vazifa uchun o‘z lentasi",
+    title: "Asia Scotch mahsulotlari",
     description:
-      "Kundalik jo‘natmadan avtomatik liniyagacha — 13 ta mahsulot, 6 ta toifa. Mahsulotni oching: tavsif, qo‘llanilishi va texnik ko‘rsatkichlarini ko‘rasiz.",
+      "{products} ta mahsulot va {variants} ta o‘lcham hamda rang varianti — hammasi haqiqiy fotosuratlarda. Mahsulotni oching: o‘lchamni tanlang, tavsif va xususiyatlarini ko‘ring.",
     searchLabel: "Katalogdan qidirish",
-    searchPlaceholder: "Masalan: shaffof, ombor, bo‘yoq",
+    searchPlaceholder: "Masalan: 45 100, izolenta, ofis",
     filterLabel: "Toifa bo‘yicha saralash",
     all: "Barchasi",
     results: "{n} ta mahsulot",
     emptyTitle: "Bunday mahsulot topilmadi",
-    emptyText: "Boshqa so‘z bilan qidiring yoki filtrni tozalang. Kerakli lentani topa olmasangiz — so‘rov qoldiring.",
+    emptyText: "Boshqa so‘z yoki o‘lcham bilan qidiring yoki filtrni tozalang. Kerakli lentani topa olmasangiz — so‘rov qoldiring.",
     reset: "Filtrni tozalash",
     details: "Batafsil",
     quote: "Narx so‘rash",
     popular: "Ommabop",
-    ctaTitle: "Kerakli lentani topmadingizmi?",
-    ctaText: "O‘lcham, rang yoki maxsus talabni yozing — mos variantni topib, narx bilan qaytamiz.",
-    variant: "Rang varianti",
-    gallery: "Mahsulot tasvirlari",
-    showImage: "{n}-tasvirni ko‘rsatish",
+    ctaTitle: "Kerakli o‘lchamni topmadingizmi?",
+    ctaText: "Kenglik, uzunlik yoki rangni yozing — mos variantni topib, narx bilan qaytamiz.",
+    variant: "Variant",
+    variantsCount: { size: "{n} ta o‘lcham", color: "{n} ta rang", type: "{n} ta variant" },
+    variantKinds: { size: "O‘lcham", color: "Rang", type: "Variant" },
+    gallery: "Mahsulot rasmlari",
+    showImage: "{n}-rasmni ko‘rsatish",
     view3d: "3D",
     viewImages: "Foto",
-    specsTitle: "Texnik ko‘rsatkichlar",
-    specsNote: "Bozordagi odatiy qiymatlar. Aniq o‘lcham va mavjudligini so‘rov orqali tasdiqlang.",
+    specsTitle: "Xususiyatlari",
+    specsNote: "O‘lchamlar rulon yorlig‘idan olingan (masalan, 3,6×75 = 36 mm × 75 m). Qalinlik va narx so‘rov bo‘yicha.",
     usageTitle: "Qayerda ishlatiladi",
-    optionsTitle: "Variantlar",
     related: "O‘xshash mahsulotlar",
     specs: {
-      material: "Asos",
       width: "Kengligi",
       length: "Uzunligi",
-      thickness: "Qalinligi",
-      adhesive: "Yelim turi",
-      color: "Rangi",
+      code: "Yorliqdagi kod",
+      label: "Yorliq",
     },
     categories: {
-      transparent: "Shaffof",
-      brown: "Jigarrang",
-      printed: "Bosma",
+      packing: "Qadoqlash",
+      printed: "Logotipli",
       industrial: "Sanoat",
+      office: "Ofis",
+      electrical: "Izolenta",
       specialty: "Maxsus",
-      accessories: "Aksessuarlar",
     },
-    demoNote:
-      "Rasmlar — studiya vizualizatsiyasi. Narx, o‘lcham va mavjudlik so‘rov orqali tasdiqlanadi.",
+  },
+  gallery: {
+    eyebrow: "Galereya",
+    title: "Har bir rulon — yaqindan",
+    description: "Barcha mahsulotlarimizning haqiqiy fotosuratlari. Rasm ustiga bosing — mahsulot va uning o‘lchamlari ochiladi.",
   },
   manufacturing: {
     eyebrow: "Ishlab chiqarish",
@@ -190,7 +200,7 @@ const uz = {
     ],
   },
   advantages: {
-    eyebrow: "Nega ASIA SKOCH",
+    eyebrow: "Nega ASIA SCOTCH",
     title: "Qadoqlashda mayda narsa bo‘lmaydi",
     description: "Yaxshi lenta sezilmaydi — u shunchaki ishlaydi. Biz uni aynan shunday tanlashga yordam beramiz.",
     items: [
@@ -204,11 +214,11 @@ const uz = {
       },
       {
         title: "Tez qadoqlash",
-        text: "To‘g‘ri lenta va dispenser bilan bitta quti soniyalarda yopiladi, lenta sarfi esa kamayadi.",
+        text: "To‘g‘ri kenglik va uzunlikdagi lenta bilan qadoqlash tezlashadi, lenta sarfi esa kamayadi.",
       },
       {
         title: "Hammasi bir joyda",
-        text: "Shaffofdan logotiplisigacha, bo‘yoq lentasidan dispensergacha — bitta buyurtmada.",
+        text: "Qadoqlash lentasidan izolentagacha, ofis lentasidan sanoat rulonigacha — bitta buyurtmada.",
       },
       {
         title: "Ulgurji hamkorlik",
@@ -222,7 +232,7 @@ const uz = {
     lead:
       "Mijozingiz qutini qo‘liga olgan birinchi soniyada sizning brendingiz haqida fikr shakllanadi. Ozoda yopilgan quti — g‘amxo‘rlik belgisi.",
     body:
-      "ASIA SKOCH qadoqlash lentalari bilan shug‘ullanadi. Maqsadimiz oddiy: biznesingizga mos lentani tez topish, aniq narx berish va o‘z vaqtida yetkazish.",
+      "ASIA SCOTCH qadoqlash lentalari bilan shug‘ullanadi. Maqsadimiz oddiy: biznesingizga mos lentani tez topish, aniq narx berish va o‘z vaqtida yetkazish.",
     imageAlt: "Karton quti shaffof lenta bilan yopilmoqda",
     principles: [
       { title: "Aniqlik", text: "Mahsulot haqida faqat tekshirilgan ma’lumot beramiz va va’dalarni bo‘rttirmaymiz." },
@@ -277,6 +287,7 @@ const uz = {
     copied: "Nusxalandi",
     via: "Orqali yuborish:",
     summaryTitle: "Narx so‘rovi",
+    variantLine: "Tanlangan variant",
   },
   pricing: {
     eyebrow: "Tariflar",
@@ -294,7 +305,7 @@ const uz = {
         for: "Kichik biznes, onlayn do‘konlar va ofislar uchun.",
         min: "Kichik hajmdagi buyurtmalar",
         features: [
-          "Katalogdagi standart lentalar va dispenserlar",
+          "Katalogdagi barcha standart o‘lchamlar",
           "Mos lentani tanlashda bepul maslahat",
           "Tez javob va oddiy buyurtma jarayoni",
           "Qayta buyurtma berish oson",
@@ -326,10 +337,11 @@ const uz = {
   },
   company: {
     title: "Kompaniya haqida qisqacha",
-    text: "ASIA SKOCH — qadoqlash lentalari va qadoqlash aksessuarlariga ixtisoslashgan kompaniya. Asosiy ma’lumotlar quyida.",
+    text: "ASIA SCOTCH — qadoqlash lentalari va qadoqlash aksessuarlariga ixtisoslashgan kompaniya. Asosiy ma’lumotlar quyida.",
     facts: [
       { label: "Faoliyat yo‘nalishi", value: "Qadoqlash lentalari va aksessuarlar savdosi" },
-      { label: "Assortiment", value: "13 ta mahsulot, 6 ta toifa: shaffof, jigarrang, bosma, sanoat, maxsus lentalar va dispenserlar" },
+      { label: "Assortiment", value: "Qadoqlash va logotipli lentalar, sanoat rulonlari, izolenta, ofis, alyumin, signal va ko‘pikli lentalar" },
+      { label: "Ishlab chiqarilgan joy", value: "O‘zbekiston (mahsulot yorlig‘ida ko‘rsatilgan)" },
       { label: "Kimlar uchun", value: "Kichik biznes, ulgurji savdo, omborlar va ishlab chiqaruvchilar" },
       { label: "Xizmat ko‘rsatish tillari", value: "O‘zbek, rus, ingliz" },
       { label: "Buyurtma berish", value: "Sayt orqali so‘rov — narx va shartlar alohida kelishiladi" },
@@ -361,8 +373,8 @@ const uz = {
         a: "Ha, bosma lenta individual dizayn asosida tayyorlanadi. Logotip faylingiz, ranglar va taxminiy tirajni so‘rovda yozing.",
       },
       {
-        q: "Katalogdagi texnik ko‘rsatkichlar aniqmi?",
-        a: "Katalogda har bir lenta turi uchun bozordagi odatiy qiymatlar keltirilgan. Aniq kenglik, uzunlik va qalinlik mavjudligini so‘rov orqali tasdiqlaymiz.",
+        q: "O‘lchamlar qanday yoziladi?",
+        a: "Rulon yorlig‘ida kenglik santimetrda, uzunlik metrda yoziladi: masalan, 3,6×75 — 36 mm × 75 m, 6,0×300 — 60 mm × 300 m. Qalinlik va narxni so‘rov orqali aniqlashtiramiz.",
       },
     ],
   },
@@ -388,7 +400,7 @@ const uz = {
     contactPending: "Aloqa ma’lumotlari qo‘shilmoqda",
     rights: "Barcha huquqlar himoyalangan.",
     backToTop: "Yuqoriga qaytish",
-    demo: "Saytdagi rasmlar — studiya vizualizatsiyasi.",
+    demo: "Katalogdagi rasmlar — haqiqiy mahsulot fotosuratlari. Ishlab chiqarish bo‘limidagi tasvirlar illyustrativ.",
   },
 };
 

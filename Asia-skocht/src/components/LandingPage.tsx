@@ -20,6 +20,7 @@ import { InquirySection } from "@/components/sections/InquirySection";
 import { Faq } from "@/components/faq/Faq";
 import { Contact } from "@/components/sections/Contact";
 import { Marquee } from "@/components/sections/Marquee";
+import { Gallery } from "@/components/sections/Gallery";
 
 export function LandingPage({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
@@ -37,6 +38,7 @@ export function LandingPage({ locale, dict }: { locale: Locale; dict: Dictionary
             <Hero />
             <Marquee />
             <ProductsSection />
+            <Gallery />
             <ViewerSection />
             <BrandStory />
             <Manufacturing />

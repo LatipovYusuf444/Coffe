@@ -26,7 +26,7 @@ type Status = "idle" | "sending" | "sent" | "not_configured" | "error" | "spam";
 
 export function InquiryForm() {
   const { t, locale } = useI18n();
-  const { product: preselected, setProduct } = useInquiry();
+  const { product: preselected, setProduct, note } = useInquiry();
   const [values, setValues] = useState<InquiryValues>(emptyInquiry);
   const [errors, setErrors] = useState<InquiryErrors>({});
   const [touched, setTouched] = useState<Partial<Record<InquiryField, boolean>>>({});
@@ -47,6 +47,19 @@ export function InquiryForm() {
     setValues((v) => ({ ...v, product: preselected }));
     setErrors((e) => ({ ...e, product: undefined }));
   }, [preselected]);
+
+  // The chosen size/colour goes into the message (replacing a previous auto-note).
+  const lastNote = useRef("");
+  useEffect(() => {
+    if (!note.text) return;
+    const line = `${t.inquiry.variantLine}: ${note.text}`;
+     
+    setValues((v) => {
+      const rest = lastNote.current && v.message.startsWith(lastNote.current) ? v.message.slice(lastNote.current.length).trimStart() : v.message;
+      lastNote.current = line;
+      return { ...v, message: rest ? `${line}\n${rest}` : line };
+    });
+  }, [note, t.inquiry.variantLine]);
 
   const set = <K extends keyof InquiryValues>(key: K, value: InquiryValues[K]) => {
     setValues((prev) => {

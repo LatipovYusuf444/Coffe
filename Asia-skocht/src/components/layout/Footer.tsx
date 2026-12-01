@@ -93,7 +93,7 @@ export function Footer() {
         </div>
 
         <p aria-hidden className="pointer-events-none mt-20 text-center text-[17vw] leading-[0.8] font-extrabold tracking-[-0.06em] text-text/[0.04] select-none lg:text-[13.5vw]">
-          ASIA SKOCH
+          ASIA SCOTCH
         </p>
 
         <div className="flex flex-col gap-4 border-t border-line py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">

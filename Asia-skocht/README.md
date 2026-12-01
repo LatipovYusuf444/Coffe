@@ -1,6 +1,6 @@
-# ASIA SKOCH — premium 3D landing sahifa
+# ASIA SCOTCH — premium 3D landing sahifa
 
-Qadoqlash lentalari brendi uchun Next.js + React + TypeScript asosidagi bir sahifali sayt. Saytda interaktiv 3D lenta modeli bor va u 3 tilda ishlaydi (UZ / RU / EN).
+Asia Scotch qadoqlash lentalari brendining Next.js, React va TypeScript asosidagi bir sahifali sayti. Saytda haqiqiy fotosuratli katalog, banner-karusel, galereya va interaktiv 3D ko‘rinish bor, u 3 tilda ishlaydi (UZ / RU / EN).
 
 ## Ishga tushirish
 
@@ -54,7 +54,7 @@ Saytdagi kontentning hech biri o‘ylab topilmagan. Bo‘sh joylarda ochiq yozil
 - **Aloqa** → `src/lib/site.ts` dagi `contacts`: telefon, email, manzil, Telegram, WhatsApp, Instagram, xarita. To‘ldirilgan maydonlar Aloqa bo‘limida, footerda va forma fallbackida avtomatik chiqadi.
 - **Sayt manzili** → `NEXT_PUBLIC_SITE_URL=https://...` (canonical, sitemap va OG uchun).
 - **So‘rov formasi** → `NEXT_PUBLIC_INQUIRY_ENDPOINT=https://...` (JSON `POST`; formati `src/lib/inquiry.ts` da). Bu sozlanmaguncha forma “yuborildi” deb aldamaydi. Buning o‘rniga matnni nusxalashni taklif qiladi.
-- **Mahsulotlar** → `src/data/products.ts`: 13 ta mahsulot va 6 ta toifa. Texnik ko‘rsatkichlar sifatida bozordagi odatiy qiymatlar yozilgan, saytda ham shunday deb belgilangan. Rasmlar `public/images/products/` da, batafsil: `docs/IMAGES.md`.
+- **Mahsulotlar** → `src/data/products.ts`: 10 ta mahsulot va 46 ta o‘lcham yoki rang varianti, hammasi haqiqiy fotosuratlar bilan. O‘lchamlar rulon yorlig‘idan olingan. Batafsil: `docs/IMAGES.md`.
 - **Tariflar (narxlar)** → `src/data/pricing.ts` dagi `price` maydoniga yoziladi. Hozircha bo‘sh, saytda "So‘rov bo‘yicha" deb chiqadi. Tarif nomlari va imkoniyatlari `src/locales/*.ts` → `pricing.tiers` da.
 - **Kompaniya rekvizitlari** → `src/lib/site.ts` dagi `company`: yuridik nom, tashkil etilgan yil, STIR, ish vaqti. To‘ldirilgan maydonlar "Biz haqimizda" bo‘limida avtomatik chiqadi.
 - **Til** → sayt doim o‘zbek tilida ochiladi. Rus yoki ingliz tili faqat foydalanuvchi o‘zi tanlasa eslab qolinadi.

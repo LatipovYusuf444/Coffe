@@ -65,10 +65,7 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1440, 1920, 2560]) {
   await page.goto(`${BASE}/uz/`, { waitUntil: "networkidle" });
   check((await page.locator("html").getAttribute("lang")) === "uz", "html lang=uz");
   check((await page.locator("h1").count()) === 1, "exactly one h1");
-  await page.waitForSelector("#home canvas", { timeout: 15000 }).then(
-    () => check(true, "hero 3D canvas rendered"),
-    () => check(false, "hero 3D canvas rendered"),
-  );
+  check((await page.locator("#home img").count()) >= 2, "hero banner photos rendered");
 
   const before = await page.locator("html").getAttribute("data-theme");
   await page.getByRole("button", { name: /mavzuga o‘tish/ }).first().click();
@@ -79,17 +76,17 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1440, 1920, 2560]) {
 
   await page.getByRole("button", { name: "Keyingi slayd" }).click();
   await page.waitForTimeout(800);
-  check((await page.getByText("02 / 04").count()) === 1, "carousel next works");
+  check((await page.getByText("02 / 05").count()) === 1, "carousel next works");
 
   await page.locator("#products").scrollIntoViewIfNeeded();
-  await page.getByRole("button", { name: "Jigarrang", pressed: false }).first().click();
+  await page.getByRole("button", { name: "Ofis", pressed: false }).first().click();
   check((await page.locator("#products article").count()) >= 1, "category filter shows results");
   await page.fill("#product-search", "zzzz");
   await page.waitForTimeout(500);
   check((await page.getByText("Bunday mahsulot topilmadi").count()) === 1, "search empty state");
   await page.getByRole("button", { name: "Filtrni tozalash" }).last().click();
   await page.waitForTimeout(500);
-  check((await page.locator("#products article").count()) === 13, "filter reset shows all 13");
+  check((await page.locator("#products article").count()) === 10, "filter reset shows all 10");
 
   await page.locator("#products article").first().getByRole("button", { name: "Batafsil", exact: true }).click();
   await page.waitForSelector("dialog[open]");
@@ -114,7 +111,7 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1440, 1920, 2560]) {
   check((await page.locator("#inq-name[aria-invalid=true]").count()) === 1, "form validation errors shown");
   await page.fill("#inq-name", "Test");
   await page.fill("#inq-phone", "+998 90 123 45 67");
-  await page.selectOption("#inq-product", "brown-packing");
+  await page.selectOption("#inq-product", "clear-packing");
   await page.fill("#inq-quantity", "50");
   await page.check("#inq-consent");
   await page.waitForTimeout(2600);
@@ -160,7 +157,7 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1440, 1920, 2560]) {
   const page = await ctx.newPage();
   await page.goto(`${BASE}/uz/`, { waitUntil: "networkidle" });
   await page.waitForTimeout(7500);
-  check((await page.getByText("01 / 04").count()) === 1, "reduced motion: carousel does not autoplay");
+  check((await page.getByText("01 / 05").count()) === 1, "reduced motion: carousel does not autoplay");
   await ctx.close();
 }
 
@@ -174,8 +171,10 @@ await browser.close();
   watchConsole(page, errors);
   await page.goto(`${BASE}/uz/`, { waitUntil: "networkidle" });
   await page.waitForTimeout(1000);
-  check((await page.locator("#home canvas").count()) === 0, "no-WebGL: no canvas");
-  check((await page.locator('#home svg[role="img"]').count()) >= 1, "no-WebGL: static illustration shown");
+  check((await page.locator("canvas").count()) === 0, "no-WebGL: no canvas");
+  await page.locator("#viewer").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(800);
+  check((await page.locator('#viewer svg[role="img"]').count()) >= 1, "no-WebGL: 3D viewer shows static illustration");
   check(errors.length === 0, `no-WebGL: no console errors ${JSON.stringify(errors.slice(0, 3))}`);
   await page.screenshot({ path: `${SHOTS}no-webgl.png` });
   await b.close();

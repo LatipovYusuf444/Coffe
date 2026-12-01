@@ -1,332 +1,330 @@
 /**
- * PRODUCT CATALOG — editable content.
+ * ASIA SCOTCH CATALOG — real products photographed by the company.
  *
- * Photos in /public/images/products are AI-generated studio visualisations
- * (see docs/IMAGES.md), not photos of verified ASIA SKOCH stock. Spec values are
- * typical market values for each tape type and are shown with a
- * “typical values — confirm availability” note. Replace with confirmed data.
+ * Sizes come from the roll labels (e.g. "3,6x75" = 36 mm wide × 75 m long).
+ * Values that are not printed on the product (thickness, adhesive, prices)
+ * are intentionally not stated here — they are given on request.
+ * Photos live in /public/images/catalog as `{name}.webp` + `{name}-sm.webp`.
  */
 import type { Localized } from "@/lib/i18n";
 import type { TapeVariant } from "@/lib/tape";
 
-export const productCategories = ["transparent", "brown", "printed", "industrial", "specialty", "accessories"] as const;
+export const productCategories = ["packing", "printed", "industrial", "office", "electrical", "specialty"] as const;
 export type ProductCategory = (typeof productCategories)[number];
 
-export const specKeys = ["material", "width", "length", "thickness", "adhesive", "color"] as const;
-export type SpecKey = (typeof specKeys)[number];
+export interface ProductVariant {
+  id: string;
+  label: Localized;
+  /** Size code as printed on the roll label, e.g. "3,6×75". */
+  code?: string;
+  widthMm?: number;
+  lengthM?: number;
+  /** Photo names (without extension). The first one is the cover. */
+  images: string[];
+  /** Roll label shows a partner mark instead of the Asia Scotch label. */
+  privateLabel?: string;
+}
 
 export interface Product {
   id: string;
   category: ProductCategory;
-  /** Image base name in /public/images/products (`{image}.webp` + `{image}-sm.webp`). */
-  image: string;
-  /** Procedural 3D look for the interactive viewer (omit when 3D doesn't fit the product). */
-  variant3d?: TapeVariant;
-  /** Highlighted in the catalog (“Popular”). */
   featured?: boolean;
+  /** Procedural 3D look for the interactive viewer, when it fits the product. */
+  variant3d?: TapeVariant;
+  /** What the variant chips represent. */
+  variantKind: "size" | "color" | "type";
   name: Localized;
   summary: Localized;
   description: Localized;
   usage: Localized<string[]>;
-  options: Localized<string[]>;
-  specs: Partial<Record<SpecKey, Localized>>;
+  /** Extra facts that are visible on the product itself. */
+  facts?: { label: Localized; value: Localized }[];
+  variants: ProductVariant[];
 }
 
 const L = (uz: string, ru: string, en: string): Localized => ({ uz, ru, en });
 const LL = (uz: string[], ru: string[], en: string[]): Localized<string[]> => ({ uz, ru, en });
 
-const acrylic = L("Akril (suvli emulsiya)", "Акрил (водная эмульсия)", "Acrylic (water-based)");
-const hotmelt = L("Kauchukli (hot-melt)", "Каучуковый (hot-melt)", "Rubber (hot-melt)");
-const bopp = L("BOPP plyonka", "Плёнка BOPP", "BOPP film");
-const w48_72 = L("48 / 72 mm", "48 / 72 мм", "48 / 72 mm");
-const len66_150 = L("66 / 100 / 150 m", "66 / 100 / 150 м", "66 / 100 / 150 m");
-const t40_50 = L("40–50 mkm", "40–50 мкм", "40–50 µm");
+/** Size variant helper: "3,6×75" → 36 mm × 75 m. */
+function size(widthMm: number, lengthM: number, images: string[], privateLabel?: string): ProductVariant {
+  const w = (widthMm / 10).toFixed(1).replace(".", ",");
+  return {
+    id: `${widthMm}x${lengthM}`,
+    code: `${w}×${lengthM}`,
+    widthMm,
+    lengthM,
+    images,
+    privateLabel,
+    label: L(`${widthMm} mm × ${lengthM} m`, `${widthMm} мм × ${lengthM} м`, `${widthMm} mm × ${lengthM} m`),
+  };
+}
+const variant = (id: string, label: Localized, images: string[]): ProductVariant => ({ id, label, images });
+
+const madeIn = { label: L("Ishlab chiqarilgan", "Производство", "Made in"), value: L("O‘zbekiston", "Узбекистан", "Uzbekistan") };
+const core = (uz: string, ru: string, en: string) => ({ label: L("Vtulka", "Втулка", "Core"), value: L(uz, ru, en) });
 
 export const products: Product[] = [
   {
-    id: "transparent-packing",
-    category: "transparent",
-    image: "transparent-packing",
-    variant3d: "transparent",
+    id: "clear-packing",
+    category: "packing",
     featured: true,
+    variant3d: "transparent",
+    variantKind: "size",
     name: L("Shaffof qadoqlash lentasi", "Прозрачная упаковочная лента", "Clear Packing Tape"),
     summary: L(
-      "Har kuni ishlatiladigan universal lenta — qadoq ko‘rinishini buzmaydi.",
-      "Универсальная лента на каждый день — не портит вид упаковки.",
-      "The everyday all-rounder that keeps packaging looking clean.",
+      "36, 42, 45 va 60 mm kenglik, 35 metrdan 300 metrgacha — har qanday hajm uchun.",
+      "Ширина 36, 42, 45 и 60 мм, длина от 35 до 300 метров — под любой объём.",
+      "36, 42, 45 and 60 mm wide, from 35 to 300 metres — for any volume.",
     ),
     description: L(
-      "Karton qutilarni mustahkam yopadi, qutidagi yozuv va yorliqlar ko‘rinib turadi. Onlayn do‘konlar, omborlar va ofislar uchun eng ko‘p tanlanadigan lenta.",
-      "Надёжно заклеивает картонные коробки, а надписи и этикетки остаются видимыми. Самый востребованный выбор для интернет-магазинов, складов и офисов.",
-      "Seals cardboard boxes securely while keeping labels and print visible. The most popular choice for online stores, warehouses and offices.",
+      "Asia Scotch’ning asosiy mahsuloti: sarg‘ish-shaffof plyonka, tekis va zich o‘ralgan rulon, brendli karton vtulka. Kichik do‘kon uchun qisqa rulondan ombor va ishlab chiqarish uchun 300 metrlik rulongacha — kerakli o‘lchamni tanlang.",
+      "Основной продукт Asia Scotch: желтовато-прозрачная плёнка, ровная плотная намотка, фирменная картонная втулка. От короткого рулона для магазина до 300-метрового для склада и производства — выберите нужный размер.",
+      "Asia Scotch’s core product: amber-clear film, tight even winding and a branded cardboard core. From short rolls for shops to 300-metre rolls for warehouses and production — pick the size you need.",
     ),
     usage: LL(
-      ["Karton qutilarni yopish", "Onlayn savdo jo‘natmalari", "Ombor va ofis ishlari"],
-      ["Заклейка картонных коробок", "Отправки интернет-магазинов", "Склад и офис"],
-      ["Sealing cardboard boxes", "E-commerce shipments", "Warehouse and office"],
+      ["Karton qutilarni yopish", "Ombor va logistika", "Onlayn savdo jo‘natmalari", "Ishlab chiqarish liniyalari"],
+      ["Заклейка картонных коробок", "Склад и логистика", "Отправки интернет-магазинов", "Производственные линии"],
+      ["Sealing cardboard boxes", "Warehousing and logistics", "E-commerce shipping", "Production lines"],
     ),
-    options: LL(
-      ["Turli kenglik va uzunliklar", "Ulgurji qadoqda (quti)"],
-      ["Разная ширина и длина", "Оптовая упаковка (коробка)"],
-      ["Various widths and lengths", "Wholesale cartons"],
+    facts: [core("Karton, Asia Scotch brendli", "Картонная, с логотипом Asia Scotch", "Cardboard, Asia Scotch branded"), madeIn],
+    variants: [
+      size(36, 35, ["clear-36x35"]),
+      size(36, 50, ["clear-36x50"]),
+      size(36, 75, ["clear-36x75", "clear-36x75-b"]),
+      size(36, 150, ["clear-36x150"]),
+      size(36, 200, ["clear-36x200"]),
+      size(36, 250, ["clear-36x250"], "OLMAZOR"),
+      size(36, 300, ["clear-36x300"]),
+      size(42, 200, ["clear-42x200"]),
+      size(42, 250, ["clear-42x250"]),
+      size(42, 300, ["clear-42x300"]),
+      size(45, 50, ["clear-45x50"]),
+      size(45, 75, ["clear-45x75"]),
+      size(45, 100, ["clear-45x100"]),
+      size(45, 150, ["clear-45x150"]),
+      size(45, 200, ["clear-45x200"], "OLMAZOR"),
+      size(60, 50, ["clear-60x50"]),
+      size(60, 75, ["clear-60x75"]),
+      size(60, 100, ["clear-60x100"]),
+      size(60, 150, ["clear-60x150"], "OLMAZOR"),
+      size(60, 200, ["clear-60x200"]),
+      size(60, 250, ["clear-60x250"], "OLMAZOR"),
+      size(60, 300, ["clear-60x300"], "OLMAZOR"),
+    ],
+  },
+  {
+    id: "logo-printed",
+    category: "printed",
+    featured: true,
+    variant3d: "printed",
+    variantKind: "size",
+    name: L("Asia Scotch logotipli lenta", "Лента с логотипом Asia Scotch", "Asia Scotch Branded Tape"),
+    summary: L(
+      "Butun uzunligi bo‘ylab brend tushirilgan lenta — qadoq tanib olinadi va himoyalanadi.",
+      "Лента с брендом по всей длине — упаковку узнают, а вскрытие сразу видно.",
+      "Branded along its full length — parcels are recognisable and tamper-evident.",
     ),
-    specs: { material: bopp, width: w48_72, length: len66_150, thickness: t40_50, adhesive: acrylic, color: L("Shaffof", "Прозрачный", "Clear") },
+    description: L(
+      "Lenta yuzasiga “Asia Scotch — O‘zbekistonda ishlab chiqarilgan” yozuvi va logotip tushirilgan. Bunday lenta qutini qayta ochishni qiyinlashtiradi va jo‘natmaga ishonch qo‘shadi. O‘z logotipingiz bilan buyurtma qilish shartlarini so‘rov orqali bilib oling.",
+      "На ленту нанесены логотип и надпись «Asia Scotch — произведено в Узбекистане». Такая лента затрудняет незаметное вскрытие и добавляет отправке доверия. Условия печати с вашим логотипом — по запросу.",
+      "The film carries the logo and the line “Asia Scotch — made in Uzbekistan”. It makes unnoticed re-opening harder and adds trust to every shipment. Ask about printing your own logo.",
+    ),
+    usage: LL(
+      ["Brendli jo‘natmalar", "Ochilishdan himoya", "Do‘kon qadoqlari"],
+      ["Брендированные отправки", "Защита от вскрытия", "Магазинная упаковка"],
+      ["Branded shipments", "Tamper evidence", "Retail packaging"],
+    ),
+    facts: [madeIn],
+    variants: [
+      size(36, 20, ["logo-36x20"]),
+      size(45, 20, ["logo-45x20"]),
+      size(60, 20, ["logo-60x20"]),
+      size(60, 35, ["logo-60x35"]),
+      variant("arrow", L("Yashil strelkali uchi bilan", "С зелёной стрелкой-началом", "With green arrow tab"), ["logo-arrow", "logo-arrow-b"]),
+    ],
   },
   {
     id: "crystal-clear",
-    category: "transparent",
-    image: "crystal-clear",
+    category: "packing",
     variant3d: "transparent",
+    variantKind: "size",
     name: L("Kristall shaffof lenta", "Кристально прозрачная лента", "Crystal Clear Tape"),
     summary: L(
-      "Deyarli ko‘rinmaydigan, oynadek tiniq lenta — premium qadoqlar uchun.",
-      "Почти невидимая, стеклянно-прозрачная лента для премиальной упаковки.",
-      "Glass-clear, almost invisible tape for premium packaging.",
+      "Sarg‘ish tusi yo‘q, deyarli ko‘rinmaydigan lenta — premium qadoqlar uchun.",
+      "Без желтизны, почти незаметная — для премиальной упаковки.",
+      "No amber tint, almost invisible — for premium packaging.",
     ),
     description: L(
-      "Sarg‘ish tusga ega emas, shuning uchun sovg‘a qutilari va brend qadoqlarida e’tiborni tortmaydi. Qadoqning o‘zi asosiy rolda qoladi.",
-      "Без желтоватого оттенка — не отвлекает внимание на подарочных коробках и брендированной упаковке. Главной остаётся сама упаковка.",
-      "Free of the usual yellow tint, it disappears on gift boxes and branded packaging — the package stays the star.",
+      "Oddiy shaffof lentadan farqli o‘laroq, bu plyonka oq-tiniq. Oq va rangli qutilarda, sovg‘a qadoqlarida va yorliqlar ustida ko‘rinmay turadi.",
+      "В отличие от обычной прозрачной ленты, эта плёнка бело-прозрачная. Незаметна на белых и цветных коробках, подарочной упаковке и поверх этикеток.",
+      "Unlike standard clear tape, this film is water-white. It disappears on white and coloured boxes, gift packaging and over labels.",
     ),
-    usage: LL(
-      ["Sovg‘a va premium qadoqlar", "Do‘kon vitrinalari", "Brendli qutilar"],
-      ["Подарочная и премиум-упаковка", "Витрины магазинов", "Брендированные коробки"],
-      ["Gift and premium packaging", "Retail displays", "Branded boxes"],
-    ),
-    options: LL(["Standart va keng format"], ["Стандартный и широкий формат"], ["Standard and wide formats"]),
-    specs: { material: bopp, width: w48_72, length: L("66 / 100 m", "66 / 100 м", "66 / 100 m"), thickness: t40_50, adhesive: acrylic, color: L("Kristall shaffof", "Кристально прозрачный", "Crystal clear") },
+    usage: LL(["Premium va sovg‘a qadoqlari", "Oq qutilar", "Yorliqlarni himoyalash"], ["Премиум и подарочная упаковка", "Белые коробки", "Защита этикеток"], ["Premium and gift packaging", "White boxes", "Protecting labels"]),
+    facts: [madeIn],
+    variants: [size(60, 200, ["crystal-60x200"])],
   },
   {
-    id: "brown-packing",
-    category: "brown",
-    image: "brown-packing",
-    variant3d: "brown",
-    featured: true,
-    name: L("Jigarrang qadoqlash lentasi", "Коричневая упаковочная лента", "Brown Packing Tape"),
+    id: "color-packing",
+    category: "packing",
+    variantKind: "color",
+    name: L("Rangli qadoqlash lentasi", "Цветная упаковочная лента", "Coloured Packing Tape"),
     summary: L(
-      "Gofrokarton rangiga mos — qutilar bir butun va tartibli ko‘rinadi.",
-      "В тон гофрокартону — коробки выглядят цельно и аккуратно.",
-      "Matches corrugated board for a neat, seamless look.",
+      "Sariq, ko‘k va qizil — qutilarni rang bo‘yicha saralash uchun.",
+      "Жёлтая, синяя и красная — для сортировки коробок по цвету.",
+      "Yellow, blue and red — for colour-coding boxes.",
     ),
     description: L(
-      "Karton bilan bir rangda bo‘lgani uchun qadoq ozoda ko‘rinadi va qayta yopilgani darhol sezilib qoladi. Ombor, logistika va ko‘chish uchun klassik tanlov.",
-      "Сливается с картоном, поэтому упаковка выглядит аккуратно, а повторное вскрытие сразу заметно. Классика для склада, логистики и переездов.",
-      "Blends with cardboard for a tidy finish and makes any re-opening easy to spot. The classic for warehousing, logistics and moving.",
-    ),
-    usage: LL(
-      ["Ombor va logistika", "Yuk tashish qutilari", "Ko‘chish va arxiv"],
-      ["Склад и логистика", "Транспортные коробки", "Переезд и архив"],
-      ["Warehousing and logistics", "Shipping cartons", "Moving and archiving"],
-    ),
-    options: LL(["Turli kenglik va uzunliklar", "Ulgurji qadoqda"], ["Разная ширина и длина", "Оптовая упаковка"], ["Various widths and lengths", "Wholesale cartons"]),
-    specs: { material: bopp, width: w48_72, length: len66_150, thickness: t40_50, adhesive: acrylic, color: L("Jigarrang", "Коричневый", "Brown") },
-  },
-  {
-    id: "brown-wide",
-    category: "brown",
-    image: "brown-wide",
-    variant3d: "brown",
-    name: L("Keng jigarrang lenta", "Широкая коричневая лента", "Wide Brown Tape"),
-    summary: L(
-      "Katta va og‘ir qutilar uchun keng format — bir o‘tishda yopadi.",
-      "Широкий формат для больших и тяжёлых коробок — закрывает за один проход.",
-      "Wide format for large, heavy boxes — seals in a single pass.",
-    ),
-    description: L(
-      "Kengroq lenta qutining tikuvini to‘liq qoplaydi va yuk tashishda ochilib ketish xavfini kamaytiradi. Mebel, texnika va katta gabaritli yuklar uchun qulay.",
-      "Широкая лента полностью перекрывает шов и снижает риск вскрытия при транспортировке. Удобна для мебели, техники и крупногабаритных грузов.",
-      "A wider tape fully covers the seam and reduces the risk of opening in transit. Ideal for furniture, appliances and bulky goods.",
-    ),
-    usage: LL(["Katta gabaritli qutilar", "Mebel va texnika", "Eksport yuklari"], ["Крупногабаритные коробки", "Мебель и техника", "Экспортные грузы"], ["Oversized boxes", "Furniture and appliances", "Export shipments"]),
-    options: LL(["Keng format"], ["Широкий формат"], ["Wide format"]),
-    specs: { material: bopp, width: L("72 / 96 mm", "72 / 96 мм", "72 / 96 mm"), length: L("66 / 100 m", "66 / 100 м", "66 / 100 m"), thickness: L("45–55 mkm", "45–55 мкм", "45–55 µm"), adhesive: acrylic, color: L("To‘q jigarrang", "Тёмно-коричневый", "Dark brown") },
-  },
-  {
-    id: "custom-printed",
-    category: "printed",
-    image: "custom-printed",
-    variant3d: "printed",
-    featured: true,
-    name: L("Logotipli bosma lenta", "Лента с логотипом", "Custom Printed Tape"),
-    summary: L(
-      "Brendingiz har bir jo‘natmada — qadoq reklamaga aylanadi.",
-      "Ваш бренд в каждой отправке — упаковка становится рекламой.",
-      "Your brand on every shipment — packaging becomes advertising.",
-    ),
-    description: L(
-      "Logotip, sayt manzili yoki shior tushirilgan lenta qutini tanib bo‘ladigan qiladi va ochilganini darhol ko‘rsatadi. Dizayn, rang va tiraj so‘rov bo‘yicha kelishiladi.",
-      "Лента с логотипом, сайтом или слоганом делает коробку узнаваемой и сразу показывает вскрытие. Дизайн, цвета и тираж согласуются по запросу.",
-      "Tape carrying your logo, website or slogan makes boxes recognisable and shows tampering at a glance. Design, colours and run size are agreed on request.",
-    ),
-    usage: LL(["Brendli jo‘natmalar", "Ochilishdan himoya", "Marketing"], ["Брендированные отправки", "Защита от вскрытия", "Маркетинг"], ["Branded shipments", "Tamper evidence", "Marketing"]),
-    options: LL(
-      ["Oq, shaffof yoki jigarrang asos", "1–3 rangli bosma", "Individual dizayn"],
-      ["Белая, прозрачная или коричневая основа", "Печать в 1–3 цвета", "Индивидуальный дизайн"],
-      ["White, clear or brown base", "1–3 colour print", "Custom artwork"],
-    ),
-    specs: { material: bopp, width: w48_72, length: L("66 / 100 m", "66 / 100 м", "66 / 100 m"), thickness: t40_50, adhesive: acrylic, color: L("Dizayn bo‘yicha", "По дизайну", "Per design") },
-  },
-  {
-    id: "fragile-warning",
-    category: "printed",
-    image: "fragile-warning",
-    variant3d: "printed",
-    name: L("“Ehtiyot bo‘ling” lentasi", "Лента «Осторожно, хрупкое»", "Fragile Warning Tape"),
-    summary: L(
-      "Mo‘rt yukni bir qarashda ko‘rsatadi — ehtiyotkor muomala uchun.",
-      "Сразу показывает хрупкий груз — для бережного обращения.",
-      "Flags fragile goods at a glance for careful handling.",
-    ),
-    description: L(
-      "Yorqin ogohlantiruvchi belgilar yuk tashuvchi va omborchilarga qutini ehtiyot bilan ko‘tarish kerakligini eslatadi. Shisha, keramika va elektronika uchun.",
-      "Яркие предупреждающие знаки напоминают перевозчикам и кладовщикам об аккуратном обращении. Для стекла, керамики и электроники.",
-      "Bold warning graphics remind carriers and warehouse staff to handle with care. For glass, ceramics and electronics.",
-    ),
-    usage: LL(["Shisha va keramika", "Elektronika", "Qimmatbaho yuklar"], ["Стекло и керамика", "Электроника", "Ценные грузы"], ["Glass and ceramics", "Electronics", "High-value goods"]),
-    options: LL(["Turli tillardagi yozuvlar"], ["Надписи на разных языках"], ["Text in several languages"]),
-    specs: { material: bopp, width: L("48 mm", "48 мм", "48 mm"), length: L("66 m", "66 м", "66 m"), thickness: t40_50, adhesive: acrylic, color: L("Oq / qizil / qora", "Белый / красный / чёрный", "White / red / black") },
-  },
-  {
-    id: "industrial-heavy",
-    category: "industrial",
-    image: "industrial-heavy",
-    variant3d: "brown",
-    featured: true,
-    name: L("Sanoat qadoqlash lentasi", "Промышленная упаковочная лента", "Industrial Packing Tape"),
-    summary: L(
-      "Og‘ir yuklar va katta hajmdagi qadoqlash uchun qalinroq lenta.",
-      "Более толстая лента для тяжёлых грузов и больших объёмов.",
-      "A thicker tape for heavy loads and high-volume packing.",
-    ),
-    description: L(
-      "Qalinroq plyonka va kuchliroq yopishqoq qatlam og‘ir qutilarda ham choklarni ushlab turadi. Ishlab chiqarish sexlari va distribyutsiya markazlari uchun.",
-      "Более толстая плёнка и усиленный клеевой слой держат швы даже на тяжёлых коробках. Для производственных цехов и распределительных центров.",
-      "Thicker film and a stronger adhesive layer hold seams even on heavy cartons. Built for production floors and distribution centres.",
-    ),
-    usage: LL(["Og‘ir qutilar", "Ishlab chiqarish liniyalari", "Distribyutsiya markazlari"], ["Тяжёлые коробки", "Производственные линии", "Распределительные центры"], ["Heavy cartons", "Production lines", "Distribution centres"]),
-    options: LL(["Shaffof va jigarrang", "Paletli yetkazib berish"], ["Прозрачная и коричневая", "Поставка на паллетах"], ["Clear and brown", "Palletised delivery"]),
-    specs: { material: bopp, width: w48_72, length: len66_150, thickness: L("50–65 mkm", "50–65 мкм", "50–65 µm"), adhesive: L("Akril yoki hot-melt", "Акрил или hot-melt", "Acrylic or hot-melt"), color: L("Shaffof / jigarrang", "Прозрачный / коричневый", "Clear / brown") },
-  },
-  {
-    id: "machine-roll",
-    category: "industrial",
-    image: "machine-roll",
-    variant3d: "transparent",
-    name: L("Mashina uchun uzun rulon", "Длинный рулон для машин", "Machine-Length Roll"),
-    summary: L(
-      "Avtomatik qadoqlash mashinalari uchun uzun rulon — kam to‘xtash.",
-      "Длинный рулон для автоматических заклеечных машин — меньше остановок.",
-      "Long rolls for automatic carton sealers — fewer stops.",
-    ),
-    description: L(
-      "Rulon uzunroq bo‘lgani uchun liniyada almashtirish kamroq bo‘ladi va ish unumdorligi oshadi. Standart karton sealer mashinalariga mos.",
-      "Благодаря большей длине рулон реже меняется на линии, а производительность растёт. Подходит для стандартных заклеечных машин.",
-      "Longer rolls mean fewer changeovers on the line and higher throughput. Fits standard carton-sealing machines.",
-    ),
-    usage: LL(["Avtomatik qadoqlash liniyalari", "Karton sealer mashinalari"], ["Автоматические упаковочные линии", "Заклеечные машины"], ["Automated packing lines", "Carton sealers"]),
-    options: LL(["Shaffof va jigarrang"], ["Прозрачная и коричневая"], ["Clear and brown"]),
-    specs: { material: bopp, width: w48_72, length: L("500 / 990 m", "500 / 990 м", "500 / 990 m"), thickness: t40_50, adhesive: hotmelt, color: L("Shaffof / jigarrang", "Прозрачный / коричневый", "Clear / brown") },
-  },
-  {
-    id: "white-packing",
-    category: "specialty",
-    image: "white-packing",
-    variant3d: "white",
-    name: L("Oq qadoqlash lentasi", "Белая упаковочная лента", "White Packing Tape"),
-    summary: L(
-      "Oq qutilar uchun toza ko‘rinish va ustiga yozish mumkin bo‘lgan yuza.",
-      "Чистый вид на белых коробках и поверхность, на которой можно писать.",
-      "A clean look on white boxes and a surface you can write on.",
-    ),
-    description: L(
-      "Matli oq yuzasiga marker bilan yozish qulay — qutini belgilash uchun alohida stiker kerak emas. Oq va rangli qadoqlarda nafis ko‘rinadi.",
-      "На матовой белой поверхности удобно писать маркером — не нужны отдельные наклейки. Аккуратно смотрится на белой и цветной упаковке.",
-      "Its matte white surface takes marker easily, so no extra labels are needed. Looks refined on white and coloured packaging.",
-    ),
-    usage: LL(["Oq qutilar", "Belgilash va yozuvlar", "Ko‘rgazma qadoqlari"], ["Белые коробки", "Маркировка и надписи", "Выставочная упаковка"], ["White boxes", "Labelling and notes", "Display packaging"]),
-    options: LL(["Matli yuza"], ["Матовая поверхность"], ["Matte finish"]),
-    specs: { material: bopp, width: w48_72, length: L("66 / 100 m", "66 / 100 м", "66 / 100 m"), thickness: t40_50, adhesive: acrylic, color: L("Oq", "Белый", "White") },
-  },
-  {
-    id: "color-tapes",
-    category: "specialty",
-    image: "color-tapes",
-    name: L("Rangli lentalar to‘plami", "Цветные ленты", "Colour-Coding Tapes"),
-    summary: L(
-      "Qutilarni rang bo‘yicha saralash — ombor tartibi bir qarashda.",
-      "Сортировка коробок по цвету — порядок на складе с первого взгляда.",
-      "Sort boxes by colour — warehouse order at a glance.",
-    ),
-    description: L(
-      "Har bir yo‘nalish, mijoz yoki partiya uchun alohida rang belgilang — xodimlar qutini o‘qimasdan ham to‘g‘ri joyga qo‘yadi.",
-      "Назначьте свой цвет каждому направлению, клиенту или партии — сотрудники разложат коробки, даже не читая этикеток.",
-      "Assign a colour to each route, client or batch so staff can route boxes without reading labels.",
+      "Har bir yo‘nalish, mijoz yoki partiyaga o‘z rangini bering — omborchilar qutini yorliqni o‘qimasdan ham to‘g‘ri joyga qo‘yadi. Yorqin rang qutini uzoqdan ko‘rinadigan qiladi.",
+      "Назначьте свой цвет каждому направлению, клиенту или партии — кладовщики разложат коробки, даже не читая этикеток. Яркий цвет видно издалека.",
+      "Give every route, client or batch its own colour — staff route boxes without reading labels. Bright colours stand out from afar.",
     ),
     usage: LL(["Ombor saralash", "Partiya belgilash", "Ko‘chishda xonalar bo‘yicha"], ["Складская сортировка", "Маркировка партий", "Переезд по комнатам"], ["Warehouse sorting", "Batch marking", "Room-by-room moving"]),
-    options: LL(["Qizil, ko‘k, yashil, sariq, qora"], ["Красный, синий, зелёный, жёлтый, чёрный"], ["Red, blue, green, yellow, black"]),
-    specs: { material: bopp, width: L("48 mm", "48 мм", "48 mm"), length: L("66 m", "66 м", "66 m"), thickness: t40_50, adhesive: acrylic, color: L("5 xil rang", "5 цветов", "5 colours") },
+    facts: [madeIn],
+    variants: [
+      variant("yellow", L("Sariq", "Жёлтая", "Yellow"), ["color-yellow"]),
+      variant("blue", L("Ko‘k", "Синяя", "Blue"), ["color-blue"]),
+      variant("red", L("Qizil", "Красная", "Red"), ["color-red"]),
+    ],
   },
   {
-    id: "masking-tape",
+    id: "industrial-rolls",
+    category: "industrial",
+    featured: true,
+    variant3d: "transparent",
+    variantKind: "type",
+    name: L("Sanoat rulonlari", "Промышленные рулоны", "Industrial Rolls"),
+    summary: L(
+      "Avtomatik qadoqlash mashinalari va katta hajmlar uchun keng va uzun rulonlar.",
+      "Широкие и длинные рулоны для автоматических машин и больших объёмов.",
+      "Wide, long rolls for automatic carton sealers and high volumes.",
+    ),
+    description: L(
+      "Katta diametrli rulonlar liniyada kamroq almashtiriladi — ish to‘xtamaydi. Yashil strelkali uchi lentani tez topib, mashinaga to‘g‘ri yo‘nalishda o‘rnatishga yordam beradi. Kenglik va uzunlik buyurtma bo‘yicha.",
+      "Рулоны большого диаметра реже меняются на линии — работа не останавливается. Зелёная стрелка-начало помогает быстро найти конец ленты и правильно заправить её в машину. Ширина и длина — под заказ.",
+      "Large-diameter rolls need fewer changeovers, so the line keeps running. The green arrow tab helps find the tape end fast and load it the right way. Width and length to order.",
+    ),
+    usage: LL(["Avtomatik qadoqlash liniyalari", "Ishlab chiqarish sexlari", "Distribyutsiya markazlari"], ["Автоматические упаковочные линии", "Производственные цеха", "Распределительные центры"], ["Automated packing lines", "Production floors", "Distribution centres"]),
+    facts: [madeIn],
+    variants: [
+      variant("wide", L("Keng rulon", "Широкий рулон", "Wide roll"), ["jumbo-single"]),
+      variant("amber", L("Sarg‘ish, strelkali", "Жёлтый, со стрелкой", "Amber, arrow tab"), ["jumbo-amber-a", "jumbo-amber-b"]),
+      variant("clear", L("Tiniq, katta diametr", "Прозрачный, большой диаметр", "Clear, large diameter"), ["jumbo-clear"]),
+    ],
+  },
+  {
+    id: "office-tape",
+    category: "office",
+    featured: true,
+    variantKind: "color",
+    name: L("Ofis lentasi (kanselyariya)", "Канцелярский скотч", "Office Tape"),
+    summary: L(
+      "Rangli plastik vtulkali ixcham rulonlar — ofis, maktab va uy uchun.",
+      "Компактные рулоны на цветной пластиковой втулке — для офиса, школы и дома.",
+      "Compact rolls on colourful plastic cores — for office, school and home.",
+    ),
+    description: L(
+      "Stol dispenseriga mos ixcham rulonlar. Yetti xil rang uyg‘unligi: shaffof, sarg‘ish, laym va kofe tusli lenta binafsha, pushti yoki yashil vtulkada. Ulgurji qadoqda yetkazib beriladi.",
+      "Компактные рулоны под настольный диспенсер. Семь цветовых сочетаний: прозрачная, янтарная, лаймовая и кофейная лента на фиолетовой, розовой или зелёной втулке. Поставка оптовыми упаковками.",
+      "Compact rolls that fit desk dispensers. Seven colour combinations: clear, amber, lime and coffee film on purple, pink or green cores. Supplied in wholesale packs.",
+    ),
+    usage: LL(["Ofis va kanselyariya", "Maktab va o‘quv markazlari", "Uy va hunarmandchilik"], ["Офис и канцелярия", "Школы и учебные центры", "Дом и рукоделие"], ["Office and stationery", "Schools and training centres", "Home and crafts"]),
+    facts: [core("Plastik, rangli", "Пластиковая, цветная", "Plastic, coloured")],
+    variants: [
+      variant("clear-purple", L("Shaffof · binafsha", "Прозрачный · фиолетовая", "Clear · purple"), ["office-purple-a", "office-purple-b", "office-purple-c"]),
+      variant("clear-pink", L("Shaffof · pushti", "Прозрачный · розовая", "Clear · pink"), ["office-pink-a", "office-pink-b", "office-pink-c", "office-pink-d"]),
+      variant("amber-purple", L("Sarg‘ish · binafsha", "Янтарный · фиолетовая", "Amber · purple"), ["office-amber-purple-a", "office-amber-purple-b"]),
+      variant("amber-green", L("Sarg‘ish · yashil", "Янтарный · зелёная", "Amber · green"), ["office-amber-green-a", "office-amber-green-b", "office-amber-green-c", "office-amber-green-d"]),
+      variant("lime", L("Laym · yashil", "Лайм · зелёная", "Lime · green"), ["office-lime-a", "office-lime-b"]),
+      variant("coffee", L("Kofe · binafsha", "Кофейный · фиолетовая", "Coffee · purple"), ["office-coffee-a", "office-coffee-b"]),
+      variant("peach", L("Shaftoli · pushti", "Персиковый · розовая", "Peach · pink"), ["office-peach-a", "office-peach-b"]),
+    ],
+  },
+  {
+    id: "insulation-tape",
+    category: "electrical",
+    featured: true,
+    variantKind: "type",
+    name: L("Izolyatsiya lentasi (izolenta)", "Изоляционная лента (изолента)", "Electrical Insulation Tape"),
+    summary: L(
+      "Besh rang: qizil, sariq, yashil, ko‘k va qora — simlarni izolyatsiyalash va belgilash uchun.",
+      "Пять цветов: красный, жёлтый, зелёный, синий и чёрный — для изоляции и маркировки проводов.",
+      "Five colours: red, yellow, green, blue and black — for insulating and marking wires.",
+    ),
+    description: L(
+      "Elastik PVX izolenta sim ulanishlarini o‘raydi va fazalarni rang bo‘yicha belgilash imkonini beradi. Asia Scotch brendli karton vtulkada. Ranglarni alohida yoki to‘plam qilib buyurtma qilish mumkin.",
+      "Эластичная ПВХ-изолента обматывает соединения проводов и позволяет маркировать фазы по цвету. На фирменной картонной втулке Asia Scotch. Цвета можно заказать отдельно или набором.",
+      "Flexible PVC tape wraps wire joints and lets you colour-code phases. On a branded Asia Scotch cardboard core. Order colours individually or as a set.",
+    ),
+    usage: LL(["Elektr montaj ishlari", "Simlarni rang bo‘yicha belgilash", "Uy va avtomobil ta’miri"], ["Электромонтаж", "Цветовая маркировка проводов", "Ремонт дома и авто"], ["Electrical installation", "Colour-coding wires", "Home and car repairs"]),
+    facts: [
+      { label: L("Ranglar", "Цвета", "Colours"), value: L("Qizil, sariq, yashil, ko‘k, qora", "Красный, жёлтый, зелёный, синий, чёрный", "Red, yellow, green, blue, black") },
+      madeIn,
+    ],
+    variants: [
+      variant("set", L("5 rang to‘plami", "Набор 5 цветов", "5-colour set"), ["insul-line-a", "insul-row-a", "insul-scatter-a", "insul-tower", "insul-line-b", "insul-row-b"]),
+      variant("stack", L("Rangli juftliklar", "Цветные сочетания", "Colour combos"), ["insul-stack-a", "insul-stack-b", "insul-stack-c", "insul-scatter-b", "insul-scatter-c", "insul-row-c", "insul-line-c"]),
+    ],
+  },
+  {
+    id: "aluminum-tape",
     category: "specialty",
-    image: "masking-tape",
-    variant3d: "white",
-    name: L("Bo‘yoq (malyar) lentasi", "Малярная лента", "Masking Tape"),
+    variantKind: "type",
+    name: L("Alyumin (folga) lenta", "Алюминиевая лента", "Aluminium Foil Tape"),
     summary: L(
-      "Qo‘lda yirtiladi, iz qoldirmay ko‘chadi — ta’mir va bo‘yoq ishlari uchun.",
-      "Рвётся руками и снимается без следов — для ремонта и покраски.",
-      "Tears by hand and peels off cleanly — for painting and repairs.",
+      "Issiqlik va namlikka chidamli — ventilyatsiya, quvurlar va izolyatsiya uchun.",
+      "Стойкая к теплу и влаге — для вентиляции, труб и утеплителя.",
+      "Resists heat and moisture — for ducts, pipes and insulation.",
     ),
     description: L(
-      "Krep qog‘oz asos sirtga tekis yopishadi va bo‘yoq chegaralarini aniq chiqaradi. Olib tashlanganda yuzada yelim qoldirmaydi.",
-      "Основа из крепированной бумаги ровно прилегает и даёт чёткие границы покраски. При снятии не оставляет клея на поверхности.",
-      "The crepe paper backing conforms to surfaces for sharp paint lines and leaves no adhesive behind when removed.",
+      "Mustahkam alyumin folga asosli lenta havo kanallari, quvurlar va issiqlik izolyatsiyasi choklarini zich yopadi, yorug‘lik va issiqlikni qaytaradi.",
+      "Лента на прочной алюминиевой фольге плотно герметизирует швы воздуховодов, труб и теплоизоляции, отражает свет и тепло.",
+      "Strong aluminium-foil tape seals ducts, pipes and insulation seams tightly while reflecting light and heat.",
     ),
-    usage: LL(["Bo‘yoq ishlari", "Ta’mir va qurilish", "Vaqtinchalik belgilash"], ["Малярные работы", "Ремонт и стройка", "Временная маркировка"], ["Painting", "Renovation", "Temporary marking"]),
-    options: LL(["Turli kengliklar"], ["Разная ширина"], ["Various widths"]),
-    specs: { material: L("Krep qog‘oz", "Крепированная бумага", "Crepe paper"), width: L("19 / 25 / 48 mm", "19 / 25 / 48 мм", "19 / 25 / 48 mm"), length: L("20 / 40 m", "20 / 40 м", "20 / 40 m"), thickness: L("≈ 120 mkm", "≈ 120 мкм", "≈ 120 µm"), adhesive: L("Kauchukli", "Каучуковый", "Rubber"), color: L("Bej", "Бежевый", "Beige") },
+    usage: LL(["Ventilyatsiya kanallari", "Issiqlik izolyatsiyasi", "Quvur ishlari"], ["Вентиляционные каналы", "Теплоизоляция", "Трубные работы"], ["Ventilation ducts", "Thermal insulation", "Pipe work"]),
+    facts: [madeIn],
+    variants: [variant("standard", L("Standart", "Стандарт", "Standard"), ["aluminum-a", "aluminum-b", "aluminum-c"])],
   },
   {
-    id: "double-sided",
+    id: "hazard-tape",
     category: "specialty",
-    image: "double-sided",
-    variant3d: "white",
-    name: L("Ikki tomonlama lenta", "Двусторонняя лента", "Double-Sided Tape"),
+    variantKind: "type",
+    name: L("Signal (ogohlantiruvchi) lenta", "Сигнальная лента", "Hazard Warning Tape"),
     summary: L(
-      "Ko‘rinmas biriktirish — qadoq, reklama va montaj ishlari uchun.",
-      "Невидимое крепление — для упаковки, рекламы и монтажа.",
-      "Invisible bonding for packaging, displays and mounting.",
+      "Sariq-qora yo‘l-yo‘l lenta — xavfli zonalar va pol belgilash uchun.",
+      "Жёлто-чёрная полосатая лента — для опасных зон и разметки пола.",
+      "Yellow-black striped tape — for hazard zones and floor marking.",
     ),
     description: L(
-      "Ikki tomoni ham yopishqoq, himoya qatlami olingach detallarni bir-biriga ko‘rinmas tarzda biriktiradi. Konvert, POS-materiallar va yengil montaj uchun.",
-      "Клеевая с обеих сторон: после снятия защитного слоя незаметно соединяет детали. Для конвертов, POS-материалов и лёгкого монтажа.",
-      "Adhesive on both sides — peel the liner to join parts invisibly. For envelopes, POS displays and light mounting.",
+      "Sariq-qora diagonal chiziqlar uzoqdan ko‘rinadi: omborda yo‘laklarni, zinapoyalar va to‘siqlarni belgilash, ishlab chiqarishda xavfli hududni ajratish uchun.",
+      "Жёлто-чёрные диагональные полосы видны издалека: разметка проходов на складе, ступеней и препятствий, выделение опасных зон на производстве.",
+      "Diagonal yellow-black stripes are visible from afar: marking warehouse aisles, steps and obstacles, and fencing off hazard areas.",
     ),
-    usage: LL(["Konvert va paketlar", "POS-materiallar", "Yengil montaj"], ["Конверты и пакеты", "POS-материалы", "Лёгкий монтаж"], ["Envelopes and mailers", "POS displays", "Light mounting"]),
-    options: LL(["Turli kengliklar"], ["Разная ширина"], ["Various widths"]),
-    specs: { material: L("Plyonka yoki to‘qima asos", "Плёночная или тканевая основа", "Film or tissue carrier"), width: L("12 / 19 / 25 mm", "12 / 19 / 25 мм", "12 / 19 / 25 mm"), length: L("10 / 25 / 50 m", "10 / 25 / 50 м", "10 / 25 / 50 m"), adhesive: acrylic, color: L("Oq / shaffof", "Белый / прозрачный", "White / clear") },
+    usage: LL(["Pol va yo‘lak belgilash", "Zinapoya va to‘siqlar", "Xavfli zonalar"], ["Разметка пола и проходов", "Ступени и препятствия", "Опасные зоны"], ["Floor and aisle marking", "Steps and obstacles", "Hazard zones"]),
+    facts: [madeIn],
+    variants: [variant("standard", L("Sariq-qora", "Жёлто-чёрная", "Yellow-black"), ["hazard-a", "hazard-b"])],
   },
   {
-    id: "tape-dispenser",
-    category: "accessories",
-    image: "dispenser",
-    name: L("Lenta dispenseri (pistolet)", "Диспенсер для ленты (пистолет)", "Tape Dispenser Gun"),
+    id: "foam-tape",
+    category: "specialty",
+    variantKind: "type",
+    name: L("Ikki tomonlama ko‘pikli lenta", "Двусторонняя вспененная лента", "Double-Sided Foam Tape"),
     summary: L(
-      "Qutilarni bir qo‘l bilan tez va tekis yopish uchun.",
-      "Для быстрой и ровной заклейки коробок одной рукой.",
-      "Seal boxes fast and straight with one hand.",
+      "Yuqori yopishqoqli montaj lentasi — burg‘ulashsiz mahkamlash uchun.",
+      "Высокоадгезивная монтажная лента — крепление без сверления.",
+      "High-tack mounting tape — fix things without drilling.",
     ),
     description: L(
-      "Lentani bir harakatda tortib, yopishtirib, kesadi — qadoqlash bir necha barobar tezlashadi va lenta tejaladi. Metall ramka va himoyalangan pichoq.",
-      "Одним движением тянет, приклеивает и отрезает ленту — упаковка в разы быстрее, а лента расходуется экономнее. Металлическая рама и защищённый нож.",
-      "Pulls, applies and cuts in one motion — packing gets several times faster and less tape is wasted. Metal frame with guarded blade.",
+      "Ko‘pik asos notekis yuzalarga ham zich yopishadi. Ilgaklar, profillar, oynalar, reklama tablichkalari va avtomobil detallarini burg‘ulashsiz mahkamlash uchun.",
+      "Вспененная основа плотно прилегает даже к неровным поверхностям. Для крючков, профилей, зеркал, табличек и автодеталей без сверления.",
+      "The foam carrier conforms even to uneven surfaces. Mount hooks, profiles, mirrors, signs and car trim without drilling.",
     ),
-    usage: LL(["Omborlar", "Onlayn savdo", "Ko‘chish"], ["Склады", "Интернет-торговля", "Переезды"], ["Warehouses", "E-commerce", "Moving"]),
-    options: LL(["48 va 72 mm lentalar uchun"], ["Для ленты 48 и 72 мм"], ["For 48 and 72 mm tape"]),
-    specs: { material: L("Metall va plastik", "Металл и пластик", "Metal and plastic"), width: L("48 / 72 mm gacha", "до 48 / 72 мм", "up to 48 / 72 mm") },
+    usage: LL(["Montaj ishlari", "Reklama va tablichkalar", "Avtomobil detallari"], ["Монтажные работы", "Реклама и таблички", "Автодетали"], ["Mounting", "Signs and displays", "Car trim"]),
+    variants: [variant("standard", L("Oq ko‘pik", "Белая основа", "White foam"), ["foam"])],
   },
 ];
 
 export const getProduct = (id: string) => products.find((p) => p.id === id);
-export const productImage = (p: Product, size: "lg" | "sm" = "lg") =>
-  `/images/products/${p.image}${size === "sm" ? "-sm" : ""}.webp`;
+export const imageUrl = (name: string, size: "lg" | "sm" = "lg") => `/images/catalog/${name}${size === "sm" ? "-sm" : ""}.webp`;
+export const coverImage = (p: Product) => p.variants[0]?.images[0] ?? "";
+export const allImages = (p: Product) => p.variants.flatMap((v) => v.images);
+export const variantCount = products.reduce((n, p) => n + p.variants.length, 0);

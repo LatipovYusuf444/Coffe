@@ -1,13 +1,11 @@
-import type { TapeVariant } from "@/lib/tape";
-
 /**
- * Hero slides. Text lives in locales (hero.slides[i]); this file pairs each
- * slide with the 3D variant and an optional product anchor.
- * These are conceptual presentations, not verified SKUs.
+ * Hero banner slides. Text lives in locales (hero.slides[i]) — keep the same
+ * order and count. Each slide shows a real product photo and opens that product.
  */
-export const heroSlides: { variant: TapeVariant; productId: string }[] = [
-  { variant: "transparent", productId: "transparent-packing" },
-  { variant: "brown", productId: "brown-packing" },
-  { variant: "printed", productId: "custom-printed" },
-  { variant: "white", productId: "industrial-heavy" },
+export const heroSlides: { image: string; productId: string; variantId?: string }[] = [
+  { image: "clear-36x75", productId: "clear-packing", variantId: "36x75" },
+  { image: "logo-36x20", productId: "logo-printed", variantId: "36x20" },
+  { image: "insul-line-a", productId: "insulation-tape" },
+  { image: "office-amber-green-a", productId: "office-tape", variantId: "amber-green" },
+  { image: "jumbo-single", productId: "industrial-rolls", variantId: "wide" },
 ];

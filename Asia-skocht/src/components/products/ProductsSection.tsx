@@ -1,17 +1,17 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, PackageSearch, Search, X } from "lucide-react";
 import clsx from "clsx";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { useInquiry } from "@/components/providers/InquiryProvider";
-import { getProduct, productCategories, products } from "@/data/products";
+import { getProduct, productCategories, products, variantCount } from "@/data/products";
+import { OPEN_PRODUCT_EVENT, type OpenProductDetail } from "@/lib/openProduct";
 import { filterProducts, type CategoryFilter } from "@/lib/products";
 import { format } from "@/locales";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
-import { DemoNote } from "@/components/ui/DemoBadge";
 import { ProductCard } from "./ProductCard";
 import { ProductModal } from "./ProductModal";
 
@@ -21,6 +21,7 @@ export function ProductsSection() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<CategoryFilter>("all");
   const [openId, setOpenId] = useState<string | null>(null);
+  const [openVariant, setOpenVariant] = useState<string | undefined>();
 
   const list = useMemo(
     () => filterProducts(products, { query, category, locale, categoryLabels: t.products.categories }),
@@ -32,7 +33,20 @@ export function ProductsSection() {
     setCategory("all");
   };
 
-  const open = useCallback((id: string) => setOpenId(id), []);
+  const open = useCallback((id: string, variantId?: string) => {
+    setOpenVariant(variantId);
+    setOpenId(id);
+  }, []);
+
+  // Hero, gallery and other sections open products through a window event.
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const d = (e as CustomEvent<OpenProductDetail>).detail;
+      if (d?.id) open(d.id, d.variantId);
+    };
+    window.addEventListener(OPEN_PRODUCT_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_PRODUCT_EVENT, onOpen);
+  }, [open]);
   const close = useCallback(() => setOpenId(null), []);
 
   const filters: CategoryFilter[] = ["all", ...productCategories];
@@ -41,7 +55,7 @@ export function ProductsSection() {
     <section id="products" aria-labelledby="products-title" className="section-y relative">
       <div className="container-x">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading id="products-title" eyebrow={t.products.eyebrow} title={t.products.title} description={t.products.description} />
+          <SectionHeading id="products-title" eyebrow={t.products.eyebrow} title={t.products.title} description={format(t.products.description, { products: products.length, variants: variantCount })} />
           <div className="relative w-full lg:max-w-sm">
             <label htmlFor="product-search" className="sr-only">
               {t.products.searchLabel}
@@ -140,10 +154,9 @@ export function ProductsSection() {
           </motion.div>
         )}
 
-        <DemoNote className="mt-8">{t.products.demoNote}</DemoNote>
       </div>
 
-      <ProductModal product={openId ? (getProduct(openId) ?? null) : null} onClose={close} onSelect={open} />
+      <ProductModal product={openId ? (getProduct(openId) ?? null) : null} variantId={openVariant} onClose={close} onSelect={(id) => open(id)} />
     </section>
   );
 }

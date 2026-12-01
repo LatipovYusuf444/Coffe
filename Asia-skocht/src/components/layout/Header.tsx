@@ -82,7 +82,7 @@ export function Header() {
       )}
     >
       <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-4">
-        <a href="#home" className="shrink-0 rounded-md text-[0.95rem]" aria-label="ASIA SKOCH">
+        <a href="#home" className="shrink-0 rounded-md text-[0.95rem]" aria-label="ASIA SCOTCH">
           <Wordmark />
         </a>
 
