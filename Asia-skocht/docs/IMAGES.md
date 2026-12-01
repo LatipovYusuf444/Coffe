@@ -35,3 +35,24 @@ Galereya va banner yangi rasmni avtomatik oladi.
 ## Illyustrativ tasvirlar
 
 `public/images/scenes/` papkasidagi ishlab chiqarish va “Biz haqimizda” tasvirlari AI yordamida yaratilgan. Saytda ular “Illyustrativ tasvir” deb belgilangan. Zavodning haqiqiy fotosuratlari bo‘lsa, ularni shu nomlar bilan almashtiring.
+
+## Logo
+
+Asia Scotch logosi asl rasm asosida aniq vektor shaklda qayta chizilgan. Ranglar asl logodagidek: qizil `#DB1616`, yozuv `#DA0000`. Shrift Arial Bold Italic’ga mos keladi.
+
+| Fayl | Nima uchun |
+|---|---|
+| `public/brand/asia-scotch-logo.svg` | To‘liq logo (belgi + yozuv), istalgan o‘lchamda tiniq |
+| `public/brand/asia-scotch-mark.svg` | Faqat rulon belgisi |
+| `public/models/asia-scotch-logo.glb` | **3D model** (glTF binary). Blender, Windows 3D Viewer, sayt va AR uchun |
+| `src/app/[locale]/icon.svg` | Brauzer ikonkasi (favicon) |
+| `src/components/brand/Logo.tsx` | Saytdagi logo komponenti: `horizontal`, `stacked`, `mark` |
+| `src/components/brand/Logo3D.tsx` | Saytdagi aylanadigan 3D logo |
+
+3D model tarkibi: qalinligi 14 birlik qizil rulon, uning ichida chuqurroq joylashgan oq halqa va qora o‘zak (haqiqiy lenta rulonidek), hajmli yozuv. Hamma qirralari silliq (bevel).
+
+Logoni qayta yaratish uchun `scripts/build-logo.mjs` skripti bor. Uni ishlatish uchun `opentype.js`, `three` va `jsdom` paketlari kerak:
+
+```bash
+node scripts/build-logo.mjs out
+```

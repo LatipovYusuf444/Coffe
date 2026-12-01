@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "ASIA SCOTCH",
+  title: "Asia Scotch",
   alternates: { canonical: "/uz/" },
   robots: { index: false, follow: true },
 };

@@ -4,6 +4,7 @@ import { useI18n } from "@/components/providers/I18nProvider";
 import { Reveal, RevealItem } from "@/components/ui/Reveal";
 import { ParallaxImage } from "@/components/ui/ParallaxImage";
 import { site } from "@/lib/site";
+import { Logo3D } from "@/components/brand/Logo3D";
 
 /**
  * Editorial brand story. No statistics are shown until verified numbers are
@@ -14,8 +15,9 @@ export function BrandStory() {
   return (
     <section id="about" aria-labelledby="about-title" className="section-y relative overflow-hidden">
       <div className="container-x">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-10">
-          <Reveal className="lg:col-span-6">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-10">
+          <div className="lg:col-span-6">
+          <Reveal>
             <p className="eyebrow flex items-center gap-3">
               <span aria-hidden className="h-px w-8 bg-accent" />
               {t.story.eyebrow}
@@ -24,9 +26,20 @@ export function BrandStory() {
               {t.story.title}
             </h2>
           </Reveal>
-          <Reveal className="lg:col-span-6" delay={0.1}>
+          <Reveal className="mt-8" delay={0.1}>
             <p className="font-serif text-2xl leading-snug text-text/90 italic sm:text-[1.75rem]">{t.story.lead}</p>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted">{t.story.body}</p>
+          </Reveal>
+          </div>
+          {/* Interactive 3D brand logo */}
+          <Reveal className="lg:col-span-6" delay={0.15}>
+            <div className="relative overflow-hidden rounded-[32px] border border-line bg-[radial-gradient(70%_70%_at_50%_40%,#ffffff,#ece9e3)]">
+              <div aria-hidden className="hairline-grid absolute inset-0 opacity-50 [mask-image:radial-gradient(60%_60%_at_50%_50%,black,transparent_80%)]" />
+              <Logo3D className="relative aspect-[4/3] w-full" />
+              <p className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full border border-black/10 bg-white/80 px-3 py-1 text-[0.65rem] font-semibold tracking-[0.2em] text-[#17191c] uppercase backdrop-blur">
+                {t.story.logoNote}
+              </p>
+            </div>
           </Reveal>
         </div>
 

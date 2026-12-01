@@ -7,7 +7,7 @@ const uz = {
     title: "Asia Scotch — qadoqlash lentalari, izolenta va ofis lentalari",
     description:
       "O‘zbekistonda ishlab chiqarilgan Asia Scotch lentalari: shaffof qadoqlash lentasi 36–60 mm × 300 m gacha, logotipli lenta, izolenta, ofis, alyumin va signal lentalari. Ulgurji narx uchun so‘rov qoldiring.",
-    ogAlt: "ASIA SCOTCH — qadoqlash lentalari",
+    ogAlt: "Asia Scotch — qadoqlash lentalari",
   },
   common: {
     requestQuote: "Narx so‘rash",
@@ -204,7 +204,7 @@ const uz = {
     ],
   },
   advantages: {
-    eyebrow: "Nega ASIA SCOTCH",
+    eyebrow: "Nega Asia Scotch",
     title: "Qadoqlashda mayda narsa bo‘lmaydi",
     description: "Yaxshi lenta sezilmaydi — u shunchaki ishlaydi. Biz uni aynan shunday tanlashga yordam beramiz.",
     items: [
@@ -231,12 +231,13 @@ const uz = {
     ],
   },
   story: {
+    logoNote: "Asia Scotch · 3D logotip",
     eyebrow: "Biz haqimizda",
     title: "Har bir jo‘natma — ishonch belgisi",
     lead:
       "Mijozingiz qutini qo‘liga olgan birinchi soniyada sizning brendingiz haqida fikr shakllanadi. Ozoda yopilgan quti — g‘amxo‘rlik belgisi.",
     body:
-      "ASIA SCOTCH qadoqlash lentalari bilan shug‘ullanadi. Maqsadimiz oddiy: biznesingizga mos lentani tez topish, aniq narx berish va o‘z vaqtida yetkazish.",
+      "Asia Scotch qadoqlash lentalari bilan shug‘ullanadi. Maqsadimiz oddiy: biznesingizga mos lentani tez topish, aniq narx berish va o‘z vaqtida yetkazish.",
     imageAlt: "Karton quti shaffof lenta bilan yopilmoqda",
     principles: [
       { title: "Aniqlik", text: "Mahsulot haqida faqat tekshirilgan ma’lumot beramiz va va’dalarni bo‘rttirmaymiz." },
@@ -371,7 +372,7 @@ const uz = {
   },
   company: {
     title: "Kompaniya haqida qisqacha",
-    text: "ASIA SCOTCH — qadoqlash lentalari va qadoqlash aksessuarlariga ixtisoslashgan kompaniya. Asosiy ma’lumotlar quyida.",
+    text: "Asia Scotch — qadoqlash lentalari va qadoqlash aksessuarlariga ixtisoslashgan kompaniya. Asosiy ma’lumotlar quyida.",
     facts: [
       { label: "Minimal buyurtma", value: "5 quti" },
       { label: "Yetkazib berish", value: "Yetkazib berish xizmati mavjud" },

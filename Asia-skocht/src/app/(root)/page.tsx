@@ -16,7 +16,7 @@ export default function RootPage() {
       </noscript>
       <p style={{ padding: 24 }}>
         <a href={`/${defaultLocale}/`} style={{ color: "#c9a76b" }}>
-          ASIA SCOTCH
+          Asia Scotch
         </a>
       </p>
     </>

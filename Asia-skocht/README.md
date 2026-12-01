@@ -1,4 +1,4 @@
-# ASIA SCOTCH — premium 3D landing sahifa
+# Asia Scotch — premium landing sahifa
 
 Asia Scotch qadoqlash lentalari brendining Next.js, React va TypeScript asosidagi bir sahifali sayti. Saytda haqiqiy fotosuratli katalog, banner-karusel, galereya va interaktiv 3D ko‘rinish bor, u 3 tilda ishlaydi (UZ / RU / EN).
 

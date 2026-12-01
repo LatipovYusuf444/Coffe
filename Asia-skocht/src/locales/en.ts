@@ -5,7 +5,7 @@ const en: Dictionary = {
     title: "Asia Scotch — Packing Tape, Insulation Tape and Office Tape",
     description:
       "Asia Scotch tapes made in Uzbekistan: clear packing tape 36–60 mm × up to 300 m, branded tape, insulation, office, foil and hazard tapes. Request a wholesale quote.",
-    ogAlt: "ASIA SCOTCH — packaging tape",
+    ogAlt: "Asia Scotch — packaging tape",
   },
   common: {
     requestQuote: "Request a Quote",
@@ -229,12 +229,13 @@ const en: Dictionary = {
     ],
   },
   story: {
+    logoNote: "Asia Scotch · 3D logo",
     eyebrow: "About us",
     title: "Every shipment is a mark of trust",
     lead:
       "Your customer forms an opinion of your brand the moment they pick up the box. A neatly sealed parcel is a sign of care.",
     body:
-      "ASIA SCOTCH works with packaging tape. Our goal is simple: find the right tape for your business fast, quote a clear price and deliver on time.",
+      "Asia Scotch works with packaging tape. Our goal is simple: find the right tape for your business fast, quote a clear price and deliver on time.",
     imageAlt: "A cardboard box being sealed with clear tape",
     principles: [
       { title: "Accuracy", text: "We share only verified product information and never overstate promises." },
@@ -369,7 +370,7 @@ const en: Dictionary = {
   },
   company: {
     title: "The company at a glance",
-    text: "ASIA SCOTCH specialises in packaging tape and packaging accessories. Key facts are below.",
+    text: "Asia Scotch specialises in packaging tape and packaging accessories. Key facts are below.",
     facts: [
       { label: "Minimum order", value: "5 boxes" },
       { label: "Delivery", value: "Delivery service available" },

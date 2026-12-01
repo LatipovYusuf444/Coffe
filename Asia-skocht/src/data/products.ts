@@ -1,5 +1,5 @@
 /**
- * ASIA SCOTCH CATALOG — real products photographed by the company.
+ * Asia Scotch CATALOG — real products photographed by the company.
  *
  * Sizes come from the roll labels (e.g. "3,6x75" = 36 mm wide × 75 m long).
  * Values that are not printed on the product (thickness, adhesive, prices)

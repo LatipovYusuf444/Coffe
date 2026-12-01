@@ -5,7 +5,7 @@ import { useI18n } from "@/components/providers/I18nProvider";
 import { sectionIds } from "@/data/navigation";
 import { productCategories } from "@/data/products";
 import { hasAnyContact, site } from "@/lib/site";
-import { Wordmark } from "./Wordmark";
+import { Logo } from "@/components/brand/Logo";
 
 export function Footer() {
   const { t, locale } = useI18n();
@@ -23,7 +23,7 @@ export function Footer() {
       <div className="container-x pt-16 lg:pt-24">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <Wordmark className="text-lg" />
+            <Logo variant="stacked" className="h-20 w-auto" />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">{t.footer.description}</p>
           </div>
           <nav aria-label={t.footer.navTitle}>
@@ -93,7 +93,7 @@ export function Footer() {
         </div>
 
         <p aria-hidden className="pointer-events-none mt-20 text-center text-[17vw] leading-[0.8] font-extrabold tracking-[-0.06em] text-text/[0.04] select-none lg:text-[13.5vw]">
-          ASIA SCOTCH
+          Asia Scotch
         </p>
 
         <div className="flex flex-col gap-4 border-t border-line py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">

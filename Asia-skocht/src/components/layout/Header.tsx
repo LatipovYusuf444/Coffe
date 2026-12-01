@@ -10,7 +10,7 @@ import { sectionIds, type SectionId } from "@/data/navigation";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { Button } from "@/components/ui/Button";
 import { EASE } from "@/components/ui/Reveal";
-import { Wordmark } from "./Wordmark";
+import { Logo } from "@/components/brand/Logo";
 import { ThemeToggle } from "./ThemeToggle";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { CallCard, HeaderPhone } from "@/components/ui/CallButton";
@@ -83,8 +83,8 @@ export function Header() {
       )}
     >
       <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-4">
-        <a href="#home" className="shrink-0 rounded-md text-[0.95rem]" aria-label="ASIA SCOTCH">
-          <Wordmark />
+        <a href="#home" className="shrink-0 rounded-md text-[0.95rem]" aria-label="Asia Scotch">
+          <Logo className="h-8 w-auto sm:h-9" />
         </a>
 
         <nav aria-label={t.nav.primary} className="hidden min-[1440px]:block">
