@@ -14,11 +14,11 @@ import { ViewerSection } from "@/components/sections/ViewerSection";
 import { BrandStory } from "@/components/sections/BrandStory";
 import { Manufacturing } from "@/components/manufacturing/Manufacturing";
 import { Advantages } from "@/components/sections/Advantages";
+import { Pricing } from "@/components/sections/Pricing";
 import { Partners } from "@/components/sections/Partners";
 import { InquirySection } from "@/components/sections/InquirySection";
 import { Faq } from "@/components/faq/Faq";
 import { Contact } from "@/components/sections/Contact";
-import { LocaleMemory } from "@/components/providers/LocaleMemory";
 import { Marquee } from "@/components/sections/Marquee";
 
 export function LandingPage({ locale, dict }: { locale: Locale; dict: Dictionary }) {
@@ -26,7 +26,6 @@ export function LandingPage({ locale, dict }: { locale: Locale; dict: Dictionary
     <I18nProvider locale={locale} dict={dict}>
       <MotionConfig reducedMotion="user">
         <InquiryProvider>
-          <LocaleMemory />
           <a
             href="#main"
             className="fixed top-3 left-3 z-[100] -translate-y-24 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-accent-contrast transition-transform focus:translate-y-0"
@@ -42,6 +41,7 @@ export function LandingPage({ locale, dict }: { locale: Locale; dict: Dictionary
             <BrandStory />
             <Manufacturing />
             <Advantages />
+            <Pricing />
             <Partners />
             <InquirySection />
             <Faq />

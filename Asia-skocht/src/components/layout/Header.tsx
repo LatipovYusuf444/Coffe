@@ -14,15 +14,8 @@ import { Wordmark } from "./Wordmark";
 import { ThemeToggle } from "./ThemeToggle";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
-const labelKey: Record<SectionId, "home" | "products" | "about" | "quality" | "advantages" | "faq" | "contact"> = {
-  home: "home",
-  products: "products",
-  about: "about",
-  quality: "quality",
-  advantages: "advantages",
-  faq: "faq",
-  contact: "contact",
-};
+// Section ids double as nav label keys.
+const labelKey = (id: SectionId) => id;
 
 export function Header() {
   const { t } = useI18n();
@@ -68,7 +61,7 @@ export function Header() {
         first.focus();
       }
     };
-    const onResize = () => window.innerWidth >= 1280 && setOpen(false);
+    const onResize = () => window.innerWidth >= 1440 && setOpen(false);
     document.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
     return () => {
@@ -93,7 +86,7 @@ export function Header() {
           <Wordmark />
         </a>
 
-        <nav aria-label={t.nav.primary} className="hidden xl:block">
+        <nav aria-label={t.nav.primary} className="hidden min-[1440px]:block">
           <ul className="flex items-center gap-1">
             {sectionIds.map((id) => (
               <li key={id}>
@@ -101,7 +94,7 @@ export function Header() {
                   href={`#${id}`}
                   aria-current={active === id ? "location" : undefined}
                   className={clsx(
-                    "relative block rounded-full px-3.5 py-2 text-[0.84rem] font-medium transition-colors duration-300",
+                    "relative block rounded-full px-3 py-2 text-[0.84rem] font-medium whitespace-nowrap transition-colors duration-300",
                     active === id ? "text-text" : "text-muted hover:text-text",
                   )}
                 >
@@ -112,7 +105,7 @@ export function Header() {
                       transition={{ duration: 0.5, ease: EASE }}
                     />
                   )}
-                  {t.nav[labelKey[id]]}
+                  {t.nav[labelKey(id)]}
                 </a>
               </li>
             ))}
@@ -131,7 +124,7 @@ export function Header() {
           <button
             ref={toggleRef}
             type="button"
-            className="inline-grid size-11 place-items-center rounded-full border border-line xl:hidden"
+            className="inline-grid size-11 place-items-center rounded-full border border-line min-[1440px]:hidden"
             aria-expanded={open}
             aria-controls="mobile-drawer"
             aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
@@ -147,7 +140,7 @@ export function Header() {
           <>
             <motion.div
               key="overlay"
-              className="fixed inset-0 top-[calc(var(--header-h)+env(safe-area-inset-top))] z-40 bg-black/40 backdrop-blur-sm xl:hidden"
+              className="fixed inset-0 top-[calc(var(--header-h)+env(safe-area-inset-top))] z-40 bg-black/40 backdrop-blur-sm min-[1440px]:hidden"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -161,7 +154,7 @@ export function Header() {
               role="dialog"
               aria-modal="true"
               aria-label={t.nav.primary}
-              className="fixed inset-x-0 top-[calc(var(--header-h)+env(safe-area-inset-top))] bottom-0 z-50 flex flex-col overflow-y-auto border-t border-line bg-bg px-4 pb-[max(24px,env(safe-area-inset-bottom))] sm:left-auto sm:w-[420px] sm:border-l sm:px-8 xl:hidden"
+              className="fixed inset-x-0 top-[calc(var(--header-h)+env(safe-area-inset-top))] bottom-0 z-50 flex flex-col overflow-y-auto border-t border-line bg-bg px-4 pb-[max(24px,env(safe-area-inset-bottom))] sm:left-auto sm:w-[420px] sm:border-l sm:px-8 min-[1440px]:hidden"
               initial={{ opacity: 0, x: 24 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 24 }}
@@ -185,7 +178,7 @@ export function Header() {
                           active === id ? "text-accent-strong" : "text-text",
                         )}
                       >
-                        {t.nav[labelKey[id]]}
+                        {t.nav[labelKey(id)]}
                         <span aria-hidden className="text-xs font-medium text-muted tabular-nums">
                           0{i + 1}
                         </span>

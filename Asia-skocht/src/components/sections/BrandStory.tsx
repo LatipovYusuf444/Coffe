@@ -3,13 +3,14 @@
 import { useI18n } from "@/components/providers/I18nProvider";
 import { Reveal, RevealItem } from "@/components/ui/Reveal";
 import { ParallaxImage } from "@/components/ui/ParallaxImage";
+import { site } from "@/lib/site";
 
 /**
  * Editorial brand story. No statistics are shown until verified numbers are
  * supplied — principles are presented as text instead.
  */
 export function BrandStory() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   return (
     <section id="about" aria-labelledby="about-title" className="section-y relative overflow-hidden">
       <div className="container-x">
@@ -47,6 +48,32 @@ export function BrandStory() {
             </RevealItem>
           ))}
         </Reveal>
+
+        {/* Company facts: always-true descriptions + official details once filled in site.ts */}
+        <div className="mt-14 grid gap-10 lg:mt-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <Reveal>
+            <h3 className="text-2xl font-semibold sm:text-3xl">{t.company.title}</h3>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">{t.company.text}</p>
+          </Reveal>
+          <Reveal>
+            <dl className="divide-y divide-line border-y border-line">
+              {[
+                ...t.company.facts.map((f) => [f.label, f.value] as const),
+                ...(site.company.legalName ? [[t.company.legalName, site.company.legalName] as const] : []),
+                ...(site.company.founded ? [[t.company.founded, site.company.founded] as const] : []),
+                ...(site.company.tin ? [[t.company.tin, site.company.tin] as const] : []),
+                ...(site.company.workingHours
+                  ? [[t.company.workingHours, site.company.workingHours[locale] ?? site.company.workingHours.uz ?? ""] as const]
+                  : []),
+              ].map(([label, value]) => (
+                <div key={label} className="grid gap-1 py-4 sm:grid-cols-[14rem_1fr] sm:gap-6">
+                  <dt className="text-sm text-muted">{label}</dt>
+                  <dd className="text-sm font-medium sm:text-base">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

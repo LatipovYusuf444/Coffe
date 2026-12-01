@@ -55,6 +55,9 @@ Saytdagi kontentning hech biri o‘ylab topilmagan. Bo‘sh joylarda ochiq yozil
 - **Sayt manzili** → `NEXT_PUBLIC_SITE_URL=https://...` (canonical, sitemap va OG uchun).
 - **So‘rov formasi** → `NEXT_PUBLIC_INQUIRY_ENDPOINT=https://...` (JSON `POST`; formati `src/lib/inquiry.ts` da). Bu sozlanmaguncha forma “yuborildi” deb aldamaydi. Buning o‘rniga matnni nusxalashni taklif qiladi.
 - **Mahsulotlar** → `src/data/products.ts`: 13 ta mahsulot va 6 ta toifa. Texnik ko‘rsatkichlar sifatida bozordagi odatiy qiymatlar yozilgan, saytda ham shunday deb belgilangan. Rasmlar `public/images/products/` da, batafsil: `docs/IMAGES.md`.
+- **Tariflar (narxlar)** → `src/data/pricing.ts` dagi `price` maydoniga yoziladi. Hozircha bo‘sh, saytda "So‘rov bo‘yicha" deb chiqadi. Tarif nomlari va imkoniyatlari `src/locales/*.ts` → `pricing.tiers` da.
+- **Kompaniya rekvizitlari** → `src/lib/site.ts` dagi `company`: yuridik nom, tashkil etilgan yil, STIR, ish vaqti. To‘ldirilgan maydonlar "Biz haqimizda" bo‘limida avtomatik chiqadi.
+- **Til** → sayt doim o‘zbek tilida ochiladi. Rus yoki ingliz tili faqat foydalanuvchi o‘zi tanlasa eslab qolinadi.
 - **Hamkorlar** → `src/data/partners.ts` (faqat ruxsat olingan logotiplar).
 - **Logotip** → `src/components/layout/Wordmark.tsx` hozircha shunchaki matnli belgi. Uni rasmiy logotip bilan almashtiring.
 - **Matnlar** → `src/locales/*.ts`. FAQ va ishlab chiqarish matnlari hozircha qoralama.

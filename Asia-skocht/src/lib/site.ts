@@ -19,6 +19,16 @@ export interface SiteConfig {
     whatsapp: string | null; // digits only, international format
     instagram: string | null; // full URL
   };
+  /**
+   * Company details (rekvizitlar). Shown in “Biz haqimizda” only when filled.
+   * Fill with official data, e.g. legalName: "“ASIA SKOCH” MChJ", founded: "2018".
+   */
+  company: {
+    legalName: string | null;
+    founded: string | null;
+    tin: string | null; // STIR / INN
+    workingHours: Partial<Record<"uz" | "ru" | "en", string>> | null; // e.g. { uz: "Du–Sha, 9:00–18:00" }
+  };
   /** Optional HTTPS endpoint that accepts inquiry JSON (see src/lib/inquiry.ts). */
   inquiryEndpoint: string | null;
 }
@@ -34,6 +44,12 @@ export const site: SiteConfig = {
     telegram: null,
     whatsapp: null,
     instagram: null,
+  },
+  company: {
+    legalName: null,
+    founded: null,
+    tin: null,
+    workingHours: null,
   },
   inquiryEndpoint: process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT || null,
 };

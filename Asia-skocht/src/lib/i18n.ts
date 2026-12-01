@@ -1,7 +1,8 @@
 export const locales = ["uz", "ru", "en"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "uz";
-export const LOCALE_STORAGE_KEY = "asia-skoch-locale";
+// Set only when the visitor picks a language in the switcher (renamed so old auto-saved values are ignored).
+export const LOCALE_STORAGE_KEY = "asia-skoch-lang";
 
 export const localeLabels: Record<Locale, { short: string; name: string; htmlLang: string; og: string }> = {
   uz: { short: "UZ", name: "O‘zbekcha", htmlLang: "uz", og: "uz_UZ" },
