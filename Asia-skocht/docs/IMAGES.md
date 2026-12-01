@@ -47,8 +47,9 @@ Asia Scotch logosi asl rasm asosida aniq vektor shaklda qayta chizilgan. Ranglar
 | `public/models/asia-scotch-logo.glb` | **3D model** (glTF binary). Blender, Windows 3D Viewer, sayt va AR uchun |
 | `src/app/[locale]/icon.svg` | Brauzer ikonkasi (favicon) |
 | `src/components/brand/Logo.tsx` | Saytdagi logo komponenti: `horizontal`, `stacked`, `mark` |
-| `src/components/brand/Logo3D.tsx` | Saytdagi aylanadigan 3D logo |
-| `src/components/brand/LogoDepth.tsx` | Navbardagi hajmli logo: qizil qatlamlardan yasalgan, kursorga qarab qiyshayadi |
+| `src/components/brand/Logo3D.tsx` | “Biz haqimizda” bo‘limidagi katta 3D logo: to‘xtovsiz aylanadi, sichqoncha ustida tezlashadi |
+| `src/components/brand/LogoDepth.tsx` | Navbardagi logo: yozuvi qatlamli, rulon belgisi jonli 3D modelga almashadi |
+| `src/components/brand/LogoRoll3D.tsx` | Navbardagi jonli 3D rulon: “Asia Scotch” bosilgan qizil lenta, oq karton o‘zak, tortilgan lenta; o‘z o‘qida aylanadi. WebGL bo‘lmasa oddiy logo ko‘rinadi |
 
 3D model tarkibi: qalinligi 14 birlik qizil rulon, uning ichida chuqurroq joylashgan oq halqa va qora o‘zak (haqiqiy lenta rulonidek), hajmli yozuv. Hamma qirralari silliq (bevel).
 

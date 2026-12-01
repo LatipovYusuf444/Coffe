@@ -13,6 +13,7 @@ export function Logo({
   title = "Asia Scotch",
   silhouette,
   decorative,
+  hideMark,
 }: {
   variant?: "horizontal" | "stacked" | "mark";
   className?: string;
@@ -21,6 +22,8 @@ export function Logo({
   silhouette?: string;
   /** Hide from assistive tech (duplicate layers). */
   decorative?: boolean;
+  /** Fade out the roll mark (the header swaps in a live 3D roll). */
+  hideMark?: boolean;
 }) {
   const fill = (c: string) => silhouette ?? c;
   const mark = (
@@ -53,9 +56,20 @@ export function Logo({
   // Horizontal lockup: mark (bbox 55–200 × 63.1–142) on the left, wordmark
   // (bbox 4–252 × 163.5–195.4) scaled ×1.435 and baseline-aligned with the tape band.
   return (
-    <svg viewBox="0 0 521 79" className={clsx("overflow-visible", className)} {...a11y}>
-      <g transform="translate(-55 -63.1)">{mark}</g>
-      <g transform="translate(165 30.2) scale(1.435) translate(-4 -163.49)">{text}</g>
+    <svg
+      viewBox="0 0 521 79"
+      className={clsx("overflow-visible", className)}
+      {...a11y}
+    >
+      <g
+        transform="translate(-55 -63.1)"
+        style={{ opacity: hideMark ? 0 : 1, transition: "opacity 0.6s ease" }}
+      >
+        {mark}
+      </g>
+      <g transform="translate(165 30.2) scale(1.435) translate(-4 -163.49)">
+        {text}
+      </g>
     </svg>
   );
 }

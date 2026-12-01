@@ -248,6 +248,22 @@
   }
 }
 
+/* Live 3D roll over the logo mark (LogoRoll3D). Positioned over the mark
+   area of the horizontal logo (viewBox x 0–145 of 521), with room to tilt. */
+.logo-roll3d {
+  position: absolute;
+  left: -9%;
+  top: -42%;
+  width: 41%;
+  height: 184%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.logo-roll3d.is-ready {
+  opacity: 1;
+}
+
 /* ---------- Announcement bar ---------- */
 html[data-announce="off"] {
   --announce-h: 0px;

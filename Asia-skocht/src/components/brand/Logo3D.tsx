@@ -2,7 +2,13 @@
 
 import { Suspense, useEffect, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { ContactShadows, Environment, Float, Lightformer, useGLTF } from "@react-three/drei";
+import {
+  ContactShadows,
+  Environment,
+  Float,
+  Lightformer,
+  useGLTF,
+} from "@react-three/drei";
 import * as THREE from "three";
 import { usePrefersReducedMotion } from "@/hooks/useMediaQuery";
 import { useInView } from "@/hooks/useInView";
@@ -31,8 +37,18 @@ function Model({ reduced }: { reduced: boolean }) {
     if (!g || reduced) return;
     const t = state.clock.elapsedTime;
     const dt = Math.min(delta, 1 / 30);
-    g.rotation.y = THREE.MathUtils.damp(g.rotation.y, Math.sin(t * 0.5) * 0.35 + state.pointer.x * 0.35, 4, dt);
-    g.rotation.x = THREE.MathUtils.damp(g.rotation.x, -0.12 - state.pointer.y * 0.18, 4, dt);
+    g.rotation.y = THREE.MathUtils.damp(
+      g.rotation.y,
+      Math.sin(t * 0.5) * 0.35 + state.pointer.x * 0.35,
+      4,
+      dt,
+    );
+    g.rotation.x = THREE.MathUtils.damp(
+      g.rotation.x,
+      -0.12 - state.pointer.y * 0.18,
+      4,
+      dt,
+    );
   });
 
   return (
@@ -49,9 +65,27 @@ function LightRig() {
       <directionalLight position={[2, 3, 4]} intensity={1.8} castShadow />
       <directionalLight position={[-3, 1, 2]} intensity={0.6} color="#ffe3c4" />
       <Environment resolution={256} frames={1}>
-        <Lightformer form="rect" intensity={2.5} position={[0, 3, 4]} scale={[8, 2, 1]} />
-        <Lightformer form="rect" intensity={3} color="#ffd6d2" position={[-4, 0, 2]} rotation-y={Math.PI / 2} scale={[6, 0.5, 1]} />
-        <Lightformer form="rect" intensity={1.5} position={[4, -1, 1]} rotation-y={-Math.PI / 2} scale={[6, 1, 1]} />
+        <Lightformer
+          form="rect"
+          intensity={2.5}
+          position={[0, 3, 4]}
+          scale={[8, 2, 1]}
+        />
+        <Lightformer
+          form="rect"
+          intensity={3}
+          color="#ffd6d2"
+          position={[-4, 0, 2]}
+          rotation-y={Math.PI / 2}
+          scale={[6, 0.5, 1]}
+        />
+        <Lightformer
+          form="rect"
+          intensity={1.5}
+          position={[4, -1, 1]}
+          rotation-y={-Math.PI / 2}
+          scale={[6, 1, 1]}
+        />
       </Environment>
     </>
   );
@@ -73,7 +107,11 @@ export function Logo3D({ className }: { className?: string }) {
   return (
     <div ref={ref} className={className}>
       {canRender ? (
-        <CanvasErrorBoundary fallback={<div className="grid h-full place-items-center">{fallback}</div>}>
+        <CanvasErrorBoundary
+          fallback={
+            <div className="grid h-full place-items-center">{fallback}</div>
+          }
+        >
           <Canvas
             aria-label="Asia Scotch 3D logo"
             role="img"
@@ -92,11 +130,22 @@ export function Logo3D({ className }: { className?: string }) {
           >
             <LightRig />
             <Suspense fallback={null}>
-              <Float speed={reduced ? 0 : 1.4} rotationIntensity={0} floatIntensity={reduced ? 0 : 0.6}>
+              <Float
+                speed={reduced ? 0 : 1.4}
+                rotationIntensity={0}
+                floatIntensity={reduced ? 0 : 0.6}
+              >
                 <Model reduced={reduced} />
               </Float>
             </Suspense>
-            <ContactShadows position={[0, -0.75, 0]} opacity={0.35} scale={4} blur={2.4} far={1.5} resolution={256} />
+            <ContactShadows
+              position={[0, -0.75, 0]}
+              opacity={0.35}
+              scale={4}
+              blur={2.4}
+              far={1.5}
+              resolution={256}
+            />
           </Canvas>
         </CanvasErrorBoundary>
       ) : (
