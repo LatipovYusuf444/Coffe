@@ -127,12 +127,12 @@ function printTexture(w = 1024, h = 256) {
   const tile = w / 4;
   for (let i = 0; i < 4; i++) {
     const x0 = i * tile;
-    ctx.fillStyle = "#b38b51";
+    ctx.fillStyle = "#db1616";
     ctx.fillRect(x0 + tile * 0.12, h * 0.2, tile * 0.5, h * 0.08);
     ctx.fillRect(x0 + tile * 0.12, h * 0.36, tile * 0.34, h * 0.08);
     ctx.fillStyle = "#1e2024";
     ctx.fillRect(x0 + tile * 0.12, h * 0.56, tile * 0.62, h * 0.18);
-    ctx.fillStyle = "#b38b51";
+    ctx.fillStyle = "#db1616";
     for (let k = 0; k < 6; k++) ctx.fillRect(x0 + tile * 0.12 + k * tile * 0.11, h * 0.82, tile * 0.06, h * 0.04);
   }
   const tex = finish(c);

@@ -61,6 +61,6 @@ export const tapeLooks: Record<TapeVariant, TapeLook> = {
     roughness: 0.4,
     clearcoat: 0.55,
     printed: true,
-    swatch: "repeating-linear-gradient(135deg,#ece8e0 0 6px,#b38b51 6px 9px)",
+    swatch: "repeating-linear-gradient(135deg,#ece8e0 0 6px,#db1616 6px 9px)",
   },
 };

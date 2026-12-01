@@ -15,8 +15,8 @@ export function Studio({ shadows = true, shadowY = -1.25 }: { shadows?: boolean;
       <Environment resolution={256} frames={1}>
         {/* Large soft key */}
         <Lightformer form="rect" intensity={3} color="#fff3e0" position={[0, 4, 4]} scale={[10, 3, 1]} />
-        {/* Warm strip — gives the gold edge highlight */}
-        <Lightformer form="rect" intensity={4} color="#e9c88f" position={[-5, 1, 1]} rotation-y={Math.PI / 2} scale={[8, 0.6, 1]} />
+        {/* Warm strip — soft rosy edge highlight to echo the brand red */}
+        <Lightformer form="rect" intensity={4} color="#ffd2cf" position={[-5, 1, 1]} rotation-y={Math.PI / 2} scale={[8, 0.6, 1]} />
         {/* Cool rim */}
         <Lightformer form="rect" intensity={2} color="#dfe7ff" position={[5, 0, -2]} rotation-y={-Math.PI / 2} scale={[8, 1.2, 1]} />
         <Lightformer form="ring" intensity={1.2} color="#ffffff" position={[0, -3, 3]} scale={3} />

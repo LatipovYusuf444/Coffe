@@ -58,7 +58,7 @@ export function ProductCard({
       <span
         aria-hidden
         className="pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-        style={{ background: "radial-gradient(420px circle at var(--mx,50%) var(--my,30%), rgb(201 167 107 / 0.12), transparent 60%)" }}
+        style={{ background: "radial-gradient(420px circle at var(--mx,50%) var(--my,30%), rgb(219 22 22 / 0.10), transparent 60%)" }}
       />
 
       <button

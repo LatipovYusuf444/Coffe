@@ -52,7 +52,7 @@ export function TapeIllustration({ variant, view = "angle", className, title }: 
       </radialGradient>
       <pattern id={id("print")} width="60" height="300" patternUnits="userSpaceOnUse">
         <rect width="60" height="300" fill="#ece8e0" />
-        <rect x="14" y="70" width="10" height="110" fill="#b38b51" />
+        <rect x="14" y="70" width="10" height="110" fill="#db1616" />
         <rect x="30" y="70" width="16" height="160" fill="#1e2024" />
       </pattern>
     </defs>

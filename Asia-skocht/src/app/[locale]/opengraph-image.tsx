@@ -21,7 +21,7 @@ export default async function OgImage({ params }: { params: Promise<{ locale: st
           width: "100%",
           height: "100%",
           display: "flex",
-          background: "radial-gradient(60% 70% at 75% 45%, #3a3022 0%, #101114 70%)",
+          background: "radial-gradient(60% 70% at 75% 45%, #3a1214 0%, #0f0f11 70%)",
           color: "#f7f5f1",
           padding: 80,
           alignItems: "center",
@@ -29,7 +29,7 @@ export default async function OgImage({ params }: { params: Promise<{ locale: st
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", maxWidth: 640 }}>
-          <div style={{ fontSize: 28, letterSpacing: 10, color: "#c9a76b" }}>Asia Scotch</div>
+          <div style={{ fontSize: 28, letterSpacing: 10, color: "#ff5a5f" }}>Asia Scotch</div>
           <div style={{ fontSize: 60, fontWeight: 700, lineHeight: 1.08, marginTop: 28 }}>{t.meta.title.split("—")[1]?.trim() ?? t.meta.title}</div>
         </div>
         <div
@@ -37,8 +37,8 @@ export default async function OgImage({ params }: { params: Promise<{ locale: st
             width: 340,
             height: 340,
             borderRadius: 999,
-            border: "70px solid #b38b51",
-            boxShadow: "0 30px 80px rgba(0,0,0,.6), inset 0 0 0 18px #c9a072",
+            border: "70px solid #db1616",
+            boxShadow: "0 30px 80px rgba(0,0,0,.6), inset 0 0 0 18px #e3262c",
             display: "flex",
           }}
         />

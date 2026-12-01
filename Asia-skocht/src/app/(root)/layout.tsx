@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function RootRedirectLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="uz">
-      <body style={{ background: "#101114", color: "#f7f5f1", fontFamily: "system-ui, sans-serif" }}>{children}</body>
+      <body style={{ background: "#0f0f11", color: "#f6f5f3", fontFamily: "system-ui, sans-serif" }}>{children}</body>
     </html>
   );
 }

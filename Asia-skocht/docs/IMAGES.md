@@ -48,6 +48,7 @@ Asia Scotch logosi asl rasm asosida aniq vektor shaklda qayta chizilgan. Ranglar
 | `src/app/[locale]/icon.svg` | Brauzer ikonkasi (favicon) |
 | `src/components/brand/Logo.tsx` | Saytdagi logo komponenti: `horizontal`, `stacked`, `mark` |
 | `src/components/brand/Logo3D.tsx` | Saytdagi aylanadigan 3D logo |
+| `src/components/brand/LogoDepth.tsx` | Navbardagi hajmli logo: qizil qatlamlardan yasalgan, kursorga qarab qiyshayadi |
 
 3D model tarkibi: qalinligi 14 birlik qizil rulon, uning ichida chuqurroq joylashgan oq halqa va qora o‘zak (haqiqiy lenta rulonidek), hajmli yozuv. Hamma qirralari silliq (bevel).
 
@@ -56,3 +57,7 @@ Logoni qayta yaratish uchun `scripts/build-logo.mjs` skripti bor. Uni ishlatish 
 ```bash
 node scripts/build-logo.mjs out
 ```
+
+## Ranglar
+
+Sayt palitrasi logodan olingan: asosiy rang qizil (`--accent: #d41920`, tungi rejimda `#e3262c`), fon esa neytral, oq va ko‘mir rangida. Mahsulot fotosuratlari shu fonda yaxshi ko‘rinadi. Ranglar `src/app/globals.css` faylining boshida token sifatida berilgan.

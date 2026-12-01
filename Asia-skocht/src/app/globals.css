@@ -6,19 +6,20 @@
 /* ---------- Design tokens ---------- */
 :root {
   color-scheme: light;
-  --bg: #f5f3ef;
+  /* Palette derived from the Asia Scotch logo: brand red on calm neutrals. */
+  --bg: #f6f5f3;
   --surface: #ffffff;
-  --surface-2: #ece9e3;
-  --text: #17191c;
-  --muted: #626970;
-  --accent: #b38b51;
-  --accent-strong: #8f6a36; /* AA contrast on light surfaces for small text */
+  --surface-2: #eeedea;
+  --text: #16171a;
+  --muted: #5f646b;
+  --accent: #d41920; /* logo red, a touch deeper for contrast */
+  --accent-strong: #b0141a; /* AA contrast for small red text */
   --accent-contrast: #ffffff;
   --line: rgb(23 25 28 / 0.1);
   --line-strong: rgb(23 25 28 / 0.18);
   --glass: rgb(255 255 255 / 0.72);
   --shadow: 0 1px 2px rgb(23 25 28 / 0.04), 0 12px 32px -12px rgb(23 25 28 / 0.12);
-  --spot: rgb(179 139 81 / 0.18);
+  --spot: rgb(219 22 22 / 0.09);
   --danger: #b4321f;
   --success: #2f7a4b;
   --header-h: 72px;
@@ -26,19 +27,19 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #101114;
-  --surface: #191b1f;
-  --surface-2: #22252a;
-  --text: #f7f5f1;
-  --muted: #a8acb3;
-  --accent: #c9a76b;
-  --accent-strong: #d7b880;
-  --accent-contrast: #101114;
+  --bg: #0f0f11;
+  --surface: #18181b;
+  --surface-2: #222226;
+  --text: #f6f5f3;
+  --muted: #a4a8ae;
+  --accent: #e3262c;
+  --accent-strong: #ff6b6b;
+  --accent-contrast: #ffffff;
   --line: rgb(247 245 241 / 0.08);
   --line-strong: rgb(247 245 241 / 0.16);
-  --glass: rgb(16 17 20 / 0.72);
+  --glass: rgb(15 15 17 / 0.72);
   --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px -16px rgb(0 0 0 / 0.6);
-  --spot: rgb(201 167 107 / 0.16);
+  --spot: rgb(227 38 44 / 0.13);
   --danger: #ff8a75;
   --success: #7fd19b;
 }
@@ -194,5 +195,54 @@
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- 3D header logo (LogoDepth) ---------- */
+.logo-depth {
+  perspective: 360px;
+  --rx: 0deg;
+  --ry: 0deg;
+}
+.logo-depth__body {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(8deg + var(--rx))) rotateY(calc(-11deg + var(--ry)));
+  transition: transform 0.6s var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1));
+  animation: logo-sway 7s ease-in-out infinite;
+}
+.logo-depth[data-active] .logo-depth__body {
+  animation-play-state: paused;
+  transition-duration: 0.25s;
+}
+.logo-depth__layer,
+.logo-depth__face {
+  grid-area: 1 / 1;
+  height: 100%;
+  display: block;
+  backface-visibility: hidden;
+}
+.logo-depth__face {
+  transform: translateZ(0.5px);
+}
+/* Soft contact shadow lives on the back-most layer only (a filter on the 3D
+   parent would flatten the stack and blur the vector edges). */
+.logo-depth__layer--back > svg {
+  filter: drop-shadow(0 4px 5px rgb(120 10 14 / 0.28));
+}
+[data-theme="dark"] .logo-depth__layer--back > svg {
+  filter: drop-shadow(0 4px 7px rgb(0 0 0 / 0.6));
+}
+@keyframes logo-sway {
+  0%, 100% { transform: rotateX(calc(8deg + var(--rx))) rotateY(calc(-11deg + var(--ry))); }
+  50% { transform: rotateX(calc(4deg + var(--rx))) rotateY(calc(-3deg + var(--ry))); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-depth__body {
+    animation: none;
+  }
+  .logo-depth__body {
+    transition: none;
   }
 }

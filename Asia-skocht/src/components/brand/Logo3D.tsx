@@ -50,7 +50,7 @@ function LightRig() {
       <directionalLight position={[-3, 1, 2]} intensity={0.6} color="#ffe3c4" />
       <Environment resolution={256} frames={1}>
         <Lightformer form="rect" intensity={2.5} position={[0, 3, 4]} scale={[8, 2, 1]} />
-        <Lightformer form="rect" intensity={3} color="#ffd9a8" position={[-4, 0, 2]} rotation-y={Math.PI / 2} scale={[6, 0.5, 1]} />
+        <Lightformer form="rect" intensity={3} color="#ffd6d2" position={[-4, 0, 2]} rotation-y={Math.PI / 2} scale={[6, 0.5, 1]} />
         <Lightformer form="rect" intensity={1.5} position={[4, -1, 1]} rotation-y={-Math.PI / 2} scale={[6, 1, 1]} />
       </Environment>
     </>

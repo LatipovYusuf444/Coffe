@@ -15,7 +15,7 @@ export default function RootPage() {
         <meta httpEquiv="refresh" content={`0; url=/${defaultLocale}/`} />
       </noscript>
       <p style={{ padding: 24 }}>
-        <a href={`/${defaultLocale}/`} style={{ color: "#c9a76b" }}>
+        <a href={`/${defaultLocale}/`} style={{ color: "#db1616" }}>
           Asia Scotch
         </a>
       </p>
