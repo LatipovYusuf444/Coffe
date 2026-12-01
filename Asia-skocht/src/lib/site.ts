@@ -15,7 +15,7 @@ export interface SiteConfig {
     address: Partial<Record<"uz" | "ru" | "en", string>> | null;
     /** Google Maps embed URL — only when the address above is real. */
     mapEmbedUrl: string | null;
-    telegram: string | null; // username without @
+    telegram: string | null; // username without @, or a phone number like "+998 93 520 60 50"
     whatsapp: string | null; // digits only, international format
     instagram: string | null; // full URL
   };
@@ -44,9 +44,9 @@ export const site: SiteConfig = {
     email: null,
     address: null,
     mapEmbedUrl: null,
-    telegram: null,
+    telegram: "+998 93 520 60 50",
     whatsapp: null,
-    instagram: null,
+    instagram: "https://www.instagram.com/scotch_asia/",
   },
   company: {
     legalName: null,
@@ -65,4 +65,24 @@ export const hasAnyContact = (c = site.contacts) =>
 /** `tel:` link for the order phone, e.g. "tel:+998935206050". */
 export const phoneHref = site.contacts.phone
   ? `tel:${site.contacts.phone.replace(/[^\d+]/g, "")}`
+  : null;
+
+/** Telegram chat link: t.me/<username> or t.me/+<phone digits>. */
+export const telegramHref = (() => {
+  const v = site.contacts.telegram?.trim();
+  if (!v) return null;
+  if (v.startsWith("+")) return `https://t.me/+${v.replace(/\D/g, "")}`;
+  return `https://t.me/${v.replace(/^@/, "")}`;
+})();
+
+/** How the Telegram contact is shown: the phone number or @username. */
+export const telegramLabel = (() => {
+  const v = site.contacts.telegram?.trim();
+  if (!v) return null;
+  return v.startsWith("+") ? v : `@${v.replace(/^@/, "")}`;
+})();
+
+/** “@scotch_asia” from the Instagram URL. */
+export const instagramHandle = site.contacts.instagram
+  ? `@${site.contacts.instagram.replace(/^https?:\/\/(www\.)?instagram\.com\//, "").replace(/[/?#].*$/, "")}`
   : null;

@@ -468,6 +468,9 @@ const ru: Dictionary = {
     callToOrder: "Заказ по телефону",
     call: "Позвонить",
     mapTitle: "Расположение на карте",
+    telegramCta: "Написать в Telegram",
+    instagramCta: "Мы в Instagram",
+    followUs: "Мы в соцсетях",
   },
   footer: {
     description: "Упаковочные ленты: прозрачные, коричневые, с логотипом, промышленные и специальные решения.",

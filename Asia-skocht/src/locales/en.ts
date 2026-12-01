@@ -468,6 +468,9 @@ const en: Dictionary = {
     callToOrder: "Order by phone",
     call: "Call us",
     mapTitle: "Location on the map",
+    telegramCta: "Message on Telegram",
+    instagramCta: "Follow on Instagram",
+    followUs: "Follow us",
   },
   footer: {
     description: "Packaging tape: clear, brown, custom-printed, industrial and specialty solutions.",

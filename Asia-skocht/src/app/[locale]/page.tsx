@@ -22,6 +22,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
     description: dict.meta.description,
     ...(site.contacts.email ? { email: site.contacts.email } : {}),
     ...(site.contacts.phone ? { telephone: site.contacts.phone } : {}),
+    ...(site.contacts.instagram ? { sameAs: [site.contacts.instagram] } : {}),
   };
 
   return (

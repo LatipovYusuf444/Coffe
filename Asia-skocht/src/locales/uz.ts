@@ -470,6 +470,9 @@ const uz = {
     callToOrder: "Buyurtma uchun qo‘ng‘iroq",
     call: "Qo‘ng‘iroq qilish",
     mapTitle: "Xaritada joylashuv",
+    telegramCta: "Telegramda yozish",
+    instagramCta: "Instagramda kuzatish",
+    followUs: "Bizni kuzating",
   },
   footer: {
     description: "Qadoqlash lentalari: shaffof, jigarrang, logotipli, sanoat va maxsus yechimlar.",

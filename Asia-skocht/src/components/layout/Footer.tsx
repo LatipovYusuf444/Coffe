@@ -4,7 +4,18 @@ import { ArrowUp } from "lucide-react";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { sectionIds } from "@/data/navigation";
 import { productCategories } from "@/data/products";
-import { hasAnyContact, site } from "@/lib/site";
+import {
+  hasAnyContact,
+  instagramHandle,
+  site,
+  telegramHref,
+  telegramLabel,
+} from "@/lib/site";
+import {
+  InstagramIcon,
+  SocialIcons,
+  TelegramIcon,
+} from "@/components/ui/Social";
 import { Logo } from "@/components/brand/Logo";
 
 export function Footer() {
@@ -31,6 +42,8 @@ export function Footer() {
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">
               {t.footer.description}
             </p>
+            <p className="eyebrow mt-8">{t.contact.followUs}</p>
+            <SocialIcons className="mt-4 flex" />
           </div>
           <nav aria-label={t.footer.navTitle}>
             <h2 className="eyebrow">{t.footer.navTitle}</h2>
@@ -83,15 +96,16 @@ export function Footer() {
                 </li>
               )}
               {c.address && <li>{c.address[locale] ?? c.address.uz}</li>}
-              {c.telegram && (
+              {telegramHref && (
                 <li>
                   <a
-                    href={`https://t.me/${c.telegram}`}
+                    href={telegramHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-text"
+                    className="inline-flex items-center gap-2 hover:text-text"
                   >
-                    Telegram
+                    <TelegramIcon className="size-4 text-[#229ED9]" />
+                    Telegram · {telegramLabel}
                   </a>
                 </li>
               )}
@@ -101,9 +115,10 @@ export function Footer() {
                     href={c.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-text"
+                    className="inline-flex items-center gap-2 hover:text-text"
                   >
-                    Instagram
+                    <InstagramIcon className="size-4 text-[#e1306c]" />
+                    Instagram · {instagramHandle}
                   </a>
                 </li>
               )}

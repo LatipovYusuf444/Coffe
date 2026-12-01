@@ -26,6 +26,7 @@ import { EASE } from "@/components/ui/Reveal";
 import { ProductViewer } from "@/components/three/ProductViewer";
 import { ProductVisual } from "./ProductVisual";
 import { CallCard } from "@/components/ui/CallButton";
+import { SocialPills } from "@/components/ui/Social";
 import { syncProductParams } from "@/lib/shareLink";
 import { useCompare } from "@/components/compare/CompareProvider";
 import { ShareButton } from "./ShareButton";
@@ -531,6 +532,7 @@ function ModalBody({
             {t.products.terms}
           </p>
           <CallCard compact className="-mt-4" />
+          <SocialPills className="-mt-5" />
 
           {related.length > 0 && (
             <div>

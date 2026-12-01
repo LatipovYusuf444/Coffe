@@ -1,9 +1,20 @@
 "use client";
 
-import { ArrowRight, AtSign, Globe, Mail, MapPin, MessageCircle, Phone, type LucideIcon } from "lucide-react";
+import { ArrowRight, AtSign, Mail, MapPin, Phone } from "lucide-react";
 import { useI18n } from "@/components/providers/I18nProvider";
 import { useInquiry } from "@/components/providers/InquiryProvider";
-import { hasAnyContact, site } from "@/lib/site";
+import {
+  hasAnyContact,
+  instagramHandle,
+  site,
+  telegramHref,
+  telegramLabel,
+} from "@/lib/site";
+import {
+  InstagramIcon,
+  SocialPills,
+  TelegramIcon,
+} from "@/components/ui/Social";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
@@ -16,19 +27,64 @@ export function Contact() {
   const c = site.contacts;
   const address = c.address?.[locale] ?? c.address?.uz ?? null;
 
-  const items: { icon: LucideIcon; label: string; value: string; href?: string }[] = [];
-  if (c.phone) items.push({ icon: Phone, label: t.contact.phone, value: c.phone, href: `tel:${c.phone.replace(/[^\d+]/g, "")}` });
-  if (c.email) items.push({ icon: Mail, label: t.contact.email, value: c.email, href: `mailto:${c.email}` });
-  if (address) items.push({ icon: MapPin, label: t.contact.address, value: address });
-  if (c.telegram) items.push({ icon: MessageCircle, label: "Telegram", value: `@${c.telegram}`, href: `https://t.me/${c.telegram}` });
-  if (c.whatsapp) items.push({ icon: AtSign, label: "WhatsApp", value: `+${c.whatsapp}`, href: `https://wa.me/${c.whatsapp}` });
-  if (c.instagram) items.push({ icon: Globe, label: "Instagram", value: c.instagram.replace(/^https?:\/\/(www\.)?/, ""), href: c.instagram });
+  const items: {
+    icon: (p: { className?: string }) => React.ReactNode;
+    label: string;
+    value: string;
+    href?: string;
+  }[] = [];
+  if (c.phone)
+    items.push({
+      icon: Phone,
+      label: t.contact.phone,
+      value: c.phone,
+      href: `tel:${c.phone.replace(/[^\d+]/g, "")}`,
+    });
+  if (c.email)
+    items.push({
+      icon: Mail,
+      label: t.contact.email,
+      value: c.email,
+      href: `mailto:${c.email}`,
+    });
+  if (address)
+    items.push({ icon: MapPin, label: t.contact.address, value: address });
+  if (telegramHref && telegramLabel)
+    items.push({
+      icon: TelegramIcon,
+      label: "Telegram",
+      value: telegramLabel,
+      href: telegramHref,
+    });
+  if (c.whatsapp)
+    items.push({
+      icon: AtSign,
+      label: "WhatsApp",
+      value: `+${c.whatsapp}`,
+      href: `https://wa.me/${c.whatsapp}`,
+    });
+  if (c.instagram && instagramHandle)
+    items.push({
+      icon: InstagramIcon,
+      label: "Instagram",
+      value: instagramHandle,
+      href: c.instagram,
+    });
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="section-y relative">
+    <section
+      id="contact"
+      aria-labelledby="contact-title"
+      className="section-y relative"
+    >
       <div className="container-x grid gap-12 lg:grid-cols-2 lg:gap-20">
         <div>
-          <SectionHeading id="contact-title" eyebrow={t.contact.eyebrow} title={t.contact.title} description={t.contact.description} />
+          <SectionHeading
+            id="contact-title"
+            eyebrow={t.contact.eyebrow}
+            title={t.contact.title}
+            description={t.contact.description}
+          />
           <Reveal className="mt-8">
             <Button size="lg" onClick={() => requestQuote()}>
               {t.contact.toForm}
@@ -37,6 +93,7 @@ export function Contact() {
           </Reveal>
           <Reveal className="mt-6 max-w-md">
             <CallCard />
+            <SocialPills className="mt-3" />
           </Reveal>
         </div>
 
@@ -49,9 +106,17 @@ export function Contact() {
                     <Icon aria-hidden className="size-[18px]" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-xs tracking-wide text-muted uppercase">{label}</p>
+                    <p className="text-xs tracking-wide text-muted uppercase">
+                      {label}
+                    </p>
                     {href ? (
-                      <a href={href} className="block truncate text-lg font-semibold hover:text-accent-strong" {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                      <a
+                        href={href}
+                        className="block truncate text-lg font-semibold hover:text-accent-strong"
+                        {...(href.startsWith("http")
+                          ? { target: "_blank", rel: "noopener noreferrer" }
+                          : {})}
+                      >
                         {value}
                       </a>
                     ) : (
@@ -66,8 +131,12 @@ export function Contact() {
               <span className="grid size-12 place-items-center rounded-full border border-line text-accent-strong">
                 <Phone aria-hidden className="size-5" />
               </span>
-              <h3 className="mt-6 text-xl font-semibold">{t.contact.pendingTitle}</h3>
-              <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">{t.contact.pendingText}</p>
+              <h3 className="mt-6 text-xl font-semibold">
+                {t.contact.pendingTitle}
+              </h3>
+              <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">
+                {t.contact.pendingText}
+              </p>
             </div>
           )}
           {address && c.mapEmbedUrl && (

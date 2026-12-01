@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import clsx from "clsx";
@@ -15,6 +16,7 @@ import { AnnouncementBar } from "./AnnouncementBar";
 import { ThemeToggle } from "./ThemeToggle";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { CallCard, HeaderPhone } from "@/components/ui/CallButton";
+import { SocialIcons, SocialPills } from "@/components/ui/Social";
 
 // Section ids double as nav label keys.
 const labelKey = (id: SectionId) => id;
@@ -79,6 +81,13 @@ export function Header() {
   }, [open]);
 
   const solid = scrolled || open;
+  // The drawer is portalled to <body>: inside the header, the header's
+  // backdrop-filter would become its containing block and clip it.
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
 
   return (
     <header
@@ -90,7 +99,8 @@ export function Header() {
       )}
     >
       <AnnouncementBar collapsed={solid} />
-      <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-4">
+      {/* Wider than the page container on desktop so the full menu breathes. */}
+      <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-4 min-[1440px]:max-w-[100rem] min-[1440px]:px-8">
         <a
           href="#home"
           className="shrink-0 rounded-md text-[0.95rem]"
@@ -100,33 +110,39 @@ export function Header() {
         </a>
 
         <nav aria-label={t.nav.primary} className="hidden min-[1440px]:block">
-          <ul className="flex items-center gap-1">
-            {sectionIds.map((id) => (
-              <li key={id}>
-                <a
-                  href={`#${id}`}
-                  aria-current={active === id ? "location" : undefined}
-                  className={clsx(
-                    "relative block rounded-full px-3 py-2 text-[0.84rem] font-medium whitespace-nowrap transition-colors duration-300",
-                    active === id ? "text-text" : "text-muted hover:text-text",
-                  )}
-                >
-                  {active === id && (
-                    <motion.span
-                      layoutId="nav-active"
-                      className="absolute inset-x-3.5 -bottom-0.5 h-px bg-accent"
-                      transition={{ duration: 0.5, ease: EASE }}
-                    />
-                  )}
-                  {t.nav[labelKey(id)]}
-                </a>
-              </li>
-            ))}
+          <ul className="flex items-center gap-0.5 min-[1680px]:gap-1">
+            {/* The logo already links home, so the desktop bar skips “Home”. */}
+            {sectionIds
+              .filter((id) => id !== "home")
+              .map((id) => (
+                <li key={id}>
+                  <a
+                    href={`#${id}`}
+                    aria-current={active === id ? "location" : undefined}
+                    className={clsx(
+                      "relative block rounded-full px-3 py-2 text-[0.84rem] font-medium whitespace-nowrap transition-colors duration-300",
+                      active === id
+                        ? "text-text"
+                        : "text-muted hover:text-text",
+                    )}
+                  >
+                    {active === id && (
+                      <motion.span
+                        layoutId="nav-active"
+                        className="absolute inset-x-3.5 -bottom-0.5 h-px bg-accent"
+                        transition={{ duration: 0.5, ease: EASE }}
+                      />
+                    )}
+                    {t.nav[labelKey(id)]}
+                  </a>
+                </li>
+              ))}
           </ul>
         </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-2">
           <HeaderPhone className="hidden md:max-[1439px]:flex min-[1900px]:flex" />
+          <SocialIcons size="sm" className="hidden sm:max-md:flex lg:flex" />
           <LanguageSwitcher className="hidden sm:flex" />
           <ThemeToggle />
           <div className="hidden lg:block">
@@ -153,84 +169,93 @@ export function Header() {
         </div>
       </div>
 
-      <AnimatePresence>
-        {open && (
-          <>
-            <motion.div
-              key="overlay"
-              className="fixed inset-0 top-[calc(var(--header-h)+env(safe-area-inset-top))] z-40 bg-black/40 backdrop-blur-sm min-[1440px]:hidden"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setOpen(false)}
-              aria-hidden
-            />
-            <motion.div
-              key="panel"
-              id="mobile-drawer"
-              ref={panelRef}
-              role="dialog"
-              aria-modal="true"
-              aria-label={t.nav.primary}
-              className="fixed inset-x-0 top-[calc(var(--header-h)+env(safe-area-inset-top))] bottom-0 z-50 flex flex-col overflow-y-auto border-t border-line bg-bg px-4 pb-[max(24px,env(safe-area-inset-bottom))] sm:left-auto sm:w-[420px] sm:border-l sm:px-8 min-[1440px]:hidden"
-              initial={{ opacity: 0, x: 24 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 24 }}
-              transition={{ duration: 0.45, ease: EASE }}
-            >
-              <nav aria-label={t.nav.primary} className="pt-6">
-                <ul className="divide-y divide-line">
-                  {sectionIds.map((id, i) => (
-                    <motion.li
-                      key={id}
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{
-                        delay: 0.04 * i + 0.08,
-                        duration: 0.5,
-                        ease: EASE,
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {open && (
+              <>
+                <motion.div
+                  key="overlay"
+                  className="fixed inset-0 top-[calc(var(--header-h)+env(safe-area-inset-top))] z-40 bg-black/40 backdrop-blur-sm min-[1440px]:hidden"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  onClick={() => setOpen(false)}
+                  aria-hidden
+                />
+                <motion.div
+                  key="panel"
+                  id="mobile-drawer"
+                  ref={panelRef}
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label={t.nav.primary}
+                  className="fixed inset-x-0 top-[calc(var(--header-h)+env(safe-area-inset-top))] bottom-0 z-50 flex flex-col overflow-y-auto border-t border-line bg-bg px-4 pb-[max(24px,env(safe-area-inset-bottom))] sm:left-auto sm:w-[420px] sm:border-l sm:px-8 min-[1440px]:hidden"
+                  initial={{ opacity: 0, x: 24 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: 24 }}
+                  transition={{ duration: 0.45, ease: EASE }}
+                >
+                  <nav aria-label={t.nav.primary} className="pt-6">
+                    <ul className="divide-y divide-line">
+                      {sectionIds.map((id, i) => (
+                        <motion.li
+                          key={id}
+                          initial={{ opacity: 0, y: 12 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{
+                            delay: 0.04 * i + 0.08,
+                            duration: 0.5,
+                            ease: EASE,
+                          }}
+                        >
+                          <a
+                            href={`#${id}`}
+                            onClick={() => setOpen(false)}
+                            aria-current={
+                              active === id ? "location" : undefined
+                            }
+                            className={clsx(
+                              "flex min-h-14 items-center justify-between text-2xl font-semibold tracking-tight",
+                              active === id
+                                ? "text-accent-strong"
+                                : "text-text",
+                            )}
+                          >
+                            {t.nav[labelKey(id)]}
+                            <span
+                              aria-hidden
+                              className="text-xs font-medium text-muted tabular-nums"
+                            >
+                              0{i + 1}
+                            </span>
+                          </a>
+                        </motion.li>
+                      ))}
+                    </ul>
+                  </nav>
+                  <div className="mt-auto flex flex-col gap-4 pt-10">
+                    <CallCard compact />
+                    <SocialPills />
+                    <LanguageSwitcher className="flex self-start" />
+                    <Button
+                      size="lg"
+                      className="w-full"
+                      onClick={() => {
+                        setOpen(false);
+                        requestQuote();
                       }}
                     >
-                      <a
-                        href={`#${id}`}
-                        onClick={() => setOpen(false)}
-                        aria-current={active === id ? "location" : undefined}
-                        className={clsx(
-                          "flex min-h-14 items-center justify-between text-2xl font-semibold tracking-tight",
-                          active === id ? "text-accent-strong" : "text-text",
-                        )}
-                      >
-                        {t.nav[labelKey(id)]}
-                        <span
-                          aria-hidden
-                          className="text-xs font-medium text-muted tabular-nums"
-                        >
-                          0{i + 1}
-                        </span>
-                      </a>
-                    </motion.li>
-                  ))}
-                </ul>
-              </nav>
-              <div className="mt-auto flex flex-col gap-4 pt-10">
-                <CallCard compact />
-                <LanguageSwitcher className="flex self-start" />
-                <Button
-                  size="lg"
-                  className="w-full"
-                  onClick={() => {
-                    setOpen(false);
-                    requestQuote();
-                  }}
-                >
-                  {t.common.requestQuote}
-                  <ArrowUpRight aria-hidden className="size-4" />
-                </Button>
-              </div>
-            </motion.div>
-          </>
+                      {t.common.requestQuote}
+                      <ArrowUpRight aria-hidden className="size-4" />
+                    </Button>
+                  </div>
+                </motion.div>
+              </>
+            )}
+          </AnimatePresence>,
+          document.body,
         )}
-      </AnimatePresence>
     </header>
   );
 }
