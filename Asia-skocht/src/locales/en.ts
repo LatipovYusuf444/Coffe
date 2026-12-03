@@ -2,9 +2,11 @@ import type { Dictionary } from "./uz";
 
 const en: Dictionary = {
   meta: {
-    title: "Asia Scotch — Packing Tape, Insulation Tape and Office Tape",
+    title: "Packing Tape Wholesale | Asia Scotch — Uzbekistan",
     description:
-      "Asia Scotch tapes made in Uzbekistan: clear packing tape 36–60 mm × up to 300 m, branded tape, insulation, office, foil and hazard tapes. Request a wholesale quote.",
+      "Asia Scotch adhesive tape made in Uzbekistan: clear packing tape 36–60 mm up to 300 m, branded tape, insulation, office, foil and hazard tapes. Wholesale from 5 boxes, delivery available.",
+    h1: "Asia Scotch — adhesive and packing tapes",
+    keywords: ["packing tape", "adhesive tape wholesale", "packaging tape Uzbekistan", "branded tape", "insulation tape", "office tape", "clear packing tape", "tape manufacturer Uzbekistan", "wholesale tape Uzbekistan", "Asia Scotch"],
     ogAlt: "Asia Scotch — packaging tape",
   },
   common: {
@@ -429,7 +431,11 @@ const en: Dictionary = {
     items: [
       {
         q: "Which tape should I choose?",
-        a: "For everyday boxes, clear or brown tape is enough. Heavy loads call for industrial tape, automated lines for machine-length rolls, and branding for custom-printed tape. Not sure? Send an inquiry and we’ll choose together.",
+        a: "For everyday boxes, clear or coloured packing tape is enough. Heavy loads call for industrial tape, automated lines for machine-length rolls, and branding for custom-printed tape. Not sure? Send an inquiry and we’ll choose together.",
+      },
+      {
+        q: "Where can I buy tape wholesale?",
+        a: "Asia Scotch sells adhesive and packing tape directly: call +998 93 520 60 50, message us on Telegram or fill in the “Request a quote” form on the site. The minimum order is 5 boxes and delivery is available.",
       },
       {
         q: "Can I order wholesale quantities?",
@@ -473,7 +479,7 @@ const en: Dictionary = {
     followUs: "Follow us",
   },
   footer: {
-    description: "Packaging tape: clear, brown, custom-printed, industrial and specialty solutions.",
+    description: "Adhesive and packing tapes: clear, coloured, branded, industrial and specialty.",
     navTitle: "Sections",
     productsTitle: "Catalog",
     contactTitle: "Contact",

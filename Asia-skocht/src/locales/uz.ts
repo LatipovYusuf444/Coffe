@@ -4,9 +4,11 @@
  */
 const uz = {
   meta: {
-    title: "Asia Scotch — qadoqlash lentalari, izolenta va ofis lentalari",
+    title: "Skotch va qadoqlash lentasi ulgurji | Asia Scotch — O‘zbekiston",
     description:
-      "O‘zbekistonda ishlab chiqarilgan Asia Scotch lentalari: shaffof qadoqlash lentasi 36–60 mm × 300 m gacha, logotipli lenta, izolenta, ofis, alyumin va signal lentalari. Ulgurji narx uchun so‘rov qoldiring.",
+      "Asia Scotch — O‘zbekistonda ishlab chiqarilgan skotch: shaffof qadoqlash lentasi 36–60 mm × 300 m gacha, logotipli lenta, izolenta, ofis, folga va signal lentalari. Ulgurji, 5 qutidan, yetkazib berish bor.",
+    h1: "Asia Scotch — skotch va qadoqlash lentalari",
+    keywords: ["skotch", "skotch ulgurji", "skotch optom", "qadoqlash lentasi", "shaffof skotch", "logotipli skotch", "izolenta", "ofis skotchi", "Asia Scotch", "скотч оптом Узбекистан"],
     ogAlt: "Asia Scotch — qadoqlash lentalari",
   },
   common: {
@@ -431,7 +433,11 @@ const uz = {
     items: [
       {
         q: "Qaysi lentani tanlashim kerak?",
-        a: "Kundalik qutilar uchun shaffof yoki jigarrang lenta yetarli. Og‘ir yuklar uchun sanoat lentasi, avtomatik liniya uchun uzun mashina rulonlari, brend uchun esa logotipli lenta mos keladi. Ikkilansangiz — so‘rov qoldiring, birga tanlaymiz.",
+        a: "Kundalik qutilar uchun shaffof yoki rangli qadoqlash lentasi yetarli. Og‘ir yuklar uchun sanoat lentasi, avtomatik liniya uchun uzun mashina rulonlari, brend uchun esa logotipli lenta mos keladi. Ikkilansangiz — so‘rov qoldiring, birga tanlaymiz.",
+      },
+      {
+        q: "Skotchni ulgurji qayerdan sotib olsa bo‘ladi?",
+        a: "Asia Scotch skotch va qadoqlash lentalarini to‘g‘ridan-to‘g‘ri sotadi: +998 93 520 60 50 raqamiga qo‘ng‘iroq qiling, Telegramda yozing yoki saytdagi “Narx so‘rash” shaklini to‘ldiring. Minimal buyurtma — 5 quti, yetkazib berish xizmati bor.",
       },
       {
         q: "Ulgurji hajmda buyurtma berish mumkinmi?",
@@ -475,7 +481,7 @@ const uz = {
     followUs: "Bizni kuzating",
   },
   footer: {
-    description: "Qadoqlash lentalari: shaffof, jigarrang, logotipli, sanoat va maxsus yechimlar.",
+    description: "Skotch va qadoqlash lentalari: shaffof, rangli, logotipli, sanoat va maxsus lentalar.",
     navTitle: "Bo‘limlar",
     productsTitle: "Katalog",
     contactTitle: "Aloqa",

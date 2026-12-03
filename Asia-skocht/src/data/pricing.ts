@@ -18,7 +18,7 @@ export interface PricingTier {
 }
 
 export const pricingTiers: PricingTier[] = [
-  { id: "start", price: null, productHint: "transparent-packing" },
-  { id: "business", price: null, featured: true, productHint: "brown-packing" },
-  { id: "corporate", price: null, productHint: "custom-printed" },
+  { id: "start", price: null, productHint: "clear-packing" },
+  { id: "business", price: null, featured: true, productHint: "industrial-rolls" },
+  { id: "corporate", price: null, productHint: "logo-printed" },
 ];

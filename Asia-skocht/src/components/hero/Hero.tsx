@@ -87,6 +87,7 @@ export function Hero() {
       onFocusCapture={() => setHoverPause(true)}
       onBlurCapture={() => setHoverPause(false)}
     >
+      <h1 className="sr-only">{t.meta.h1}</h1>
       {/* Atmosphere */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_72%_40%,var(--spot),transparent_70%)]" />
@@ -337,7 +338,8 @@ function SlideCopy({
   active: boolean;
   first: boolean;
 }) {
-  const Heading = first ? "h1" : "p";
+  // The page’s single <h1> is the brand line rendered in <Hero>; slide titles are visual.
+  const Heading = first ? "h2" : "p";
   const show = { opacity: 1, y: 0, filter: "blur(0px)" };
   const hide = { opacity: 0, y: 18, filter: "blur(6px)" };
   return (

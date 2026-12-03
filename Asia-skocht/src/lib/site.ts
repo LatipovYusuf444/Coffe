@@ -29,6 +29,11 @@ export interface SiteConfig {
     tin: string | null; // STIR / INN
     workingHours: Partial<Record<"uz" | "ru" | "en", string>> | null; // e.g. { uz: "Du–Sha, 9:00–18:00" }
   };
+  /**
+   * Search engine ownership tags (only the code inside content="…").
+   * Not needed when the site is verified with a DNS TXT record instead.
+   */
+  verification: { google: string | null; yandex: string | null };
   /** Optional HTTPS endpoint that accepts inquiry JSON (see src/lib/inquiry.ts). */
   inquiryEndpoint: string | null;
 }
@@ -53,6 +58,10 @@ export const site: SiteConfig = {
     founded: null,
     tin: null,
     workingHours: null,
+  },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || null,
+    yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION || null,
   },
   inquiryEndpoint: process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT || null,
 };

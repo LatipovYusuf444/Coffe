@@ -18,6 +18,15 @@ export function buildMetadata(locale: Locale): Metadata {
     title: t.meta.title,
     description: t.meta.description,
     applicationName: site.name,
+    keywords: t.meta.keywords,
+    ...(site.verification.google || site.verification.yandex
+      ? {
+          verification: {
+            ...(site.verification.google ? { google: site.verification.google } : {}),
+            ...(site.verification.yandex ? { yandex: site.verification.yandex } : {}),
+          },
+        }
+      : {}),
     alternates: { canonical: localePath(locale), languages: { ...languages, "x-default": localePath(defaultLocale) } },
     openGraph: {
       type: "website",
@@ -62,16 +71,66 @@ export function LocaleHtml({ locale, children, head }: { locale: Locale; childre
 
 export function LocaleLanding({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
-  // Truthful structured data only: organisation name and website. No ratings, addresses or numbers.
+  // Structured data for search engines. Truthful facts only: no ratings, prices or invented addresses.
+  const url = `${site.url}${localePath(locale)}`;
+  const org = `${site.url}/#organization`;
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: site.name,
-    url: `${site.url}${localePath(locale)}`,
-    description: dict.meta.description,
-    ...(site.contacts.email ? { email: site.contacts.email } : {}),
-    ...(site.contacts.phone ? { telephone: site.contacts.phone } : {}),
-    ...(site.contacts.instagram ? { sameAs: [site.contacts.instagram] } : {}),
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": org,
+        name: site.name,
+        alternateName: ["Asia Skotch", "Азия Скотч", "Asia Scotch Uzbekistan"],
+        url: site.url,
+        logo: `${site.url}/brand/asia-scotch-logo.png`,
+        image: `${site.url}/brand/asia-scotch-roll-3d.png`,
+        description: dict.meta.description,
+        ...(site.contacts.email ? { email: site.contacts.email } : {}),
+        ...(site.contacts.phone
+          ? {
+              telephone: site.contacts.phone,
+              contactPoint: {
+                "@type": "ContactPoint",
+                telephone: site.contacts.phone,
+                contactType: "sales",
+                areaServed: "UZ",
+                availableLanguage: ["uz", "ru", "en"],
+              },
+            }
+          : {}),
+        ...(site.contacts.instagram ? { sameAs: [site.contacts.instagram] } : {}),
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${site.url}/#website`,
+        url: site.url,
+        name: site.name,
+        alternateName: "Asia Skotch",
+        inLanguage: ["uz", "ru", "en"],
+        publisher: { "@id": org },
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: dict.meta.title,
+        description: dict.meta.description,
+        inLanguage: localeLabels[locale].htmlLang,
+        isPartOf: { "@id": `${site.url}/#website` },
+        about: { "@id": org },
+        primaryImageOfPage: `${site.url}/brand/asia-scotch-roll-3d.png`,
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        mainEntity: dict.faq.items.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
   };
   return (
     <>
