@@ -13,6 +13,11 @@ export const localeLabels: Record<
   en: { short: "EN", name: "English", htmlLang: "en", og: "en_US" },
 };
 
+/** URL path of a language: Uzbek lives at the site root, others under /ru/ and /en/. */
+export function localePath(locale: Locale): string {
+  return locale === defaultLocale ? "/" : `/${locale}/`;
+}
+
 export function isLocale(value: unknown): value is Locale {
   return (
     typeof value === "string" && (locales as readonly string[]).includes(value)

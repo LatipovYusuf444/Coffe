@@ -1,4 +1,4 @@
-/** Deep links to a product: /uz/?p=clear-packing&v=45x100#products */
+/** Deep links to a product: /?p=clear-packing&v=45x100#products (or /ru/?p=…) */
 export const PRODUCT_PARAM = "p";
 export const VARIANT_PARAM = "v";
 

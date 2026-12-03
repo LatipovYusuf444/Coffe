@@ -1,24 +1,6 @@
-import { LOCALE_STORAGE_KEY, defaultLocale, locales } from "@/lib/i18n";
+import { LocaleLanding } from "../_shell/shell";
 
-/**
- * “/” → the language the visitor explicitly picked in the switcher, otherwise
- * Uzbek. The browser language is deliberately ignored: the site’s primary
- * audience reads Uzbek even when their browser is set to Russian or English.
- */
-const script = `(function(){var l=${JSON.stringify(locales)},s;try{s=localStorage.getItem(${JSON.stringify(LOCALE_STORAGE_KEY)})}catch(e){}if(l.indexOf(s)<0)s=${JSON.stringify(defaultLocale)};location.replace('/'+s+'/'+location.hash)})();`;
-
-export default function RootPage() {
-  return (
-    <>
-      <script dangerouslySetInnerHTML={{ __html: script }} />
-      <noscript>
-        <meta httpEquiv="refresh" content={`0; url=/${defaultLocale}/`} />
-      </noscript>
-      <p style={{ padding: 24 }}>
-        <a href={`/${defaultLocale}/`} style={{ color: "#db1616" }}>
-          Asia Scotch
-        </a>
-      </p>
-    </>
-  );
+/** The Uzbek landing page lives at the site root: https://asia-scotch.uz/ */
+export default function UzbekHome() {
+  return <LocaleLanding locale="uz" />;
 }

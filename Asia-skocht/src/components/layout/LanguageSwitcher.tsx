@@ -5,6 +5,7 @@ import { useI18n } from "@/components/providers/I18nProvider";
 import {
   LOCALE_STORAGE_KEY,
   localeLabels,
+  localePath,
   locales,
   type Locale,
 } from "@/lib/i18n";
@@ -35,7 +36,7 @@ export function LanguageSwitcher({
       {locales.map((l) => (
         <a
           key={l}
-          href={`/${l}/`}
+          href={localePath(l)}
           hrefLang={localeLabels[l].htmlLang}
           lang={localeLabels[l].htmlLang}
           aria-current={l === locale ? "true" : undefined}

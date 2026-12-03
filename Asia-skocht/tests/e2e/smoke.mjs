@@ -43,7 +43,7 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1440, 1920, 2560]) {
   const page = await ctx.newPage();
   const errors = [];
   watchConsole(page, errors);
-  await page.goto(`${BASE}/uz/`, { waitUntil: "networkidle" });
+  await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
   for (let y = 0; y < 20000; y += 800) {
     await page.evaluate((v) => window.scrollTo(0, v), y);
     await page.waitForTimeout(40);
@@ -61,8 +61,8 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1440, 1920, 2560]) {
   const errors = [];
   watchConsole(page, errors);
   await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
-  check(page.url().endsWith("/uz/") || /\/(uz|ru|en)\/$/.test(page.url()), `root redirects to a locale (${page.url()})`);
-  await page.goto(`${BASE}/uz/`, { waitUntil: "networkidle" });
+  check(new URL(page.url()).pathname === "/" && (await page.getAttribute("html", "lang")) === "uz", `Uzbek site served at the root (${page.url()})`);
+  await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
   check((await page.locator("html").getAttribute("lang")) === "uz", "html lang=uz");
   check((await page.locator("h1").count()) === 1, "exactly one h1");
   check((await page.locator("#home img").count()) >= 2, "hero banner photos rendered");
@@ -155,7 +155,7 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1440, 1920, 2560]) {
 {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" });
   const page = await ctx.newPage();
-  await page.goto(`${BASE}/uz/`, { waitUntil: "networkidle" });
+  await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
   await page.waitForTimeout(7500);
   check((await page.getByText("01 / 05").count()) === 1, "reduced motion: carousel does not autoplay");
   await ctx.close();
@@ -169,7 +169,7 @@ await browser.close();
   const page = await b.newPage({ viewport: { width: 1280, height: 800 } });
   const errors = [];
   watchConsole(page, errors);
-  await page.goto(`${BASE}/uz/`, { waitUntil: "networkidle" });
+  await page.goto(`${BASE}/`, { waitUntil: "networkidle" });
   await page.waitForTimeout(1000);
   check((await page.locator("canvas").count()) === 0, "no-WebGL: no canvas");
   await page.locator("#viewer").scrollIntoViewIfNeeded();

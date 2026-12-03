@@ -19,7 +19,7 @@ Yozish bilan birga mos mahsulot va o‘lchamlar ro‘yxati chiqadi. Masalan, “
 
 ## Mahsulot havolasi
 
-Mahsulot oynasi ochilganda manzil satri o‘zgaradi: `/uz/?p=clear-packing&v=45x100`. “Ulashish” tugmasi:
+Mahsulot oynasi ochilganda manzil satri o‘zgaradi: `asia-scotch.uz/?p=clear-packing&v=45x100`. “Ulashish” tugmasi:
 
 - telefonda Telegram, WhatsApp va boshqa ilovalar oynasini ochadi;
 - kompyuterda havolani nusxalaydi.
