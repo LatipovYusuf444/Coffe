@@ -35,7 +35,7 @@ export interface SiteConfig {
 
 export const site: SiteConfig = {
   name: "Asia Scotch",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.asia-scotch.uz").replace(
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://asia-scotch.uz").replace(
     /\/$/,
     "",
   ),
