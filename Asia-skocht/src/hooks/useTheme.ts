@@ -10,7 +10,7 @@ function subscribe(cb: () => void) {
   obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   return () => obs.disconnect();
 }
-const getSnapshot = (): Theme => (document.documentElement.dataset.theme === "light" ? "light" : "dark");
+const getSnapshot = (): Theme => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 const getServerSnapshot = (): Theme | null => null;
 
 /** Theme state synced with <html data-theme>. `null` during SSR/hydration. */

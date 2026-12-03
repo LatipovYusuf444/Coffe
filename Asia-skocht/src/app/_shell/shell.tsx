@@ -47,15 +47,13 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f5f3" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f0f11" },
-  ],
+  // The site opens in the light theme for everyone (dark only if chosen in the toggle).
+  themeColor: "#f6f5f3",
 };
 
 export function LocaleHtml({ locale, children, head }: { locale: Locale; children: React.ReactNode; head?: React.ReactNode }) {
   return (
-    <html lang={localeLabels[locale].htmlLang} data-theme="dark" suppressHydrationWarning>
+    <html lang={localeLabels[locale].htmlLang} data-theme="light" suppressHydrationWarning>
       <head>
         <ThemeScript />
         {head}
