@@ -6,7 +6,7 @@ Asia Scotch qadoqlash lentalari brendining Next.js, React va TypeScript asosidag
 
 ```bash
 npm install
-npm run dev          # http://localhost:3000  → /uz/ ga yo‘naltiradi
+npm run dev          # http://localhost:3000  → o‘zbekcha sayt (ruscha: /ru/, inglizcha: /en/)
 ```
 
 Production (statik eksport, `out/` papkasi):
